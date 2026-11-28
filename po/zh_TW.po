@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-webapps 4.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/biglinux-webapps/issues\n"
-"POT-Creation-Date: 2026-11-28 08:22+0000\n"
+"POT-Creation-Date: 2026-11-28 08:44+0000\n"
 "PO-Revision-Date: 2026-10-03 09:25+0000\n"
 "Last-Translator: Codex (AI-assisted translation review)\n"
 "Language-Team: Chinese (Taiwan)\n"
@@ -33,7 +33,7 @@ msgstr "隱藏標題列；將游標移至頂端邊緣即可再次顯示。"
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:147
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:205
 #: crates/webapps-manager/src/window/list.rs:180
-#: crates/webapps-viewer/src/window/navigation/webview.rs:132
+#: crates/webapps-viewer/src/window/navigation/webview.rs:137
 msgid "Cancel"
 msgstr "取消"
 
@@ -54,7 +54,7 @@ msgid ""
 msgstr "無法使用：此網站需要 DRM，而內建瀏覽器不支援此功能。"
 
 #: crates/webapps-manager/src/browser_dialog.rs:222
-#: crates/webapps-manager/src/webapp_dialog/handlers/fields.rs:193
+#: crates/webapps-manager/src/webapp_dialog/handlers/fields.rs:214
 #: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:67
 msgid "Internal Browser"
 msgstr "內建瀏覽器"
@@ -133,43 +133,49 @@ msgstr "搜尋結果"
 msgid "Requires external browser (DRM)"
 msgstr "需要外部瀏覽器（DRM）"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:56
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:77
 msgid "Enter a name"
 msgstr ""
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:58
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:79
 msgid "Enter a valid web address"
 msgstr ""
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:62
-msgid "Enter a profile name without slashes"
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:84
+#, fuzzy
+#| msgid "Profile Name"
+msgid "Enter a profile name"
+msgstr "設定檔名稱"
+
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:86
+msgid "A profile name cannot be . or .. or contain /"
 msgstr ""
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:111
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:134
 msgid "Failed to save webapp"
 msgstr "無法儲存 WebApp"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:72
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:88
 msgid "Could not reach the site to detect its name and icon."
 msgstr ""
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:98
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:114
 msgid "Icon candidate {n}"
 msgstr "圖示候選項目 {n}"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:105
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:121
 msgid "Recommended icon"
 msgstr "建議的圖示"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:129
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:145
 msgid "No icon with sufficient quality found (minimum 64 × 64 px)."
 msgstr "找不到品質足夠的圖示（至少 64 × 64 px）。"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:171
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:187
 msgid "Select Icon"
 msgstr "選擇圖示"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:173
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:189
 msgid "Images"
 msgstr "圖片"
 
@@ -292,7 +298,7 @@ msgid "Don't show this again"
 msgstr "不要再顯示"
 
 #: crates/webapps-manager/src/window/actions/import_export.rs:15
-#: crates/webapps-manager/src/window/ui.rs:107
+#: crates/webapps-manager/src/window/ui.rs:99
 msgid "Import WebApps"
 msgstr "匯入 WebApps"
 
@@ -305,7 +311,7 @@ msgid "Import failed"
 msgstr "匯入失敗"
 
 #: crates/webapps-manager/src/window/actions/import_export.rs:40
-#: crates/webapps-manager/src/window/ui.rs:108
+#: crates/webapps-manager/src/window/ui.rs:100
 msgid "Export WebApps"
 msgstr "匯出 WebApps"
 
@@ -334,7 +340,7 @@ msgid "WebApps exported successfully"
 msgstr "WebApps 已成功匯出"
 
 #: crates/webapps-manager/src/window/actions/remove_all.rs:23
-#: crates/webapps-manager/src/window/ui.rs:123
+#: crates/webapps-manager/src/window/ui.rs:115
 msgid "Remove All WebApps"
 msgstr "移除所有 WebApps"
 
@@ -420,9 +426,19 @@ msgid "{count} WebApp removed"
 msgid_plural "{count} WebApps removed"
 msgstr[0] "已移除 {count} 個 WebApps"
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:244
-msgid "{ok} removed, {fail} failed"
-msgstr "已移除 {ok} 個，{fail} 個失敗"
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:246
+#, fuzzy
+#| msgid "{count} WebApps removed"
+msgid "{count} WebApp removed."
+msgid_plural "{count} WebApps removed."
+msgstr[0] "已移除 {count} 個 WebApps"
+
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:252
+#, fuzzy
+#| msgid "{count} WebApps removed"
+msgid "{count} could not be removed."
+msgid_plural "{count} could not be removed."
+msgstr[0] "已移除 {count} 個 WebApps"
 
 #: crates/webapps-manager/src/window/component.rs:88
 msgid "Detecting installed browsers…"
@@ -480,7 +496,7 @@ msgstr "顯示此對話方塊"
 
 #: crates/webapps-manager/src/window/shortcuts_window.rs:25
 #: crates/webapps-manager/src/window/shortcuts_window.rs:31
-#: crates/webapps-manager/src/window/ui.rs:127
+#: crates/webapps-manager/src/window/ui.rs:119
 #: crates/webapps-viewer/src/window/chrome.rs:101
 #: crates/webapps-viewer/src/window/shortcuts_window.rs:44
 #: crates/webapps-viewer/src/window/shortcuts_window.rs:52
@@ -507,19 +523,19 @@ msgstr "從範本中選擇"
 msgid "Main Menu"
 msgstr "主選單"
 
-#: crates/webapps-manager/src/window/ui.rs:110
+#: crates/webapps-manager/src/window/ui.rs:102
 msgid "Browse Applications Folder"
 msgstr "開啟應用程式資料夾"
 
-#: crates/webapps-manager/src/window/ui.rs:114
+#: crates/webapps-manager/src/window/ui.rs:106
 msgid "Browse Profiles Folder"
 msgstr "開啟設定檔資料夾"
 
-#: crates/webapps-manager/src/window/ui.rs:120
+#: crates/webapps-manager/src/window/ui.rs:112
 msgid "Remove WebApps in Bulk"
 msgstr "批次移除 WebApps"
 
-#: crates/webapps-manager/src/window/ui.rs:128
+#: crates/webapps-manager/src/window/ui.rs:120
 msgid "About"
 msgstr "關於"
 
@@ -581,11 +597,11 @@ msgstr "下載完成"
 msgid "Save File"
 msgstr "儲存檔案"
 
-#: crates/webapps-viewer/src/window/navigation/webview.rs:129
+#: crates/webapps-viewer/src/window/navigation/webview.rs:134
 msgid "Open in Another Application?"
 msgstr ""
 
-#: crates/webapps-viewer/src/window/navigation/webview.rs:134
+#: crates/webapps-viewer/src/window/navigation/webview.rs:139
 msgid "Open"
 msgstr ""
 
@@ -629,11 +645,11 @@ msgstr "權限要求"
 msgid "This webapp is requesting a special permission. Allow?"
 msgstr "此 WebApp 正在要求特殊權限。是否允許？"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:139
+#: crates/webapps-viewer/src/window/permissions/mod.rs:137
 msgid "Deny"
 msgstr "拒絕"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:141
+#: crates/webapps-viewer/src/window/permissions/mod.rs:139
 msgid "Allow"
 msgstr "允許"
 
@@ -732,6 +748,9 @@ msgstr ""
 #: crates/webapps-core/src/models/webapp/types/categories.rs:68
 msgid "Science"
 msgstr ""
+
+#~ msgid "{ok} removed, {fail} failed"
+#~ msgstr "已移除 {ok} 個，{fail} 個失敗"
 
 #~ msgid "Imported {imported}, skipped {dups} duplicates"
 #~ msgstr "已匯入 {imported} 個，略過 {dups} 個重複項目"

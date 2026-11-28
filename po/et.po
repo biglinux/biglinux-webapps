@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-webapps\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/biglinux-webapps/issues\n"
-"POT-Creation-Date: 2026-11-28 08:22+0000\n"
+"POT-Creation-Date: 2026-11-28 08:44+0000\n"
 "PO-Revision-Date: 2026-10-03 09:25+0000\n"
 "Last-Translator: Codex (AI-assisted translation review)\n"
 "Language-Team: et\n"
@@ -44,7 +44,7 @@ msgstr "Peida tiitliriba; kuva see uuesti, liigutades kursori ülaserva."
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:147
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:205
 #: crates/webapps-manager/src/window/list.rs:180
-#: crates/webapps-viewer/src/window/navigation/webview.rs:132
+#: crates/webapps-viewer/src/window/navigation/webview.rs:137
 msgid "Cancel"
 msgstr "Tühista"
 
@@ -79,7 +79,7 @@ msgstr "Pole saadaval: see sait nõuab DRM-i, mida sisemine brauser ei toeta."
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/browser_dialog.py, line: 50
 #: crates/webapps-manager/src/browser_dialog.rs:222
-#: crates/webapps-manager/src/webapp_dialog/handlers/fields.rs:193
+#: crates/webapps-manager/src/webapp_dialog/handlers/fields.rs:214
 #: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:67
 msgid "Internal Browser"
 msgstr "Sisemine brauser"
@@ -186,45 +186,53 @@ msgstr "Otsingutulemused"
 msgid "Requires external browser (DRM)"
 msgstr "Vajab välist brauserit (DRM)"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:56
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:77
 msgid "Enter a name"
 msgstr ""
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:58
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:79
 msgid "Enter a valid web address"
 msgstr ""
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:62
-msgid "Enter a profile name without slashes"
+# File: biglinux-webapps/biglinux-
+# webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 264
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:84
+#, fuzzy
+#| msgid "Profile Name"
+msgid "Enter a profile name"
+msgstr "Profiili nimi"
+
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:86
+msgid "A profile name cannot be . or .. or contain /"
 msgstr ""
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 445
-#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:111
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:134
 msgid "Failed to save webapp"
 msgstr "Veebirakenduse salvestamine ebaõnnestus"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:72
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:88
 msgid "Could not reach the site to detect its name and icon."
 msgstr ""
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:98
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:114
 msgid "Icon candidate {n}"
 msgstr "Ikooni kandidaat {n}"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:105
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:121
 msgid "Recommended icon"
 msgstr "Soovitatud ikoon"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:129
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:145
 msgid "No icon with sufficient quality found (minimum 64 × 64 px)."
 msgstr "Piisava kvaliteediga ikooni ei leitud (vähemalt 64 × 64 px)."
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:171
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:187
 msgid "Select Icon"
 msgstr "Vali ikoon"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:173
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:189
 msgid "Images"
 msgstr "Pildid"
 
@@ -406,7 +414,7 @@ msgstr "Ära näita seda uuesti"
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 62
 #: crates/webapps-manager/src/window/actions/import_export.rs:15
-#: crates/webapps-manager/src/window/ui.rs:107
+#: crates/webapps-manager/src/window/ui.rs:99
 msgid "Import WebApps"
 msgstr "Impordi veebirakendused"
 
@@ -421,7 +429,7 @@ msgstr "Import ebaõnnestus"
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 61
 #: crates/webapps-manager/src/window/actions/import_export.rs:40
-#: crates/webapps-manager/src/window/ui.rs:108
+#: crates/webapps-manager/src/window/ui.rs:100
 msgid "Export WebApps"
 msgstr "Ekspordi veebirakendused"
 
@@ -462,7 +470,7 @@ msgstr "Veebirakendused eksporditi edukalt"
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 389
 #: crates/webapps-manager/src/window/actions/remove_all.rs:23
-#: crates/webapps-manager/src/window/ui.rs:123
+#: crates/webapps-manager/src/window/ui.rs:115
 msgid "Remove All WebApps"
 msgstr "Eemalda kõik veebirakendused"
 
@@ -596,9 +604,25 @@ msgid_plural "{count} WebApps removed"
 msgstr[0] "Eemaldatud veebirakendusi: {count}"
 msgstr[1] "Eemaldatud veebirakendusi: {count}"
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:244
-msgid "{ok} removed, {fail} failed"
-msgstr "{ok} eemaldatud, {fail} nurjus"
+# File: biglinux-webapps/biglinux-
+# webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:246
+#, fuzzy
+#| msgid "{count} WebApps removed"
+msgid "{count} WebApp removed."
+msgid_plural "{count} WebApps removed."
+msgstr[0] "Eemaldatud veebirakendusi: {count}"
+msgstr[1] "Eemaldatud veebirakendusi: {count}"
+
+# File: biglinux-webapps/biglinux-
+# webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:252
+#, fuzzy
+#| msgid "{count} WebApps removed"
+msgid "{count} could not be removed."
+msgid_plural "{count} could not be removed."
+msgstr[0] "Eemaldatud veebirakendusi: {count}"
+msgstr[1] "Eemaldatud veebirakendusi: {count}"
 
 #: crates/webapps-manager/src/window/component.rs:88
 msgid "Detecting installed browsers…"
@@ -676,7 +700,7 @@ msgstr "Kuva see dialoog"
 
 #: crates/webapps-manager/src/window/shortcuts_window.rs:25
 #: crates/webapps-manager/src/window/shortcuts_window.rs:31
-#: crates/webapps-manager/src/window/ui.rs:127
+#: crates/webapps-manager/src/window/ui.rs:119
 #: crates/webapps-viewer/src/window/chrome.rs:101
 #: crates/webapps-viewer/src/window/shortcuts_window.rs:44
 #: crates/webapps-viewer/src/window/shortcuts_window.rs:52
@@ -713,13 +737,13 @@ msgstr "Peamenüü"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 65
-#: crates/webapps-manager/src/window/ui.rs:110
+#: crates/webapps-manager/src/window/ui.rs:102
 msgid "Browse Applications Folder"
 msgstr "Sirvi rakenduste kausta"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 66
-#: crates/webapps-manager/src/window/ui.rs:114
+#: crates/webapps-manager/src/window/ui.rs:106
 msgid "Browse Profiles Folder"
 msgstr "Sirvi profiilide kausta"
 
@@ -727,13 +751,13 @@ msgstr "Sirvi profiilide kausta"
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 68
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 389
-#: crates/webapps-manager/src/window/ui.rs:120
+#: crates/webapps-manager/src/window/ui.rs:112
 msgid "Remove WebApps in Bulk"
 msgstr "Eemalda veebirakendused hulgi"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 69
-#: crates/webapps-manager/src/window/ui.rs:128
+#: crates/webapps-manager/src/window/ui.rs:120
 msgid "About"
 msgstr "Teave"
 
@@ -795,11 +819,11 @@ msgstr "Allalaadimine lõpetatud"
 msgid "Save File"
 msgstr "Salvesta fail"
 
-#: crates/webapps-viewer/src/window/navigation/webview.rs:129
+#: crates/webapps-viewer/src/window/navigation/webview.rs:134
 msgid "Open in Another Application?"
 msgstr ""
 
-#: crates/webapps-viewer/src/window/navigation/webview.rs:134
+#: crates/webapps-viewer/src/window/navigation/webview.rs:139
 msgid "Open"
 msgstr ""
 
@@ -843,11 +867,11 @@ msgstr "Loataotlus"
 msgid "This webapp is requesting a special permission. Allow?"
 msgstr "See veebirakendus taotleb eriluba. Kas lubada?"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:139
+#: crates/webapps-viewer/src/window/permissions/mod.rs:137
 msgid "Deny"
 msgstr "Keeldu"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:141
+#: crates/webapps-viewer/src/window/permissions/mod.rs:139
 msgid "Allow"
 msgstr "Luba"
 
@@ -948,6 +972,9 @@ msgstr ""
 #: crates/webapps-core/src/models/webapp/types/categories.rs:68
 msgid "Science"
 msgstr ""
+
+#~ msgid "{ok} removed, {fail} failed"
+#~ msgstr "{ok} eemaldatud, {fail} nurjus"
 
 #~ msgid "Imported {imported}, skipped {dups} duplicates"
 #~ msgstr "Imporditud {imported}, vahele jäetud {dups} dubleeritud kirjet"
