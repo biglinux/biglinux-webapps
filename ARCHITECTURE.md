@@ -58,7 +58,7 @@ Welcome? --no--> List(load) --create-->  Dialog(new)   --validate+save--> List
 - Manager `ui_async.rs` wraps `glib::MainContext::spawn_local` for favicon
   fetches, browser detection, and icon resolution.
 - `favicon/` performs capped blocking HTTP through the crate's
-  `http_client.rs` (reqwest) on worker threads, never on the GTK main loop.
+  `http_client.rs` (ureq) on worker threads, never on the GTK main loop.
 - All Relm4 components run on the main context; no background tokio runtime.
 - Viewer downloads/permissions hook into WebKit asynchronous callbacks; user
   consent is awaited via `adw::AlertDialog` futures.
