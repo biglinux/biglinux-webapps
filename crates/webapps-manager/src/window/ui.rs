@@ -63,6 +63,8 @@ pub(super) fn build_content(
     let search_bar = gtk::SearchBar::new();
     let search_entry = gtk::SearchEntry::new();
     search_entry.set_hexpand(true);
+    search_entry.set_placeholder_text(Some(&gettext("Search WebApps")));
+    search_entry.update_property(&[gtk::accessible::Property::Label(&gettext("Search WebApps"))]);
     search_bar.set_child(Some(&search_entry));
     search_bar.connect_entry(&search_entry);
     search_btn

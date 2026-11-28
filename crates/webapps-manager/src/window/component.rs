@@ -122,7 +122,6 @@ impl Component for ManagerWindow {
                         list::handle_browser_change(ctx, &app)
                     }
                     WebAppListOutput::DeleteRequested(app) => list::handle_delete(ctx, &app),
-                    WebAppListOutput::AddRequested => list::open_add_dialog(&ctx),
                 }
             })
         };

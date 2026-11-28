@@ -6,11 +6,6 @@ const CSS: &str = r#"
     border-radius: 10px;
 }
 
-/* Empty-state icon is decorative; soften its presence */
-.empty-state-icon {
-    opacity: 0.72;
-}
-
 /* Segmented action bar on webapp rows — three buttons share a rounded
    container divided by thin separators. */
 .webapp-actions {

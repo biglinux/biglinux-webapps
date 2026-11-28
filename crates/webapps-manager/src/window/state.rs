@@ -1,7 +1,7 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
-use webapps_core::models::{WebApp, WebAppCollection};
+use webapps_core::models::{AppCategory, WebApp, WebAppCollection};
 
 #[derive(Debug, Clone)]
 pub(super) struct WebAppSection {
@@ -69,12 +69,15 @@ fn rebuild_sections(state: &mut AppState) {
     let filter = (!state.filter_text.is_empty()).then_some(state.filter_text.as_str());
     let categorized = state.webapps.categorized(filter);
 
-    let mut titles: Vec<String> = categorized.keys().cloned().collect();
-    titles.sort();
+    let mut categories: Vec<(String, &String)> = categorized
+        .keys()
+        .map(|category| (AppCategory::parse(category).label(), category))
+        .collect();
+    categories.sort();
 
-    let mut sections = Vec::with_capacity(titles.len());
-    for title in titles {
-        let Some(apps) = categorized.get(&title) else {
+    let mut sections = Vec::with_capacity(categories.len());
+    for (title, category) in categories {
+        let Some(apps) = categorized.get(category) else {
             continue;
         };
 
@@ -125,7 +128,7 @@ mod tests {
         );
 
         assert_eq!(state.result_count, 2);
-        assert_eq!(state.sections[0].title, "Network");
+        assert_eq!(state.sections[0].title, "Internet");
         assert_eq!(state.sections[0].apps[0].app_name, "Alpha");
         assert_eq!(state.sections[0].apps[1].app_name, "Zulu");
         assert_eq!(state.sections[1].title, "Office");
@@ -152,7 +155,7 @@ mod tests {
         );
 
         assert_eq!(state.sections.len(), 1);
-        assert_eq!(state.sections[0].title, "Network");
+        assert_eq!(state.sections[0].title, "Internet");
         assert_eq!(state.result_count, 1);
     }
 
@@ -175,7 +178,7 @@ mod tests {
         );
 
         assert_eq!(state.sections.len(), 1);
-        assert_eq!(state.sections[0].title, "Network");
+        assert_eq!(state.sections[0].title, "Internet");
         assert_eq!(state.sections[0].apps.len(), 1);
     }
 }
