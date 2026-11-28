@@ -23,8 +23,6 @@ pub(super) fn parse_legacy_desktop(filename: &str, content: &str) -> Option<WebA
             app.app_icon = value.to_string();
         } else if let Some(value) = line.strip_prefix("Categories=") {
             app.app_categories = value.to_string();
-        } else if let Some(value) = line.strip_prefix("MimeType=") {
-            app.mime_types = value.to_string();
         } else if let Some(value) = line.strip_prefix("Comment=") {
             app.comment = value.to_string();
         } else if let Some(value) = line.strip_prefix("Exec=") {

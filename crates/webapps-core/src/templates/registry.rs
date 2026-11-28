@@ -1,54 +1,21 @@
 use std::collections::HashMap;
 use std::sync::OnceLock;
 
-/// File-handling strategy for webapp template
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-pub enum FileHandler {
-    #[default]
-    None,
-    Upload,
-    Url,
-}
-
 /// Immutable preset for a known web service
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct WebAppTemplate {
     pub template_id: String,
     pub name: String,
     pub url: String,
     pub icon: String,
     pub category: String,
-    pub mime_types: Vec<String>,
-    pub url_schemes: Vec<String>,
     pub features: Vec<String>,
     pub profile: String,
     pub comment: String,
     pub generic_name: String,
     pub keywords: Vec<String>,
-    pub file_handler: FileHandler,
     /// Site needs DRM (Widevine) → force Browser mode
     pub requires_drm: bool,
-}
-
-impl Default for WebAppTemplate {
-    fn default() -> Self {
-        Self {
-            template_id: String::new(),
-            name: String::new(),
-            url: String::new(),
-            icon: String::new(),
-            category: String::new(),
-            mime_types: Vec::new(),
-            url_schemes: Vec::new(),
-            features: Vec::new(),
-            profile: String::new(),
-            comment: String::new(),
-            generic_name: String::new(),
-            keywords: Vec::new(),
-            file_handler: FileHandler::None,
-            requires_drm: false,
-        }
-    }
 }
 
 impl WebAppTemplate {

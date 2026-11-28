@@ -21,7 +21,8 @@ use super::{save_webapps, webapps_json_path};
 /// and only uses path-aware IDs for newly created entries, so WebKit cookies do
 /// not move just because the URL derivation changed. v4 rewrites
 /// `StartupWMClass` for ids starting with a digit, which GLib refuses as an
-/// application id element.
+/// application id element, and drops the `MimeType` and `%f` file arguments,
+/// which no launcher reads.
 const WMCLASS_MIGRATION_MARKER: &str = ".desktop-wmclass-aligned-v4";
 
 /// Marker for the browser-mode realignment migration.
@@ -32,8 +33,9 @@ const WMCLASS_MIGRATION_MARKER: &str = ".desktop-wmclass-aligned-v4";
 /// so the launched window's WM_CLASS came from the URL alone. The mismatch
 /// caused taskbars to group webapp windows under the host browser's own
 /// `.desktop` entry. This marker records that the one-shot regeneration with
-/// the corrected derivation has run.
-const BROWSER_WMCLASS_MIGRATION_MARKER: &str = ".desktop-wmclass-browser-v2";
+/// the corrected derivation has run; v3 also drops the `MimeType` and `%f`
+/// file arguments, which no launcher reads.
+const BROWSER_WMCLASS_MIGRATION_MARKER: &str = ".desktop-wmclass-browser-v3";
 
 /// Marker for the icon-persistence migration.
 ///

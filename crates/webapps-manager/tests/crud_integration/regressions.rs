@@ -451,3 +451,48 @@ fn export_survives_missing_icon() {
         (1, 0)
     );
 }
+
+/// Guards: persisted format: launchers written while templates declared file
+/// types offered "Open with" for files the webapp then dropped.
+#[test]
+#[serial]
+fn regenerated_launchers_drop_file_types() {
+    let _sandbox = XdgSandbox::new();
+    let registry = config::data_dir().join("webapps.json");
+    fs::create_dir_all(registry.parent().unwrap()).unwrap();
+    fs::write(
+        &registry,
+        serde_json::to_vec(&serde_json::json!([
+            {
+                "browser": "brave", "app_name": "Sheets", "app_mode": "browser",
+                "app_file": "brave-sheets.google.com__-Default.desktop",
+                "app_url": "https://sheets.google.com/", "mime_types": "text/csv;"
+            },
+            {
+                "browser": BrowserId::VIEWER, "app_name": "Docs", "app_mode": "app",
+                "app_file": "biglinux-webapp-docsgooglecom.desktop",
+                "app_url": "https://docs.google.com/", "mime_types": "text/plain;",
+                "url_schemes": "mailto;"
+            }
+        ]))
+        .unwrap(),
+    )
+    .unwrap();
+
+    assert_eq!(
+        webapps_manager::service::regenerate_browser_mode_desktops(),
+        1
+    );
+    assert_eq!(webapps_manager::service::regenerate_app_mode_desktops(), 1);
+
+    for app in webapps_manager::service::try_load_webapps()
+        .unwrap()
+        .webapps
+    {
+        let launcher = fs::read_to_string(config::applications_dir().join(&app.app_file)).unwrap();
+        assert!(!launcher.contains("MimeType="), "{launcher}");
+        assert!(!launcher.contains("%f"), "{launcher}");
+    }
+    let saved = fs::read_to_string(&registry).unwrap();
+    assert!(!saved.contains("mime_types"), "{saved}");
+}

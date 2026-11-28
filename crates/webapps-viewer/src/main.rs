@@ -31,9 +31,6 @@ struct Cli {
     /// Hide the headerbar by default; reveal it on top-edge hover.
     #[arg(long)]
     auto_hide_headerbar: bool,
-
-    /// Files to open via upload
-    files: Vec<String>,
 }
 
 fn main() -> glib::ExitCode {
