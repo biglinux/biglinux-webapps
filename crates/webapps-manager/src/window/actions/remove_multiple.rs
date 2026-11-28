@@ -243,18 +243,18 @@ fn confirm_and_delete(context: &WindowContext, to_delete: Vec<WebApp>, parent: a
                 } else {
                     let plural = |count: usize| u32::try_from(count).unwrap_or(u32::MAX);
                     let removed = ngettext(
-                        "{count} WebApp removed.",
-                        "{count} WebApps removed.",
+                        "{count} WebApp removed",
+                        "{count} WebApps removed",
                         plural(succeeded),
                     )
                     .replace("{count}", &succeeded.to_string());
                     let failed_text = ngettext(
-                        "{count} could not be removed.",
-                        "{count} could not be removed.",
+                        "{count} could not be removed",
+                        "{count} could not be removed",
                         plural(failed),
                     )
                     .replace("{count}", &failed.to_string());
-                    format!("{removed} {failed_text}")
+                    format!("{removed}. {failed_text}.")
                 };
                 context_done.show_toast(&message);
                 parent_close.close();
