@@ -44,7 +44,8 @@ pub fn http_get_bytes_capped(
     max_bytes: u64,
     timeout: Duration,
 ) -> Result<ByteResponse> {
-    let mut response = request(url, headers, &[], timeout)
+    let requested = parse(url)?;
+    let mut response = request(&requested, headers, &[], timeout)
         .call()
         .with_context(|| format!("GET {url}"))?;
     let content_type = response
@@ -60,7 +61,7 @@ pub fn http_get_bytes_capped(
         .with_context(|| format!("read {url}"))?;
     Ok(ByteResponse {
         status: response.status().as_u16(),
-        final_url: response.get_uri().to_string(),
+        final_url: final_url(&requested, &response),
         content_type,
         bytes,
     })
@@ -76,22 +77,41 @@ pub fn http_get_stream_with_extra_headers(
     extra_headers: &[(&str, &str)],
     timeout: Duration,
 ) -> Result<StreamResponse> {
-    let response = request(url, headers, extra_headers, timeout)
+    let requested = parse(url)?;
+    let response = request(&requested, headers, extra_headers, timeout)
         .call()
         .with_context(|| format!("GET {url}"))?;
     Ok(StreamResponse {
-        final_url: response.get_uri().to_string(),
+        final_url: final_url(&requested, &response),
     })
 }
 
+/// The url crate encodes what `http::Uri` refuses (spaces, IDN hosts).
+fn parse(url: &str) -> Result<url::Url> {
+    url::Url::parse(url).with_context(|| format!("Parse {url}"))
+}
+
+/// The address after redirects. `http::Uri` never holds a fragment, so the
+/// requested one carries over, as browsers do when the redirect names none
+/// (RFC 9110, section 10.2.2).
+fn final_url(requested: &url::Url, response: &ureq::http::Response<ureq::Body>) -> String {
+    let Ok(mut reached) = url::Url::parse(&response.get_uri().to_string()) else {
+        return requested.to_string();
+    };
+    if reached.fragment().is_none() {
+        reached.set_fragment(requested.fragment());
+    }
+    reached.into()
+}
+
 fn request(
-    url: &str,
+    url: &url::Url,
     headers: &RequestHeaders,
     extra_headers: &[(&str, &str)],
     timeout: Duration,
 ) -> RequestBuilder<ureq::typestate::WithoutBody> {
     let mut request = agent()
-        .get(url)
+        .get(url.as_str())
         .config()
         .timeout_global(Some(timeout))
         .build()
@@ -142,6 +162,36 @@ mod tests {
         };
         assert!(fetch(100).is_err());
         assert_eq!(fetch(101).unwrap().bytes.len(), 101);
+    }
+
+    /// Guards: persisted format: a browser-mode address is saved as `final_url`,
+    /// so a hash route must survive a request that is not redirected.
+    #[test]
+    fn final_url_keeps_requested_fragment() {
+        let url = serve(ok_response("text/html", b"ok"));
+        let response = http_get_stream_with_extra_headers(
+            &format!("{url}app#/home"),
+            &RequestHeaders::browser(),
+            &[],
+            Duration::from_secs(5),
+        )
+        .unwrap();
+        assert_eq!(response.final_url, format!("{url}app#/home"));
+    }
+
+    /// Spaces and other characters the url crate percent-encodes are sent, not
+    /// refused before the request.
+    #[test]
+    fn unencoded_path_is_sent() {
+        let url = serve(ok_response("text/plain", b"ok"));
+        let response = http_get_bytes_capped(
+            &format!("{url}a b"),
+            &RequestHeaders::browser(),
+            10,
+            Duration::from_secs(5),
+        )
+        .unwrap();
+        assert_eq!(response.final_url, format!("{url}a%20b"));
     }
 
     /// Guards: regression: CDNs send manifests gzip-encoded unasked. The body is

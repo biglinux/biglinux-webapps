@@ -55,7 +55,7 @@ See `INVARIANTS.md` for the enforced contract (subprocess argv, path canonicaliz
 | Threat | Mitigation |
 |--------|-----------|
 | Spoofing | URL scheme allowlist, per-app origin pinning |
-| Tampering | atomic tmp+rename writes; exclusive advisory lock (`fs4` `FileExt::lock` on `webapps.json.lock`) across every read-modify-write transaction |
+| Tampering | atomic tmp+rename writes; exclusive advisory lock (std `File::lock` on `webapps.json.lock`) across every read-modify-write transaction |
 | Repudiation | logs via `log` + `env_logger` |
 | Information disclosure | per-app profile dir isolation |
 | DoS | favicon/manifest fetch size + timeout caps (`crates/webapps-manager/src/favicon/download.rs`) |
