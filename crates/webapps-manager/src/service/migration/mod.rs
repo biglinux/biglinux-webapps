@@ -132,17 +132,20 @@ fn migrate_once(
             } else if updated.desktop_file_name().is_none() {
                 updated.app_file = desktop::viewer_desktop_filename(&updated.app_url);
             }
-            if updated.app_file != app.app_file {
-                anyhow::ensure!(
-                    !transaction
-                        .collection
-                        .webapps
-                        .iter()
-                        .any(|other| other.app_file == updated.app_file)
-                        && !config::applications_dir().join(&updated.app_file).exists(),
-                    "Desktop migration collision: {}",
+            if updated.app_file != app.app_file
+                && (transaction
+                    .collection
+                    .webapps
+                    .iter()
+                    .any(|other| other.app_file == updated.app_file)
+                    || config::applications_dir().join(&updated.app_file).exists())
+            {
+                log::warn!(
+                    "Keeping {} as is: {} is already taken",
+                    app.app_file,
                     updated.app_file
                 );
+                continue;
             }
             if icons {
                 if let Some(destination) = desktop::icon_destination(&updated) {
