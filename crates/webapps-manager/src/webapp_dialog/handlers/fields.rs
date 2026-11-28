@@ -140,12 +140,14 @@ pub(crate) fn setup_browser_handler(
                 );
                 super::super::ui::update_browser_icon(&browser_icon, &webapp_cell.borrow());
                 profile_row.set_visible(selection.browser_id != BrowserId::VIEWER);
-                // A save error may name the profile row this choice just hid.
-                if let Some(profile_entry) = profile_entry.upgrade() {
-                    super::lifecycle::clear_row_error(&profile_entry);
-                }
-                if let Some(dialog) = dialog_ref.upgrade() {
-                    super::lifecycle::hide_save_error(&dialog);
+                // A save error may name the profile row the internal browser hides.
+                if selection.browser_id == BrowserId::VIEWER {
+                    if let Some(profile_entry) = profile_entry.upgrade() {
+                        super::lifecycle::clear_row_error(&profile_entry);
+                    }
+                    if let Some(dialog) = dialog_ref.upgrade() {
+                        super::lifecycle::hide_save_error(&dialog);
+                    }
                 }
             },
         );
