@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-webapps 4.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/biglinux-webapps/issues\n"
-"POT-Creation-Date: 2026-11-28 08:11+0000\n"
+"POT-Creation-Date: 2026-11-28 08:22+0000\n"
 "PO-Revision-Date: 2026-10-03 09:25+0000\n"
 "Last-Translator: Codex (AI-assisted translation review)\n"
 "Language-Team: Chinese (Taiwan)\n"
@@ -33,6 +33,7 @@ msgstr "隱藏標題列；將游標移至頂端邊緣即可再次顯示。"
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:147
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:205
 #: crates/webapps-manager/src/window/list.rs:180
+#: crates/webapps-viewer/src/window/navigation/webview.rs:132
 msgid "Cancel"
 msgstr "取消"
 
@@ -568,7 +569,7 @@ msgstr "開發人員工具"
 msgid "Menu"
 msgstr "選單"
 
-#: crates/webapps-viewer/src/window/context_menu.rs:25
+#: crates/webapps-viewer/src/window/context_menu.rs:28
 msgid "Open Link in Browser"
 msgstr "在瀏覽器中開啟連結"
 
@@ -579,6 +580,14 @@ msgstr "下載完成"
 #: crates/webapps-viewer/src/window/downloads/mod.rs:45
 msgid "Save File"
 msgstr "儲存檔案"
+
+#: crates/webapps-viewer/src/window/navigation/webview.rs:129
+msgid "Open in Another Application?"
+msgstr ""
+
+#: crates/webapps-viewer/src/window/navigation/webview.rs:134
+msgid "Open"
+msgstr ""
 
 #: crates/webapps-viewer/src/window/permissions/mod.rs:111
 msgid "Camera Access"

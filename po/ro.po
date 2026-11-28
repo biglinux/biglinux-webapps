@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-webapps\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/biglinux-webapps/issues\n"
-"POT-Creation-Date: 2026-11-28 08:11+0000\n"
+"POT-Creation-Date: 2026-11-28 08:22+0000\n"
 "PO-Revision-Date: 2026-10-03 09:25+0000\n"
 "Last-Translator: Codex (AI-assisted translation review)\n"
 "Language-Team: ro\n"
@@ -46,6 +46,7 @@ msgstr ""
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:147
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:205
 #: crates/webapps-manager/src/window/list.rs:180
+#: crates/webapps-viewer/src/window/navigation/webview.rs:132
 msgid "Cancel"
 msgstr "Anulează"
 
@@ -795,7 +796,7 @@ msgstr "Instrumente pentru dezvoltatori"
 msgid "Menu"
 msgstr "Meniu"
 
-#: crates/webapps-viewer/src/window/context_menu.rs:25
+#: crates/webapps-viewer/src/window/context_menu.rs:28
 msgid "Open Link in Browser"
 msgstr "Deschide linkul în browser"
 
@@ -806,6 +807,14 @@ msgstr "Descărcare finalizată"
 #: crates/webapps-viewer/src/window/downloads/mod.rs:45
 msgid "Save File"
 msgstr "Salvează fișierul"
+
+#: crates/webapps-viewer/src/window/navigation/webview.rs:129
+msgid "Open in Another Application?"
+msgstr ""
+
+#: crates/webapps-viewer/src/window/navigation/webview.rs:134
+msgid "Open"
+msgstr ""
 
 #: crates/webapps-viewer/src/window/permissions/mod.rs:111
 msgid "Camera Access"

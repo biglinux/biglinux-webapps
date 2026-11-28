@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-webapps 4.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/biglinux-webapps/issues\n"
-"POT-Creation-Date: 2026-11-28 08:11+0000\n"
+"POT-Creation-Date: 2026-11-28 08:22+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -29,7 +29,7 @@ msgstr ""
 msgid "Hide the titlebar; reveal it by moving the cursor to the top edge."
 msgstr ""
 
-#: crates/webapps-manager/src/browser_dialog.rs:151 crates/webapps-manager/src/webapp_dialog/ui/shell.rs:38 crates/webapps-manager/src/window/actions/remove_all.rs:25 crates/webapps-manager/src/window/actions/remove_multiple.rs:147 crates/webapps-manager/src/window/actions/remove_multiple.rs:205 crates/webapps-manager/src/window/list.rs:180
+#: crates/webapps-manager/src/browser_dialog.rs:151 crates/webapps-manager/src/webapp_dialog/ui/shell.rs:38 crates/webapps-manager/src/window/actions/remove_all.rs:25 crates/webapps-manager/src/window/actions/remove_multiple.rs:147 crates/webapps-manager/src/window/actions/remove_multiple.rs:205 crates/webapps-manager/src/window/list.rs:180 crates/webapps-viewer/src/window/navigation/webview.rs:132
 msgid "Cancel"
 msgstr ""
 
@@ -516,7 +516,7 @@ msgstr ""
 msgid "Menu"
 msgstr ""
 
-#: crates/webapps-viewer/src/window/context_menu.rs:25
+#: crates/webapps-viewer/src/window/context_menu.rs:28
 msgid "Open Link in Browser"
 msgstr ""
 
@@ -526,6 +526,14 @@ msgstr ""
 
 #: crates/webapps-viewer/src/window/downloads/mod.rs:45
 msgid "Save File"
+msgstr ""
+
+#: crates/webapps-viewer/src/window/navigation/webview.rs:129
+msgid "Open in Another Application?"
+msgstr ""
+
+#: crates/webapps-viewer/src/window/navigation/webview.rs:134
+msgid "Open"
 msgstr ""
 
 #: crates/webapps-viewer/src/window/permissions/mod.rs:111
