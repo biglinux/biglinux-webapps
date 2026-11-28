@@ -23,7 +23,13 @@ pub(super) fn install_shortcuts(
         clone!(
             #[weak]
             add_btn,
-            move || add_btn.emit_clicked()
+            // GTK emits clicked on an insensitive button too; Add stays off
+            // until a browser is detected.
+            move || {
+                if add_btn.is_sensitive() {
+                    add_btn.emit_clicked();
+                }
+            }
         ),
     );
     app.set_accels_for_action("win.add-webapp", &["<Ctrl>n"]);
@@ -42,10 +48,12 @@ pub(super) fn install_shortcuts(
     desktop::install_action(
         window,
         "quit",
+        // Closing the window runs its close-request (geometry is saved there);
+        // the application ends with its last window.
         clone!(
             #[weak]
-            app,
-            move || app.quit()
+            window,
+            move || window.close()
         ),
     );
     app.set_accels_for_action("win.quit", &["<Ctrl>q"]);

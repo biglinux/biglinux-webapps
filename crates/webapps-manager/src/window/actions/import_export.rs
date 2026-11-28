@@ -1,4 +1,4 @@
-use gettextrs::gettext;
+use gettextrs::{gettext, ngettext};
 
 use crate::platform::desktop;
 use crate::platform::file_dialogs::FilePicker;
@@ -57,9 +57,23 @@ pub(super) fn install_export_action(context: &WindowContext) {
 }
 
 fn format_import_result_message(imported: usize, duplicates: usize) -> String {
-    gettext("Imported {imported}, skipped {dups} duplicates")
-        .replace("{imported}", &imported.to_string())
-        .replace("{dups}", &duplicates.to_string())
+    let plural = |count: usize| u32::try_from(count).unwrap_or(u32::MAX);
+    let imported_text = ngettext(
+        "Imported {count} WebApp.",
+        "Imported {count} WebApps.",
+        plural(imported),
+    )
+    .replace("{count}", &imported.to_string());
+    if duplicates == 0 {
+        return imported_text;
+    }
+    let skipped_text = ngettext(
+        "Skipped {count} duplicate.",
+        "Skipped {count} duplicates.",
+        plural(duplicates),
+    )
+    .replace("{count}", &duplicates.to_string());
+    format!("{imported_text} {skipped_text}")
 }
 
 fn export_status_message(status: &str) -> String {
