@@ -52,15 +52,28 @@ fn resolve_browser_url_uncached(url: &str, accept_language: &str) -> String {
         Duration::from_secs(5),
     ) {
         Ok(response) => {
-            if response.final_url != url {
-                log::info!("Resolved {url} → {}", response.final_url);
+            let resolved = same_origin_redirect(url, &response.final_url);
+            if resolved != url {
+                log::info!("Resolved {url} → {resolved}");
             }
-            response.final_url
+            resolved
         }
         Err(err) => {
             log::warn!("Resolve {url}: request failed: {err}");
             url.to_string()
         }
+    }
+}
+
+/// The redirect target when it stays on `url`'s origin (a locale path such as
+/// Spotify's `/intl-pt/`), else `url`. A session-less request is sent to a login
+/// page on another host (every Google app lands on `accounts.google.com`), and
+/// the browser leaves it once signed in, so that target names no launcher.
+fn same_origin_redirect(url: &str, final_url: &str) -> String {
+    let origin = |raw: &str| url::Url::parse(raw).ok().map(|parsed| parsed.origin());
+    match (origin(url), origin(final_url)) {
+        (Some(requested), Some(reached)) if requested == reached => final_url.to_string(),
+        _ => url.to_string(),
     }
 }
 
@@ -189,6 +202,53 @@ mod tests {
         assert!(derive_accept_language("C").is_empty());
         assert!(derive_accept_language("POSIX").is_empty());
         assert!(derive_accept_language("").is_empty());
+    }
+
+    #[test]
+    fn redirect_kept_only_within_origin() {
+        assert_eq!(
+            same_origin_redirect(
+                "https://open.spotify.com/",
+                "https://open.spotify.com/intl-pt/"
+            ),
+            "https://open.spotify.com/intl-pt/"
+        );
+        for login in [
+            "https://accounts.google.com/v3/signin/identifier?continue=https://calendar.google.com/calendar/u/0/r",
+            "http://calendar.google.com/",
+            "https://calendar.google.com:8443/",
+            "not a url",
+        ] {
+            assert_eq!(
+                same_origin_redirect("https://calendar.google.com/", login),
+                "https://calendar.google.com/",
+                "{login}"
+            );
+        }
+    }
+
+    /// Serves one response per accepted connection on a fresh local port.
+    fn serve(response: String) -> String {
+        use std::io::{Read, Write};
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let url = format!("http://{}/", listener.local_addr().unwrap());
+        std::thread::spawn(move || {
+            for mut stream in listener.incoming().flatten() {
+                let mut request = [0; 2048];
+                let _ = stream.read(&mut request);
+                let _ = stream.write_all(response.as_bytes());
+            }
+        });
+        url
+    }
+
+    #[test]
+    fn cross_origin_login_redirect_ignored() {
+        let login = serve("HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\r\n".into());
+        let app = serve(format!(
+            "HTTP/1.1 302 Found\r\nLocation: {login}signin\r\nContent-Length: 0\r\n\r\n"
+        ));
+        assert_eq!(resolve_browser_url_uncached(&app, ""), app);
     }
 
     #[test]
