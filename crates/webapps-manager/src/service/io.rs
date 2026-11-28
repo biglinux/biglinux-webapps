@@ -35,7 +35,13 @@ pub fn export_webapps(zip_path: &Path) -> Result<String> {
             .and_then(|s| s.to_str())
             .unwrap_or("png");
         let relative = format!("icons/{index}.{extension}");
-        fs::copy(icon_path, stage.path().join(&relative)).context("Export saved icon")?;
+        // A missing icon costs that webapp its picture, not the whole backup.
+        if let Err(error) = fs::copy(icon_path, stage.path().join(&relative)) {
+            log::warn!("Exporting {} without its icon: {error}", app.app_name);
+            app.app_icon.clear();
+            app.app_icon_url.clear();
+            continue;
+        }
         app.app_icon = relative.clone();
         app.app_icon_url = relative;
     }

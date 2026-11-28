@@ -427,3 +427,25 @@ fn url_edit_keeps_default_profile() {
     );
     assert!(!profile(&saved.app_file).exists());
 }
+
+#[test]
+#[serial]
+fn export_survives_missing_icon() {
+    let _sandbox = XdgSandbox::new();
+    let source = config::data_dir().join("source.png");
+    fs::create_dir_all(config::data_dir()).unwrap();
+    fs::write(&source, b"icon").unwrap();
+    let mut app = make_app("Lost", "https://example.com/lost");
+    app.app_icon = source.to_string_lossy().into_owned();
+    webapps_manager::service::create_webapp(&app).unwrap();
+    let saved = webapps_manager::service::load_webapps().webapps.remove(0);
+    fs::remove_file(&saved.app_icon).unwrap();
+
+    let archive = config::cache_dir().join("backup.zip");
+    webapps_manager::service::export_webapps(&archive).unwrap();
+    webapps_manager::service::delete_all_webapps().unwrap();
+    assert_eq!(
+        webapps_manager::service::import_webapps(&archive).unwrap(),
+        (1, 0)
+    );
+}
