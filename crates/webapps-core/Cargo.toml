@@ -19,7 +19,7 @@ tempfile.workspace = true
 
 [dev-dependencies]
 tempfile = "3"
-serial_test = "3"
+serial_test = "4"
 
 [[test]]
 name = "i18n_startup"
