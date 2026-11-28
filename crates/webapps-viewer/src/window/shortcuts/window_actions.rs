@@ -40,7 +40,7 @@ pub(super) fn register_fullscreen_actions(
     );
     app.set_accels_for_action("win.toggle-fullscreen", &["F11"]);
 
-    desktop::install_action(
+    let exit_fullscreen = desktop::install_action(
         window,
         "exit-fullscreen",
         clone!(
@@ -60,6 +60,13 @@ pub(super) fn register_fullscreen_actions(
         ),
     );
     app.set_accels_for_action("win.exit-fullscreen", &["Escape"]);
+    // An enabled action consumes Escape before the page sees it; pages close
+    // their own menus and players with it, so the action lives only while
+    // the window is fullscreen.
+    exit_fullscreen.set_enabled(window.is_fullscreen());
+    window.connect_fullscreened_notify(move |window| {
+        exit_fullscreen.set_enabled(window.is_fullscreen());
+    });
 }
 
 pub(super) fn register_close_action(window: &adw::ApplicationWindow, app: &gtk::Application) {

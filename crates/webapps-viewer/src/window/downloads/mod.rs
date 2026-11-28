@@ -46,7 +46,13 @@ pub(super) fn handle_download(window: &adw::ApplicationWindow, download: &webkit
             .initial_name(suggested)
             .save_result(&window, move |result| match result {
                 Ok(Some(path)) => download.set_destination(&path.to_string_lossy()),
-                _ => download.cancel(),
+                Ok(None) => download.cancel(),
+                Err(error) => {
+                    if !error.matches(gtk::DialogError::Dismissed) {
+                        log::warn!("Save chooser failed: {error}");
+                    }
+                    download.cancel();
+                }
             });
         true
     });

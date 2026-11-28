@@ -129,9 +129,7 @@ pub(super) fn prompt_permission<F: FnOnce(Option<bool>) + 'static>(
         ),
     };
 
-    // Custom appearances (Destructive deny + Suggested allow). Build via the
-    // confirm helper with cancel-id "deny" so the shared adapter owns layout,
-    // then override the deny appearance after the fact.
+    // Deny is the cancel and default response; Allow is the suggested one.
     let dialog = dialogs::confirm_dialog_with_cancel_id(
         &title,
         &body,
@@ -141,7 +139,7 @@ pub(super) fn prompt_permission<F: FnOnce(Option<bool>) + 'static>(
         &gettext("Allow"),
         false,
     );
-    dialog.set_response_appearance("deny", adw::ResponseAppearance::Destructive);
+    dialog.set_response_appearance("allow", adw::ResponseAppearance::Suggested);
     dialog.set_close_response("dismiss");
 
     let on_result = std::cell::RefCell::new(Some(on_result));

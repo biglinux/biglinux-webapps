@@ -42,6 +42,9 @@ impl FilePicker {
         if let Some(name) = &self.initial_name {
             dialog.set_initial_name(Some(name));
         }
+        if let Some(downloads) = glib::user_special_dir(glib::UserDirectory::Downloads) {
+            dialog.set_initial_folder(Some(&gio::File::for_path(downloads)));
+        }
         dialog
     }
 }
