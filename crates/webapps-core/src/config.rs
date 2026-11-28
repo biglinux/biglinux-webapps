@@ -55,8 +55,13 @@ pub fn is_flatpak() -> bool {
 }
 
 pub fn share_dir() -> PathBuf {
-    if let Some(prefix) = std::env::var_os("BIGLINUX_WEBAPPS_PREFIX") {
-        return PathBuf::from(prefix).join("share");
+    // Tests point the share dir at the source tree; a release build never reads
+    // it, so the environment cannot swap the browser registry.
+    #[cfg(debug_assertions)]
+    {
+        if let Some(prefix) = std::env::var_os("BIGLINUX_WEBAPPS_PREFIX") {
+            return PathBuf::from(prefix).join("share");
+        }
     }
     if is_flatpak() {
         return PathBuf::from("/app/share");
