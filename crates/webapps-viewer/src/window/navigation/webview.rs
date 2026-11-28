@@ -87,9 +87,9 @@ pub(crate) fn connect_new_window_requests(webview: &webkit::WebView) {
         let current = wv.uri().map(|g| g.to_string()).unwrap_or_default();
         if is_same_origin(&current, &uri) {
             wv.load_uri(&uri);
-        } else {
-            // Cross-origin window.open() / target=_blank → hand off to system default browser
-            // to avoid leaking webapp session cookies into untrusted content.
+        } else if is_external_handoff(&uri) {
+            // Cross-origin window.open() / target=_blank goes to the system browser,
+            // so other sites never run inside the webapp's session.
             if let Err(err) =
                 gio::AppInfo::launch_default_for_uri(&uri, gio::AppLaunchContext::NONE)
             {
@@ -98,9 +98,17 @@ pub(crate) fn connect_new_window_requests(webview: &webkit::WebView) {
                 );
                 wv.load_uri(&uri);
             }
+        } else {
+            log::warn!("Refusing to open {uri}: pages may only hand off web and mail links");
         }
         None
     });
+}
+
+/// Schemes a page may hand to the desktop's default handler. Any other scheme
+/// would let web content start an arbitrary registered handler without a prompt.
+fn is_external_handoff(uri: &str) -> bool {
+    url::Url::parse(uri).is_ok_and(|url| matches!(url.scheme(), "http" | "https" | "mailto"))
 }
 
 fn is_same_origin(current: &str, target: &str) -> bool {
@@ -120,7 +128,7 @@ fn is_same_origin(current: &str, target: &str) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::is_same_origin;
+    use super::{is_external_handoff, is_same_origin};
 
     #[test]
     fn same_host_and_scheme_is_same_origin() {
@@ -152,6 +160,26 @@ mod tests {
             "https://example.com/page",
             "https://example.com:8443/page",
         ));
+    }
+
+    #[test]
+    fn handoff_limited_to_web_and_mail() {
+        for uri in [
+            "https://other.example/",
+            "http://other.example/",
+            "mailto:a@b.example",
+        ] {
+            assert!(is_external_handoff(uri), "{uri}");
+        }
+        for uri in [
+            "file:///home/user/run.sh",
+            "ssh://host.example",
+            "steam://run/1",
+            "javascript:alert(1)",
+            "not a uri",
+        ] {
+            assert!(!is_external_handoff(uri), "{uri}");
+        }
     }
 
     #[test]
