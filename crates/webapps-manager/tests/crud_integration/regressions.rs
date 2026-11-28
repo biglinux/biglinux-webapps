@@ -355,3 +355,29 @@ fn desktop_launch_preserves_profile_spaces_and_literal_url_percentages() {
         .lines()
         .any(|arg| arg == "--app=https://example.com/a%20b?q=%25"));
 }
+
+#[test]
+#[serial]
+fn deleting_icons_host_keeps_icon_store() {
+    let _sandbox = XdgSandbox::new();
+    let icon_source = config::data_dir().join("source.png");
+    fs::create_dir_all(config::data_dir()).unwrap();
+    fs::write(&icon_source, b"\x89PNG\r\n").unwrap();
+    let mut kept = make_app("Kept", "https://example.com/kept");
+    kept.app_icon = icon_source.to_string_lossy().into_owned();
+    webapps_manager::service::create_webapp(&kept).unwrap();
+    let favicon_cache = config::cache_dir().join("favicons");
+    fs::create_dir_all(&favicon_cache).unwrap();
+
+    webapps_manager::service::create_webapp(&make_app("Icons", "http://icons/")).unwrap();
+    let doomed = webapps_manager::service::load_webapps()
+        .webapps
+        .into_iter()
+        .find(|app| app.app_name == "Icons")
+        .unwrap();
+    webapps_manager::service::delete_webapp(&doomed, false).unwrap();
+
+    let saved = webapps_manager::service::load_webapps();
+    assert!(std::path::Path::new(&saved.webapps[0].app_icon).is_file());
+    assert!(favicon_cache.is_dir());
+}
