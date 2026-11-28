@@ -3,7 +3,7 @@ pkgname=biglinux-webapps
 pkgver=$(date +%y.%m.%d)
 pkgrel=$(date +%H%M)
 arch=('x86_64')
-license=('GPL')
+license=('GPL-3.0-or-later')
 url="https://github.com/biglinux/$pkgname"
 pkgdesc="Installs and removes BigLinux WebApps"
 depends=(
@@ -14,12 +14,10 @@ depends=(
 	'gettext'
 	'xdg-utils'
 	'desktop-file-utils'
-	'imagemagick'
 	'p7zip'
 )
 makedepends=('rust' 'cargo' 'gettext' 'rsync')
 optdepends=(
-	'dconf: GNOME app-folder integration'
 	'flatpak: detect Flatpak browsers as webapp targets'
 )
 
@@ -114,8 +112,8 @@ fi
 
 prepare() {
 	# Skip when there is no local source (git path will populate srcdir) or
-	# when a previous phase already mirrored the tree — re-running the mirror
-	# would erase cargo's `target/` between build() and package().
+	# when this phase re-sources the PKGBUILD from the mirror, which is then
+	# its own source.
 	if [ -z "${_local_root}" ] || [ "${_already_prepared}" = "1" ]; then
 		return 0
 	fi
@@ -134,6 +132,7 @@ prepare() {
 	rsync -a --delete \
 		--exclude='/target' \
 		--exclude='/.git' \
+		--exclude='/.agent' \
 		--exclude='/pkgbuild/pkg' \
 		--exclude='/pkgbuild/src' \
 		--exclude='*.pkg.tar.*' \
