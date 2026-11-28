@@ -97,17 +97,6 @@ pub fn save_geometry<W: IsA<gtk::Window>>(window: &W, path: &PathBuf) {
     }
 }
 
-/// Attach load-on-build + save-on-close to an `adw::Window` dialog.
-pub fn bind_dialog(window: &adw::Window, filename: &str, default_width: i32, default_height: i32) {
-    let path = geometry_path(filename);
-    load_geometry(window, &path, default_width, default_height);
-
-    window.connect_close_request(move |win| {
-        save_geometry(win, &path);
-        gtk::glib::Propagation::Proceed
-    });
-}
-
 /// Attach load-on-build + save-on-close to an `adw::Dialog`.
 ///
 /// `AdwDialog` does not expose the "maximized" concept; only content size

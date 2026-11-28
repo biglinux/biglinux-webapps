@@ -37,7 +37,7 @@ pub(super) fn present(parent: &adw::ApplicationWindow) {
 fn add_shortcut(group: &adw::PreferencesGroup, label: &str, accel: &str) {
     let row = InfoRow::new(InfoRowSpec::new(label)).into_root();
     let accel_label = gtk::Label::builder()
-        .label(format!("<tt>{}</tt>", glib_escape(accel)))
+        .label(format!("<tt>{}</tt>", glib::markup_escape_text(accel)))
         .use_markup(true)
         .build();
     accel_label.add_css_class("dim-label");
@@ -47,8 +47,4 @@ fn add_shortcut(group: &adw::PreferencesGroup, label: &str, accel: &str) {
     ))]);
     row.add_suffix(&accel_label);
     group.add(&row);
-}
-
-fn glib_escape(input: &str) -> String {
-    input.replace('<', "&lt;").replace('>', "&gt;")
 }

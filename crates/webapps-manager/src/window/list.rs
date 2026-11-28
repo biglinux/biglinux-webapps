@@ -66,7 +66,6 @@ pub(super) fn populate_list(context: &WindowContext) {
 
 pub(super) fn open_add_dialog(context: &WindowContext) {
     let mut new_app = WebApp::default();
-    new_app.app_file = service::generate_app_file(&new_app.browser, &new_app.app_url);
     if let Some(default_browser) = context.browsers.borrow().default_browser() {
         new_app.browser = default_browser.browser_id.clone();
     }
@@ -99,7 +98,6 @@ pub(super) fn open_template_gallery(context: &WindowContext) {
         if let Some(default_browser) = context.browsers.borrow().default_browser() {
             new_app.browser = default_browser.browser_id.clone();
         }
-        new_app.app_file = service::generate_app_file(&new_app.browser, &new_app.app_url);
 
         let after_save = context.clone();
         webapp_dialog::show(

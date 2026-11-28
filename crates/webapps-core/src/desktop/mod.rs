@@ -8,11 +8,10 @@ mod sanitize;
 mod wm_class;
 
 pub use builder::generate_desktop_entry;
-pub use icon::{icon_destination, persist_icon, webapp_icons_dir};
+pub use icon::{icon_destination, webapp_icons_dir};
 pub use paths::{
-    desktop_file_id, desktop_file_path, install_desktop_entry, legacy_host_desktop_file_id,
-    refresh_desktop_database, remove_desktop_entry, remove_desktop_file, viewer_app_id,
-    viewer_desktop_filename,
+    desktop_file_id, desktop_file_path, legacy_host_desktop_file_id, refresh_desktop_database,
+    viewer_app_id, viewer_desktop_filename,
 };
 pub use wm_class::{
     canonical_browser_desktop_filename, chromium_browser_app_id, viewer_application_id,
