@@ -38,6 +38,8 @@ impl RequestHeaders {
     }
 }
 
+/// # Errors
+/// Fails when the request cannot be sent or the body exceeds `max_bytes`.
 pub fn http_get_bytes_capped(
     url: &str,
     headers: &RequestHeaders,
@@ -53,6 +55,8 @@ pub fn http_get_bytes_capped(
     read_capped(response, max_bytes)
 }
 
+/// # Errors
+/// Fails when a header is invalid or the request cannot be sent.
 pub fn http_get_stream_with_extra_headers(
     url: &str,
     headers: &RequestHeaders,

@@ -1,3 +1,8 @@
+#![expect(
+    clippy::unwrap_used,
+    reason = "fixture setup outside #[test] functions fails the test on error"
+)]
+
 use serial_test::serial;
 use std::{
     collections::HashMap,

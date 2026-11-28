@@ -15,7 +15,7 @@ pub(super) fn install_import_action(context: &WindowContext) {
         FilePicker::new(gettext("Import WebApps"))
             .pattern_filter(&gettext("ZIP files"), &["*.zip"])
             .open(&*parent, move |path| {
-                let context = context_inner.clone();
+                let context = context_inner;
                 ui_async::run_with_result(
                     move || service::import_webapps(&path),
                     move |result| match result {
@@ -40,7 +40,7 @@ pub(super) fn install_export_action(context: &WindowContext) {
         FilePicker::save_file(gettext("Export WebApps"))
             .initial_name("webapps-export.zip")
             .save(&*parent, move |path| {
-                let context = context_inner.clone();
+                let context = context_inner;
                 ui_async::run_with_result(
                     move || service::export_webapps(&path),
                     move |result| match result {

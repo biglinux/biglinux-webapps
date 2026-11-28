@@ -151,10 +151,16 @@ impl WebApp {
             || self.app_file.to_lowercase().contains(&query)
     }
 
+    /// # Errors
+    /// Fails when `app_url` is not a valid webapp URL.
     pub fn normalized_url(&self) -> Result<WebAppUrl, UrlValidationError> {
         WebAppUrl::parse(&self.app_url)
     }
 
+    /// Checks every field that becomes a path, an argv item or a desktop key.
+    ///
+    /// # Errors
+    /// Names the first field that fails its validation.
     pub fn validate_domain(&self) -> Result<()> {
         self.normalized_url()?;
         self.category_list().validate()?;

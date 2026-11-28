@@ -24,3 +24,6 @@ serial_test = "3"
 [[test]]
 name = "i18n_startup"
 harness = false
+
+[lints]
+workspace = true

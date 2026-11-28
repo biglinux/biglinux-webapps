@@ -97,6 +97,10 @@ pub fn desktop_file_path(webapp: &WebApp) -> PathBuf {
     config::applications_dir().join(filename)
 }
 
+/// Writes the launcher for `webapp` into the applications directory, atomically.
+///
+/// # Errors
+/// Fails when the directory cannot be created or the file cannot be replaced.
 pub fn install_desktop_entry(webapp: &WebApp) -> Result<()> {
     let path = desktop_file_path(webapp);
     if let Some(parent) = path.parent() {
@@ -108,6 +112,10 @@ pub fn install_desktop_entry(webapp: &WebApp) -> Result<()> {
     Ok(())
 }
 
+/// Removes the launcher for `webapp`; a missing file is not an error.
+///
+/// # Errors
+/// Fails when the existing file cannot be removed.
 pub fn remove_desktop_entry(webapp: &WebApp) -> Result<()> {
     let path = desktop_file_path(webapp);
     if path.exists() {
@@ -117,6 +125,10 @@ pub fn remove_desktop_entry(webapp: &WebApp) -> Result<()> {
     Ok(())
 }
 
+/// Removes `filename` from the applications directory; a missing file is not an error.
+///
+/// # Errors
+/// Fails when the existing file cannot be removed.
 pub fn remove_desktop_file(filename: &str) -> Result<()> {
     let path = config::applications_dir().join(filename);
     if path.exists() {

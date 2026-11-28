@@ -1,6 +1,10 @@
 use anyhow::{Context, Result};
 use std::{fs, io::Write, path::Path};
 
+/// Replaces `path` with `bytes` through a synced temporary file in the same directory.
+///
+/// # Errors
+/// Fails when `path` has no parent, or the directory, the temporary file or the rename fails.
 pub fn write_atomic(path: &Path, bytes: &[u8]) -> Result<()> {
     let parent = path.parent().context("File has no parent directory")?;
     let parent = if parent.as_os_str().is_empty() {

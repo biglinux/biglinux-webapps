@@ -59,23 +59,18 @@ pub fn show(
         webapp_cell.clone(),
         browsers.clone(),
         drm_required.clone(),
-        skip_auto_detect.clone(),
+        skip_auto_detect,
         debounce_handle.clone(),
     );
     handlers::setup_name_handler(&widgets, webapp_cell.clone());
     handlers::setup_category_handler(&widgets, webapp_cell.clone());
-    handlers::setup_browser_handler(
-        &widgets,
-        webapp_cell.clone(),
-        browsers.clone(),
-        drm_required.clone(),
-    );
+    handlers::setup_browser_handler(&widgets, webapp_cell.clone(), browsers, drm_required);
     handlers::setup_profile_handlers(&widgets, webapp_cell.clone());
     handlers::setup_detection_handler(&widgets, webapp_cell.clone());
     handlers::setup_favicon_picker(&widgets, webapp_cell.clone());
     handlers::setup_icon_picker(&widgets, webapp_cell.clone());
     handlers::setup_cancel_handler(&widgets);
-    handlers::setup_save_handler(&widgets, webapp_cell.clone(), is_new, on_done);
+    handlers::setup_save_handler(&widgets, webapp_cell, is_new, on_done);
     handlers::setup_destroy_handler(&widgets.dialog, debounce_handle);
 
     widgets.dialog.present(Some(parent));

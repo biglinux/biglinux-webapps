@@ -67,7 +67,6 @@ pub fn build(app: &adw::Application) {
         shell.default_height,
     );
     {
-        let geometry_path = geometry_path.clone();
         window.connect_close_request(move |win| {
             geometry::save_geometry(win, &geometry_path);
             glib::Propagation::Proceed

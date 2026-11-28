@@ -80,7 +80,7 @@ fn parse_browser_exec(exec: &str, app: &mut WebApp) {
         } else if let Some(value) = part.strip_prefix("--profile-directory=") {
             app.app_profile = value.trim_matches('"').to_string();
         } else if index == 2 && !part.starts_with('-') && !part.contains('=') {
-            app.browser = part.to_string();
+            app.browser = part.clone();
         }
     }
 }

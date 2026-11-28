@@ -158,7 +158,6 @@ pub(super) fn handle_browser_change(context: WindowContext, app: &WebApp) {
                 }
             }
             let updated = app_cell.borrow().clone();
-            let after_change = after_change.clone();
             ui_async::run_with_result(
                 move || service::update_webapp(&updated),
                 move |result| match result {

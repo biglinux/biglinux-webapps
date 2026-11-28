@@ -36,7 +36,7 @@ fn swap_settle() -> Duration {
 ///
 /// Falls back to calling `launch` without swapping when the lock is held
 /// by another instance of `big-webapps-exec`.
-pub fn swap_and_launch<F: FnOnce()>(filename: &str, launch: F) {
+pub fn swap_and_launch<T>(filename: &str, launch: impl FnOnce() -> T) -> T {
     let home = std::env::var("HOME").unwrap_or_default();
     let apps_dir = format!("{home}/.local/share/applications");
 
@@ -59,15 +59,16 @@ pub fn swap_and_launch<F: FnOnce()>(filename: &str, launch: F) {
             let _ = fs::copy(&full_path, &orig_path);
             thread::sleep(swap_settle());
 
-            launch();
+            let launched = launch();
 
             thread::sleep(swap_settle());
             let _ = fs::rename(&bkp_path, &orig_path);
             release_lock(fd, &lock_path);
+            launched
         }
         None => {
             // Another instance holds the lock — launch without icon swap
-            launch();
+            launch()
         }
     }
 }

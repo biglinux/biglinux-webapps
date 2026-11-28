@@ -108,10 +108,8 @@ fn open_dialog(context: &WindowContext) {
     }
 
     {
-        let select_all_ref = select_all.clone();
-        let selected = selected.clone();
         for (_, check) in selected.borrow().iter() {
-            let select_all_ref = select_all_ref.clone();
+            let select_all_ref = select_all.clone();
             let selected = selected.clone();
             check.connect_toggled(move |_| {
                 let all_on = selected.borrow().iter().all(|(_, c)| c.is_active());
@@ -148,7 +146,6 @@ fn open_dialog(context: &WindowContext) {
 
     {
         let d = dialog.clone();
-        let selected = selected.clone();
         let context = context.clone();
         remove_btn.connect_clicked(move |_| {
             let to_delete: Vec<WebApp> = selected

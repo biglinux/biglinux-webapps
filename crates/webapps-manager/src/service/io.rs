@@ -11,6 +11,11 @@ use super::{create_webapp, try_load_webapps};
 /// Max size per extracted file from import zip → prevent decompression bombs
 const MAX_EXTRACTED_FILE_BYTES: u64 = 50 * 1024 * 1024; // 50 MB
 
+/// Writes every saved webapp and its icon into a zip at `zip_path`; returns
+/// `"no_webapps"` when there is nothing to export and `"ok"` otherwise.
+///
+/// # Errors
+/// Fails when the registry cannot be read, an icon cannot be copied, or 7z fails.
 pub fn export_webapps(zip_path: &Path) -> Result<String> {
     let mut col = try_load_webapps()?;
     if col.webapps.is_empty() {
@@ -53,6 +58,11 @@ pub fn export_webapps(zip_path: &Path) -> Result<String> {
     Ok("ok".into())
 }
 
+/// Creates each webapp of the archive at `zip_path`; returns `(imported, skipped)`.
+///
+/// # Errors
+/// Fails when the archive cannot be listed or read, its manifest is not valid JSON, or
+/// it exceeds the entry, size or webapp count caps.
 pub fn import_webapps(zip_path: &Path) -> Result<(usize, usize)> {
     let manifest = read_archive_entry_to_string(zip_path, "webapps.json", MAX_EXTRACTED_FILE_BYTES)
         .context("Read webapps.json from import archive")?;

@@ -102,9 +102,8 @@ pub fn bind_dialog(window: &adw::Window, filename: &str, default_width: i32, def
     let path = geometry_path(filename);
     load_geometry(window, &path, default_width, default_height);
 
-    let path_for_close = path.clone();
     window.connect_close_request(move |win| {
-        save_geometry(win, &path_for_close);
+        save_geometry(win, &path);
         gtk::glib::Propagation::Proceed
     });
 }
@@ -122,10 +121,8 @@ pub fn bind_adw_dialog(
 ) {
     let path = geometry_path(filename);
     load_adw_dialog(dialog, &path, default_width, default_height);
-
-    let path_for_close = path.clone();
     dialog.connect_closed(move |d| {
-        save_adw_dialog(d, &path_for_close);
+        save_adw_dialog(d, &path);
     });
 }
 

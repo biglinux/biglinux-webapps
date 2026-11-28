@@ -52,7 +52,9 @@ pub(super) fn save_geometry(window: &adw::ApplicationWindow, config_path: &PathB
     });
 
     if let Some(parent) = config_path.parent() {
-        std::fs::create_dir_all(parent).ok();
+        if let Err(e) = std::fs::create_dir_all(parent) {
+            log::error!("Failed to create {}: {e}", parent.display());
+        }
     }
     if let Err(e) = std::fs::write(config_path, geo.to_string()) {
         log::error!("Failed to save geometry: {e}");

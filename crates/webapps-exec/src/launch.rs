@@ -4,7 +4,7 @@
 //! session managers and taskbars track the correct PID.
 //! Chromium-family spawns the browser in the background and exits.
 
-use std::{os::unix::process::CommandExt, path::Path};
+use std::{convert::Infallible, os::unix::process::CommandExt, path::Path};
 
 use webapps_core::subprocess::SubprocessSpec;
 use webapps_core::{browsers::BrowserDef, config};
@@ -15,7 +15,7 @@ use crate::{wayland, Args};
 // Public entry points
 // ---------------------------------------------------------------------------
 
-/// Launch a Firefox-like browser. Calls `exec()` — never returns normally.
+/// Launch a Firefox-like browser through `exec()`; returns only on failure.
 ///
 /// Sets up the per-webapp profile directory (userChrome.css + user.js) on
 /// first run, then replaces the current process with the browser. The Wayland
@@ -27,30 +27,22 @@ pub fn firefox(
     def: Option<&'static BrowserDef>,
     icon: &str,
     is_flatpak: bool,
-) -> ! {
+) -> Result<Infallible, String> {
     let profile_name = args.filename.trim_end_matches(".desktop");
     let profile_dir = config::profiles_dir()
         .join(browser_id)
         .join(profile_key(args));
 
     let previous = config::profiles_dir().join(browser_id).join(profile_name);
-    if let Err(error) = migrate_named_profile(&previous, &profile_dir) {
-        eprintln!("big-webapps-exec: cannot preserve Firefox profile: {error}");
-        std::process::exit(1);
-    }
+    migrate_named_profile(&previous, &profile_dir)
+        .map_err(|error| format!("cannot preserve Firefox profile: {error}"))?;
     setup_firefox_profile(&profile_dir);
 
     // XApp accepts either a theme name or an absolute path here; pass the
     // raw Icon= value through so the manager's absolute path (the common
     // case after icon persistence at save time) is honored as-is.
-    let Some((program, prefix_args)) = base_spec(def, is_flatpak) else {
-        eprintln!(
-            "big-webapps-exec: refusing to launch {browser_id:?} — no registered \
-             native_paths/flatpak_app_id resolved. Defense-in-depth: not using \
-             browser_id as program name."
-        );
-        std::process::exit(1);
-    };
+    let (program, prefix_args) =
+        base_spec(def, is_flatpak).ok_or_else(|| unregistered_browser(browser_id))?;
     // Firefox must replace this process so session managers track the browser
     // PID, not the launcher.
     let mut cmd = config::host_command(&program);
@@ -71,43 +63,44 @@ pub fn firefox(
         .arg("--no-remote")
         .arg(&args.url);
 
-    let err = cmd.exec(); // replaces the current process image
-    eprintln!("big-webapps-exec: exec failed: {err}");
-    std::process::exit(1)
+    Err(format!("exec failed: {}", cmd.exec()))
 }
 
 /// Launch a Chromium-family browser in the background.
 ///
 /// On Wayland with a `-BigWebApp`-suffixed desktop file, performs the
 /// compositor icon-swap workaround before spawning the browser.
-pub fn chromium(args: &Args, browser_id: &str, def: Option<&'static BrowserDef>, is_flatpak: bool) {
-    let Some((program, cmd_args)) = build_chromium_spec(args, browser_id, def, is_flatpak) else {
-        eprintln!(
-            "big-webapps-exec: refusing to launch {browser_id:?} — no registered \
-             native_paths/flatpak_app_id resolved. Defense-in-depth: not using \
-             browser_id as program name."
-        );
-        return;
-    };
+pub fn chromium(
+    args: &Args,
+    browser_id: &str,
+    def: Option<&'static BrowserDef>,
+    is_flatpak: bool,
+) -> Result<(), String> {
+    let (program, cmd_args) = build_chromium_spec(args, browser_id, def, is_flatpak)
+        .ok_or_else(|| unregistered_browser(browser_id))?;
 
     let spawn = move || {
-        if let Err(e) = SubprocessSpec::builder()
+        SubprocessSpec::builder()
             .program(program.as_str())
             .on_host()
             .args(&cmd_args)
             .build()
             .spawn_detached()
-        {
-            eprintln!("big-webapps-exec: failed to spawn browser: {e}");
-        }
+            .map_err(|error| format!("failed to spawn browser: {error}"))
     };
 
     let session = std::env::var("XDG_SESSION_TYPE").unwrap_or_default();
     if args.filename.contains("-BigWebApp") && session == "wayland" {
-        wayland::swap_and_launch(&args.filename, spawn);
+        wayland::swap_and_launch(&args.filename, spawn)
     } else {
-        spawn();
+        spawn()
     }
+}
+
+/// Neither an installed `native_paths` entry nor a `flatpak_app_id` resolved, and
+/// the id itself never becomes the program name.
+fn unregistered_browser(browser_id: &str) -> String {
+    format!("no installed program is registered for browser {browser_id:?}")
 }
 
 /// Grant a Flatpak app access to the webapp's data directory.

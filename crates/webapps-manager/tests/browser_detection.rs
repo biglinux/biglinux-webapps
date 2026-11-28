@@ -1,3 +1,8 @@
+#![expect(
+    clippy::unwrap_used,
+    reason = "fixture setup outside #[test] functions fails the test on error"
+)]
+
 use serial_test::serial;
 use std::{ffi::OsString, fs, os::unix::fs::PermissionsExt, path::Path};
 use webapps_manager::service::detect_browsers;
@@ -179,7 +184,7 @@ fn gtk_lists_flatpak_installations_and_preserves_saved_selection() {
         move |selection| *completed.borrow_mut() = selection.browser_id,
     );
     let dialog = window.visible_dialog().unwrap();
-    let mut pending = vec![dialog.clone().upcast::<gtk4::Widget>()];
+    let mut pending = vec![dialog.upcast::<gtk4::Widget>()];
     let mut active = 0;
     let mut titles = Vec::new();
     let mut ok = None;

@@ -9,6 +9,9 @@ use webapps_core::{
     models::{AppMode, WebApp},
 };
 
+/// # Errors
+/// Fails when the webapp is invalid, its desktop file name is taken, or a write fails;
+/// the transaction then rolls back.
 pub fn create_webapp(webapp: &WebApp) -> Result<()> {
     let mut app = prepare_webapp(webapp, true)?;
     let mut transaction = RegistryTransaction::begin()?;
@@ -20,6 +23,9 @@ pub fn create_webapp(webapp: &WebApp) -> Result<()> {
     Ok(())
 }
 
+/// # Errors
+/// Fails when the webapp is invalid or no longer saved, its new desktop file name is
+/// taken, or a write fails; the transaction then rolls back.
 pub fn update_webapp(webapp: &WebApp) -> Result<()> {
     let mut app = prepare_webapp(webapp, false)?;
     let mut transaction = RegistryTransaction::begin()?;
@@ -43,6 +49,9 @@ pub fn update_webapp(webapp: &WebApp) -> Result<()> {
     Ok(())
 }
 
+/// # Errors
+/// Fails when the webapp is no longer saved or invalid, or a removal fails; the
+/// transaction then rolls back.
 pub fn delete_webapp(webapp: &WebApp, delete_profile: bool) -> Result<()> {
     let mut transaction = RegistryTransaction::begin()?;
     let app = transaction
@@ -61,6 +70,9 @@ pub fn delete_webapp(webapp: &WebApp, delete_profile: bool) -> Result<()> {
     Ok(())
 }
 
+/// # Errors
+/// Fails when a saved webapp is invalid or a removal fails; the transaction then rolls
+/// back.
 pub fn delete_all_webapps() -> Result<()> {
     let mut transaction = RegistryTransaction::begin()?;
     let apps = transaction.collection.webapps.clone();

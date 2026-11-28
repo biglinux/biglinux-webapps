@@ -21,6 +21,8 @@ impl BrowserId {
         self.0 == Self::VIEWER
     }
 
+    /// # Errors
+    /// Fails unless the id is empty or a single path component.
     pub fn validate(&self) -> Result<()> {
         validate_optional_single_path_component(&self.0, "browser id")
     }
@@ -44,6 +46,8 @@ impl DesktopFileName {
         &self.0
     }
 
+    /// # Errors
+    /// Fails unless the name is a single path component ending in `.desktop`.
     pub fn validate(&self) -> Result<()> {
         validate_single_path_component(&self.0, "desktop filename")?;
         if !self.0.ends_with(".desktop") {
@@ -81,6 +85,8 @@ impl ProfileKind {
         matches!(self, Self::Custom(_))
     }
 
+    /// # Errors
+    /// Fails when a custom profile name is not a single path component.
     pub fn validate(&self) -> Result<()> {
         match self {
             Self::Default | Self::Browser => Ok(()),
