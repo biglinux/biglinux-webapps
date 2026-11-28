@@ -27,7 +27,7 @@ serde_json = "1"
 log = "0.4"
 env_logger = { version = "0.11", default-features = false, features = ["auto-color", "regex"] }
 anyhow = "1"
-dirs = "6"
+dirs = "7"
 clap = { version = "4", features = ["derive"] }
 # `gzip`: CDNs serve `manifest.json` with `Content-Encoding: gzip` whether or not
 # the client advertises it (Google Cloud Storage stores it pre-compressed and
@@ -37,10 +37,10 @@ clap = { version = "4", features = ["derive"] }
 # favicon. Decoding also happens before the read cap, so the cap still bounds
 # decompressed bytes. `native-tls`: the system OpenSSL and its trust store.
 ureq = { version = "3", default-features = false, features = ["native-tls-no-default", "gzip"] }
-scraper = "0.26"
+scraper = "0.29"
 url = "2"
 gettextrs = { package = "gettext-rs", version = "0.8", features = ["gettext-system"] }
-toml = "0.8"
+toml = "1"
 tempfile = "3"
 
 [profile.release]
