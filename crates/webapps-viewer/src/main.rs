@@ -48,7 +48,7 @@ fn main() -> glib::ExitCode {
     }
 
     let app = adw::Application::builder()
-        .application_id(format!("br.com.biglinux.webapp.{}", cli.app_id))
+        .application_id(webapps_core::desktop::viewer_application_id(&cli.app_id))
         .build();
 
     let name = cli.name.clone();
@@ -67,4 +67,15 @@ fn main() -> glib::ExitCode {
 
 fn init_logger() {
     env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("info")).init();
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn application_ids_pass_glib_validation() {
+        for app_id in ["gmailcom_0a", "9gagcom_0a", "192_168_0_1", "a.b c", ""] {
+            let id = webapps_core::desktop::viewer_application_id(app_id);
+            assert!(gio::Application::id_is_valid(&id), "{id}");
+        }
+    }
 }

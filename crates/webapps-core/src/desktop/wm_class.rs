@@ -4,13 +4,9 @@ use super::paths::viewer_app_id;
 
 pub(super) fn derive_wm_class(webapp: &WebApp) -> String {
     match webapp.app_mode {
-        AppMode::App => {
-            // Must match the GTK application_id set by the viewer
-            // (`br.com.biglinux.webapp.{viewer_app_id}`), so Wayland compositors
-            // can associate the window with this desktop entry — otherwise the
-            // taskbar falls back to displaying the raw app_id and a generic icon.
-            format!("br.com.biglinux.webapp.{}", viewer_app_id(webapp))
-        }
+        // The viewer's GTK application id, so Wayland compositors can map its
+        // window to this desktop entry and its icon.
+        AppMode::App => viewer_application_id(&viewer_app_id(webapp)),
         // Chromium-family browsers (Brave/Chrome/Edge/Vivaldi/Chromium) ignore
         // `--class` when picking the xdg-shell `app_id` on Wayland — they
         // synthesize their own from the binary name, URL, and profile dir.
@@ -24,6 +20,26 @@ pub(super) fn derive_wm_class(webapp: &WebApp) -> String {
             webapp.profile_kind().as_str(),
         ),
     }
+}
+
+/// The viewer's GApplication id for `app_id`, valid by GLib's rules for every input:
+/// an element may hold only ASCII letters, digits, `_` and `-` and must not start
+/// with a digit, which a host such as `9gag.com` or an IP address would.
+pub fn viewer_application_id(app_id: &str) -> String {
+    let mut element: String = app_id
+        .chars()
+        .map(|c| {
+            if c.is_ascii_alphanumeric() || c == '_' || c == '-' {
+                c
+            } else {
+                '_'
+            }
+        })
+        .collect();
+    if element.is_empty() || element.starts_with(|c: char| c.is_ascii_digit()) {
+        element.insert(0, '_');
+    }
+    format!("br.com.biglinux.webapp.{element}")
 }
 
 /// Canonical `.desktop` filename for a browser-mode webapp — the same string

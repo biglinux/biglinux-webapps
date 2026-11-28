@@ -19,8 +19,10 @@ use super::{save_webapps, webapps_json_path};
 /// v1 aligned `StartupWMClass` with the viewer's host-only GTK application ID.
 /// v2 moved viewer IDs to host+path. v3 keeps existing viewer identities stable
 /// and only uses path-aware IDs for newly created entries, so WebKit cookies do
-/// not move just because the URL derivation changed.
-const WMCLASS_MIGRATION_MARKER: &str = ".desktop-wmclass-aligned-v3";
+/// not move just because the URL derivation changed. v4 rewrites
+/// `StartupWMClass` for ids starting with a digit, which GLib refuses as an
+/// application id element.
+const WMCLASS_MIGRATION_MARKER: &str = ".desktop-wmclass-aligned-v4";
 
 /// Marker for the browser-mode realignment migration.
 ///

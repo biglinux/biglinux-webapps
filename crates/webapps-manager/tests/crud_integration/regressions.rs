@@ -242,12 +242,12 @@ fn failed_migration_restores_desktops_and_remains_retryable() {
     assert_eq!(webapps_manager::service::regenerate_app_mode_desktops(), 0);
     assert_eq!(fs::read(&first).unwrap(), b"original desktop bytes");
     assert!(!config::data_dir()
-        .join(".desktop-wmclass-aligned-v3")
+        .join(".desktop-wmclass-aligned-v4")
         .exists());
     fs::remove_dir(&second).unwrap();
     assert_eq!(webapps_manager::service::regenerate_app_mode_desktops(), 2);
     assert!(config::data_dir()
-        .join(".desktop-wmclass-aligned-v3")
+        .join(".desktop-wmclass-aligned-v4")
         .is_file());
     assert_eq!(webapps_manager::service::regenerate_app_mode_desktops(), 0);
 }

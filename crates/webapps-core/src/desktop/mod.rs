@@ -14,7 +14,9 @@ pub use paths::{
     refresh_desktop_database, remove_desktop_entry, remove_desktop_file, viewer_app_id,
     viewer_desktop_filename,
 };
-pub use wm_class::{canonical_browser_desktop_filename, chromium_browser_app_id};
+pub use wm_class::{
+    canonical_browser_desktop_filename, chromium_browser_app_id, viewer_application_id,
+};
 
 #[cfg(test)]
 mod tests {
@@ -150,6 +152,20 @@ mod tests {
         let cls = derive_wm_class(&w);
         let expected = format!("br.com.biglinux.webapp.{}", desktop_file_id(&w.app_url));
         assert_eq!(cls, expected);
+    }
+
+    #[test]
+    fn viewer_application_id_follows_glib_rules() {
+        // Expected values follow GLib's g_application_id_is_valid rules.
+        for (app_id, expected) in [
+            ("gmailcom_0a", "br.com.biglinux.webapp.gmailcom_0a"),
+            ("9gagcom_0a", "br.com.biglinux.webapp._9gagcom_0a"),
+            ("192_168_0_1", "br.com.biglinux.webapp._192_168_0_1"),
+            ("a.b c", "br.com.biglinux.webapp.a_b_c"),
+            ("", "br.com.biglinux.webapp._"),
+        ] {
+            assert_eq!(viewer_application_id(app_id), expected, "{app_id:?}");
+        }
     }
 
     #[test]
