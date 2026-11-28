@@ -167,6 +167,31 @@ mod tests {
         assert!(BrowserId::from("../evil").validate().is_err());
     }
 
+    /// Guards: security refusal: the id is an unquoted-safe Exec argument.
+    #[test]
+    fn browser_id_charset_is_enforced() {
+        for accepted in [
+            "",
+            "brave",
+            "google-chrome-stable",
+            "flatpak-brave-browser",
+            BrowserId::VIEWER,
+        ] {
+            assert!(BrowserId::from(accepted).validate().is_ok(), "{accepted:?}");
+        }
+        for refused in [
+            "brave;touch pwned;",
+            "brave browser",
+            "a|b",
+            "a&b",
+            "$(id)",
+            "a\nb",
+            "..",
+        ] {
+            assert!(BrowserId::from(refused).validate().is_err(), "{refused:?}");
+        }
+    }
+
     #[test]
     fn desktop_file_name_validation_requires_extension() {
         assert!(DesktopFileName::parse("test.txt")

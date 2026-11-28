@@ -44,7 +44,7 @@ fn editing_legacy_flatpak_entries_keeps_launchers_and_profiles() {
             b"existing session"
         );
         let desktop = fs::read_to_string(config::applications_dir().join(filename)).unwrap();
-        assert!(desktop.contains(&format!(" {id} ")));
+        assert!(desktop.contains(&format!(" \"{id}\" ")));
     }
 }
 
@@ -380,4 +380,20 @@ fn deleting_icons_host_keeps_icon_store() {
     let saved = webapps_manager::service::load_webapps();
     assert!(std::path::Path::new(&saved.webapps[0].app_icon).is_file());
     assert!(favicon_cache.is_dir());
+}
+
+/// Guards: security refusal: an imported browser id never reaches Exec= as shell syntax.
+#[test]
+#[serial]
+fn shell_syntax_browser_id_refused() {
+    let _sandbox = XdgSandbox::new();
+    let mut app = make_browser_app("Injected", "https://example.com/");
+    app.browser = "brave;touch pwned;".into();
+    app.app_file.clear();
+    assert!(webapps_manager::service::create_webapp(&app).is_err());
+    assert!(webapps_manager::service::load_webapps().webapps.is_empty());
+    let launchers = fs::read_dir(config::applications_dir())
+        .map(|entries| entries.count())
+        .unwrap_or(0);
+    assert_eq!(launchers, 0);
 }

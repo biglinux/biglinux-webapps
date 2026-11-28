@@ -1,6 +1,6 @@
 /// Sanitiser for content placed inside an `Exec=` command line.
 ///
-/// All emitted fields are wrapped in `"…"` by `builder::build_exec_command`.
+/// Every emitted field is wrapped in `"…"` by `builder::build_exec_command`.
 /// Inside POSIX double-quotes (matching `g_shell_parse_argv`'s behaviour), the
 /// only metacharacters that can break out are `"`, `\\`, `$`, `` ` ``, plus any
 /// embedded NUL or newline that would terminate the parse early. We also strip

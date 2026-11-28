@@ -74,7 +74,7 @@ fn build_exec_command(webapp: &WebApp, app_id: &str) -> String {
             // window reports a WM_CLASS that maps back to this `.desktop` entry.
             let class = sanitize_desktop_field(&derive_wm_class(webapp));
             format!(
-                "{launcher} filename=\"{safe_file}\" {safe_browser} --class=\"{class}\" --profile-directory=\"{safe_profile}\" --app=\"{safe_url}\"{file_arg}",
+                "{launcher} filename=\"{safe_file}\" \"{safe_browser}\" --class=\"{class}\" --profile-directory=\"{safe_profile}\" --app=\"{safe_url}\"{file_arg}",
             )
         }
     }
