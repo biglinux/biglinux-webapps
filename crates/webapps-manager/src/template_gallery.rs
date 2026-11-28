@@ -8,11 +8,11 @@ use std::cell::RefCell;
 use std::rc::Rc;
 use webapps_core::templates::{default_registry, TemplateRegistry, WebAppTemplate};
 
-/// One-shot owning callback container — fires its inner closure at most once.
+/// One-shot owning callback container; fires its inner closure at most once.
 type OnceCallbackCell = Rc<RefCell<Option<Box<dyn FnOnce(String)>>>>;
 
 /// Show template gallery. Fires the callback at most once on the first
-/// selection — guards against the user double-activating a row before the
+/// selection; guards against the user double-activating a row before the
 /// modal closes, which would otherwise apply the template twice and clobber
 /// any edits made between the two invocations.
 pub fn show(parent: &impl IsA<gtk::Widget>, on_selected: impl FnOnce(String) + 'static) {
@@ -155,7 +155,7 @@ fn add_category_section(
 ///
 /// The activatable widget is a real `gtk::Button` (not a bare activatable
 /// `FlowBoxChild`) so it is keyboard-reachable and AT-SPI exposes a click
-/// action — a `FlowBoxChild` alone would report `actions=[]`.
+/// action; a `FlowBoxChild` alone would report `actions=[]`.
 fn build_template_tile(
     tpl: &WebAppTemplate,
     callback: &Rc<dyn Fn(String)>,

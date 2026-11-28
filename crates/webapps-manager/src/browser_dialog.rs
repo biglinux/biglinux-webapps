@@ -60,7 +60,7 @@ pub fn show(
 
     let check_group: Rc<RefCell<Vec<gtk::CheckButton>>> = Rc::new(RefCell::new(Vec::new()));
 
-    // Viewer options group — only holds the auto-hide switch. Visibility
+    // Viewer options group; only holds the auto-hide switch. Visibility
     // tracks the currently selected browser.
     let viewer_options = adw::PreferencesGroup::new();
     viewer_options.set_margin_top(12);
@@ -203,7 +203,7 @@ pub fn show(
 ///
 /// `enabled` is false for DRM sites: the row is shown but rendered insensitive
 /// with an explanatory subtitle (the WebKit viewer ships no Widevine, so DRM
-/// content cannot play there). Showing it disabled — rather than omitting it —
+/// content cannot play there). Showing it disabled, rather than omitting it,
 /// tells the user the option exists and why it is unavailable.
 fn append_viewer_row(
     listbox: &gtk::ListBox,

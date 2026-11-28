@@ -19,7 +19,7 @@ pub(super) struct WindowControls {
 
 /// Populate `toast_overlay` (the component `Root`) with the manager chrome and
 /// mount the Relm4 list widget inside the scrolled clamp. The window itself is
-/// created by the launcher ([`super::build`]) and owns this content — keeping
+/// created by the launcher ([`super::build`]) and owns this content; keeping
 /// the chrome window-agnostic (ADR-D14 mountable content).
 ///
 /// `list_widget` is the root widget of the Relm4 `WebAppListController`.

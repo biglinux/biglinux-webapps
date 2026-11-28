@@ -81,9 +81,7 @@ impl BrowserCollection {
     }
 }
 
-// ---------------------------------------------------------------------------
-// Display name + icon resolution — driven by browsers.toml, with fallbacks
-// ---------------------------------------------------------------------------
+// Display name + icon resolution; driven by browsers.toml, with fallbacks
 
 fn display_name_for(id: &str) -> &str {
     // OnceLock data is 'static, so &def.display_name coerces to &'_ str safely

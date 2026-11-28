@@ -105,7 +105,7 @@ impl SimpleComponent for WebAppListController {
         no_results_page.set_visible(false);
         root.append(&no_results_page);
 
-        // Status label ("{N} results") — shown only while filtering.
+        // Status label ("{N} results"); shown only while filtering.
         let status_label = gtk::Label::new(None);
         status_label.set_visible(false);
         status_label.set_accessible_role(gtk::AccessibleRole::Status);

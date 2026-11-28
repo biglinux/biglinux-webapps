@@ -6,7 +6,7 @@
 //! currently showing, not the one passed to `--app`. Sites like Spotify
 //! redirect `https://open.spotify.com/` to `https://open.spotify.com/intl-pt/`
 //! based on `Accept-Language`, so the launched window's app_id picks up
-//! `_intl-pt_` and stops matching our `.desktop` basename — GNOME Shell then
+//! `_intl-pt_` and stops matching our `.desktop` basename; GNOME Shell then
 //! falls back to the host browser's icon. We pre-follow the redirect here
 //! using the same locale Brave will use so the stored `app_url` already
 //! reflects the post-redirect destination.
@@ -21,7 +21,7 @@ static RESOLVED_URLS: OnceLock<Mutex<HashMap<String, String>>> = OnceLock::new()
 
 /// Resolve `url` to its post-redirect destination using the system locale's
 /// `Accept-Language`. Returns the original `url` on any error (network down,
-/// timeout, server refusing the request) — callers must tolerate that.
+/// timeout, server refusing the request); callers must tolerate that.
 pub fn resolve_browser_url(url: &str) -> String {
     if !is_redirectable_url(url) {
         return url.to_string();
@@ -106,7 +106,7 @@ fn store_resolved_url(cache_key: String, url: String) {
 
 /// Convert a POSIX `LANG` value (e.g. `pt_BR.UTF-8`) into an `Accept-Language`
 /// header value that mirrors what Chromium sends. An empty string means "no
-/// override" — callers should skip setting the header in that case.
+/// override"; callers should skip setting the header in that case.
 fn derive_accept_language(lang: &str) -> String {
     let base = lang.split('.').next().unwrap_or("").replace('_', "-");
     if base.is_empty() || base.eq_ignore_ascii_case("C") || base.eq_ignore_ascii_case("POSIX") {
@@ -127,7 +127,7 @@ fn derive_accept_language(lang: &str) -> String {
 /// flows: a captured Google OAuth URL such as
 /// `https://accounts.google.com/v3/signin/identifier?continue=…` carries
 /// hundreds of query characters that wrap a row over several lines and break
-/// its layout — the bloat lives entirely in the query, so dropping it yields a
+/// its layout; the bloat lives entirely in the query, so dropping it yields a
 /// stable `accounts.google.com/v3/signin/identifier`. Falls back to the raw
 /// string when the URL has no parseable host. Display-only: the stored launch
 /// URL keeps its full form.

@@ -8,7 +8,7 @@ pub(super) fn derive_wm_class(webapp: &WebApp) -> String {
         // window to this desktop entry and its icon.
         AppMode::App => viewer_application_id(&viewer_app_id(webapp)),
         // Chromium-family browsers (Brave/Chrome/Edge/Vivaldi/Chromium) ignore
-        // `--class` when picking the xdg-shell `app_id` on Wayland — they
+        // `--class` when picking the xdg-shell `app_id` on Wayland; they
         // synthesize their own from the binary name, URL, and profile dir.
         // We mirror that synthesis here so `StartupWMClass` and the `.desktop`
         // filename both match what GNOME Shell actually sees, letting it
@@ -42,7 +42,7 @@ pub fn viewer_application_id(app_id: &str) -> String {
     format!("br.com.biglinux.webapp.{element}")
 }
 
-/// Canonical `.desktop` filename for a browser-mode webapp — the same string
+/// Canonical `.desktop` filename for a browser-mode webapp; the same string
 /// as the synthesized Wayland `app_id`, suffixed with `.desktop`. Matching the
 /// filename to the running window's `app_id` lets GNOME Shell resolve the
 /// window to this entry directly (its primary lookup), bypassing the

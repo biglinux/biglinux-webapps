@@ -5,7 +5,7 @@
 //! tests run with `serial_test::serial` to avoid clobbering each other (env
 //! vars are process-global).
 //!
-//! These tests guard the rollback contracts in `service::crud` — if a future
+//! These tests guard the rollback contracts in `service::crud`; if a future
 //! refactor breaks atomicity or accidentally drops the lock, this suite will
 //! flag it.
 
@@ -20,7 +20,7 @@ use webapps_core::models::{AppMode, BrowserId, WebApp, WebAppCollection};
 #[path = "crud/chrome_migration.rs"]
 mod chrome_migration;
 
-// Single mutex held across the body of any test that mutates env vars — protects
+// Single mutex held across the body of any test that mutates env vars; protects
 // against parallel test runners that ignore the `serial` attribute (e.g. cargo
 // nextest with `--test-threads`).
 static ENV_GUARD: Mutex<()> = Mutex::new(());
@@ -174,7 +174,7 @@ fn create_validates_browser_id() {
 fn create_validates_app_url() {
     let _sandbox = XdgSandbox::new();
     let mut app = make_app("Bad URL", "irrelevant");
-    // Unbalanced IPv6 bracket — guaranteed to fail `url::Url::parse`.
+    // Unbalanced IPv6 bracket; guaranteed to fail `url::Url::parse`.
     app.app_url = "http://[::1".to_string();
 
     let result = webapps_manager::service::create_webapp(&app);

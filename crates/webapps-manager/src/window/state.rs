@@ -29,7 +29,7 @@ pub(super) fn new_empty_state() -> SharedState {
     Rc::new(RefCell::new(state))
 }
 
-/// Replace the webapp set without hitting disk — used when a background worker
+/// Replace the webapp set without hitting disk; used when a background worker
 /// has already done the reload.
 pub(super) fn apply_webapps(state: &SharedState, webapps: WebAppCollection) {
     let mut state = state.borrow_mut();

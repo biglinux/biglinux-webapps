@@ -75,9 +75,7 @@ fn swap_in<T>(apps_dir: &Path, filename: &str, settle: Duration, launch: impl Fn
     launched
 }
 
-// ---------------------------------------------------------------------------
 // Helpers
-// ---------------------------------------------------------------------------
 
 /// Derive the "original" desktop file name by stripping the `-BigWebApp<N>` suffix.
 ///

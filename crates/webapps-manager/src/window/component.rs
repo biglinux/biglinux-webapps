@@ -1,4 +1,4 @@
-//! `ManagerWindow` — the webapps manager window as a Relm4 [`Component`].
+//! `ManagerWindow`; the webapps manager window as a Relm4 [`Component`].
 //!
 //! The window content (header, search, list, toast overlay) is mounted as a
 //! Relm4 component. The launcher [`super::build`] creates the
@@ -81,7 +81,7 @@ impl Component for ManagerWindow {
         let list_widget: gtk::Widget = list_connector.widget().clone().upcast();
         let controls = ui::build_content(&root, &list_widget);
 
-        // Block "Add"/"Templates" until browser detection completes — creating a
+        // Block "Add"/"Templates" until browser detection completes; creating a
         // webapp with browser="" would produce a broken .desktop file.
         controls.add_btn.set_sensitive(false);
         controls.templates_btn.set_sensitive(false);
@@ -108,7 +108,7 @@ impl Component for ManagerWindow {
 
         // Deferred context so `connect_receiver` can fire row outputs back into
         // the existing handlers (the context needs the list controller, which
-        // needs this receiver — break the cycle with a slot).
+        // needs this receiver; break the cycle with a slot).
         let context_slot: Rc<RefCell<Option<WindowContext>>> = Rc::new(RefCell::new(None));
         let list_controller = {
             let slot = context_slot.clone();
@@ -143,7 +143,7 @@ impl Component for ManagerWindow {
         {
             let context_for_load = context.clone();
             // Snapshot the reload generation: a user create/edit before this slow
-            // startup load finishes leaves a newer list — don't clobber it.
+            // startup load finishes leaves a newer list; don't clobber it.
             let load_generation = context.reload_generation.get();
             ui_async::run_with_result(
                 || {

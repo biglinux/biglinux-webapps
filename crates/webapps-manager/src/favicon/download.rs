@@ -45,7 +45,7 @@ impl DownloadedIcon {
     }
 
     /// Whether the asset is shaped like an icon. Unmeasurable assets are given
-    /// the benefit of the doubt — they are usually favicons whose container we
+    /// the benefit of the doubt; they are usually favicons whose container we
     /// simply do not parse, not share banners.
     pub(super) fn is_icon_shaped(&self) -> bool {
         self.dimensions.is_none_or(image::Dimensions::is_square_ish)
@@ -103,7 +103,7 @@ pub(super) fn download_icon(
 
 /// Strict allowlist: `image/*` covers png/jpeg/webp/svg/x-icon, plus explicit
 /// `application/octet-stream` (some CDNs serve favicons that way). Reject
-/// anything else — accepting "could be an image" responses expanded the parser
+/// anything else; accepting "could be an image" responses expanded the parser
 /// attack surface unnecessarily.
 fn reject_non_image(content_type: &str) -> Result<()> {
     let content_type = content_type.to_lowercase();
@@ -121,7 +121,7 @@ fn reject_non_image(content_type: &str) -> Result<()> {
 /// Store an ICO as a PNG of its **largest** frame.
 ///
 /// Writing the `.ico` verbatim leaves frame choice to gdk-pixbuf, which returns
-/// whichever frame it decodes first — in practice the 16 px one, even when the
+/// whichever frame it decodes first; in practice the 16 px one, even when the
 /// same file carries a 48 or 256 px frame. Since `favicon.ico` is the only icon
 /// many sites publish, picking the frame ourselves is often the whole difference
 /// between a sharp and a blurry launcher entry.

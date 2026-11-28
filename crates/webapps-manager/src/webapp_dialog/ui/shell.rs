@@ -29,7 +29,7 @@ pub(super) fn build_dialog_shell(is_new: bool) -> DialogShell {
 
     let outer = gtk::Box::new(gtk::Orientation::Vertical, 0);
 
-    // HeaderBar: Cancel on the left, Save on the right — matches Adwaita dialog
+    // HeaderBar: Cancel on the left, Save on the right; matches Adwaita dialog
     // patterns used in Contacts, Calendar and Files.
     let header = adw::HeaderBar::new();
     header.set_show_start_title_buttons(false);

@@ -195,7 +195,7 @@ mod tests {
     #[test]
     fn canonical_browser_desktop_filename_matches_app_id_plus_extension() {
         // GNOME's primary window→.desktop lookup matches the running Wayland
-        // app_id against the .desktop basename — these must agree exactly.
+        // app_id against the .desktop basename; these must agree exactly.
         let w = app("https://open.spotify.com/intl-pt/", AppMode::Browser);
         assert_eq!(
             canonical_browser_desktop_filename(&w),
