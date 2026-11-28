@@ -9,16 +9,16 @@ use std::{convert::Infallible, os::unix::process::CommandExt, path::Path};
 use webapps_core::subprocess::SubprocessSpec;
 use webapps_core::{browsers::BrowserDef, config};
 
-use crate::{Args, wayland};
+use crate::Args;
 
 // Public entry points
 
 /// Launch a Firefox-like browser through `exec()`; returns only on failure.
 ///
 /// Sets up the per-webapp profile directory (userChrome.css + user.js) on
-/// first run, then replaces the current process with the browser. The Wayland
-/// `app_id` is pinned to the `.desktop` basename via `MOZ_APP_REMOTINGNAME` so
-/// the window carries the webapp icon and groups under its own taskbar entry.
+/// first run, then replaces the current process with the browser. `--name`
+/// sets the Wayland `app_id` to the `.desktop` basename, so the window carries
+/// the webapp icon and groups under its own taskbar entry.
 pub fn firefox(
     args: &Args,
     browser_id: &str,
@@ -36,38 +36,25 @@ pub fn firefox(
         .map_err(|error| format!("cannot preserve Firefox profile: {error}"))?;
     setup_firefox_profile(&profile_dir);
 
-    // XApp accepts either a theme name or an absolute path here; pass the
-    // raw Icon= value through so the manager's absolute path (the common
-    // case after icon persistence at save time) is honored as-is.
     let (program, prefix_args) =
         base_spec(def, is_flatpak).ok_or_else(|| unregistered_browser(browser_id))?;
     // Firefox must replace this process so session managers track the browser
     // PID, not the launcher.
     let mut cmd = config::host_command(&program);
+    // XApp takes a theme name or an absolute path, so the raw `Icon=` value
+    // passes through as is.
     cmd.args(&prefix_args)
         .env("XAPP_FORCE_GTKWINDOW_ICON", icon)
-        // Wayland taskbar icon + grouping: the compositor (KDE/GNOME) maps a
-        // window back to its `.desktop` (and thus its icon) only when the
-        // Wayland `app_id` equals the `.desktop` *basename*. Firefox sets the
-        // app_id from MOZ_APP_REMOTINGNAME (Mozilla bug 1859546; app_id must
-        // match the desktop name, bug 1826330), so it must be `profile_name`
-        // (= the installed `.desktop` basename), NOT the WM_CLASS. `--class`
-        // below still carries the WM_CLASS for X11 grouping/StartupWMClass.
-        .env("MOZ_APP_REMOTINGNAME", profile_name)
         .arg(format!("--class={}", args.class))
         .arg(format!("--name={profile_name}"))
         .arg("--profile")
         .arg(&profile_dir)
-        .arg("--no-remote")
         .arg(&args.url);
 
     Err(format!("exec failed: {}", cmd.exec()))
 }
 
 /// Launch a Chromium-family browser in the background.
-///
-/// On Wayland with a `-BigWebApp`-suffixed desktop file, performs the
-/// compositor icon-swap workaround before spawning the browser.
 pub fn chromium(
     args: &Args,
     browser_id: &str,
@@ -77,22 +64,13 @@ pub fn chromium(
     let (program, cmd_args) = build_chromium_spec(args, browser_id, def, is_flatpak)
         .ok_or_else(|| unregistered_browser(browser_id))?;
 
-    let spawn = move || {
-        SubprocessSpec::builder()
-            .program(program.as_str())
-            .on_host()
-            .args(&cmd_args)
-            .build()
-            .spawn_detached()
-            .map_err(|error| format!("failed to spawn browser: {error}"))
-    };
-
-    let session = std::env::var("XDG_SESSION_TYPE").unwrap_or_default();
-    if args.filename.contains("-BigWebApp") && session == "wayland" {
-        wayland::swap_and_launch(&args.filename, spawn)
-    } else {
-        spawn()
-    }
+    SubprocessSpec::builder()
+        .program(program.as_str())
+        .on_host()
+        .args(&cmd_args)
+        .build()
+        .spawn_detached()
+        .map_err(|error| format!("failed to spawn browser: {error}"))
 }
 
 /// Neither an installed `native_paths` entry nor a `flatpak_app_id` resolved, and
