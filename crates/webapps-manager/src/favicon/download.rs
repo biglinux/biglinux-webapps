@@ -228,17 +228,35 @@ fn run_magick(stdin_bytes: &[u8], args: &[String]) -> Result<()> {
     }
 }
 
+/// Largest raster side decoded; the decoder allocates the full extent before
+/// any scaling, so a larger header is refused before decoding.
+const MAX_RASTER_SIDE: u32 = 4096;
+
+fn refuse_oversized_raster(bytes: &[u8], format: ImageFormat) -> Result<()> {
+    if format.is_vector() {
+        return Ok(());
+    }
+    if let Some(size) = image::measure(bytes, format) {
+        anyhow::ensure!(
+            size.width <= MAX_RASTER_SIDE && size.height <= MAX_RASTER_SIDE,
+            "Image dimensions exceed limit"
+        );
+    }
+    Ok(())
+}
+
 fn validate_image(bytes: &[u8], format: ImageFormat) -> Result<image::Dimensions> {
     use gdk_pixbuf::prelude::*;
     if format == ImageFormat::Unknown {
         anyhow::bail!("Unknown image format");
     }
+    refuse_oversized_raster(bytes, format)?;
     let loader = gdk_pixbuf::PixbufLoader::new();
     let original = std::rc::Rc::new(std::cell::Cell::new((0, 0)));
     let measured = original.clone();
     loader.connect_size_prepared(move |loader, width, height| {
         measured.set((width, height));
-        if width > 4096 || height > 4096 || format.is_vector() {
+        if width > MAX_RASTER_SIDE as i32 || height > MAX_RASTER_SIDE as i32 || format.is_vector() {
             loader.set_size(512, 512);
         }
     });
@@ -267,7 +285,7 @@ fn validate_image(bytes: &[u8], format: ImageFormat) -> Result<image::Dimensions
         });
     }
     anyhow::ensure!(
-        width <= 4096 && height <= 4096,
+        width <= MAX_RASTER_SIDE as i32 && height <= MAX_RASTER_SIDE as i32,
         "Image dimensions exceed limit"
     );
     anyhow::ensure!(
@@ -427,6 +445,22 @@ mod quality_tests {
         }
         assert!(validate_image(&png(1200, 630), ImageFormat::Png).is_err());
     }
+    /// Guards: hostile input: a header naming a huge raster is refused undecoded.
+    #[test]
+    fn oversized_raster_header_refused() {
+        let header = |side: u32| {
+            let mut bytes = b"\x89PNG\r\n\x1a\n".to_vec();
+            bytes.extend_from_slice(&13u32.to_be_bytes());
+            bytes.extend_from_slice(b"IHDR");
+            bytes.extend_from_slice(&side.to_be_bytes());
+            bytes.extend_from_slice(&side.to_be_bytes());
+            bytes
+        };
+        assert!(refuse_oversized_raster(&header(45_000), ImageFormat::Png).is_err());
+        assert!(refuse_oversized_raster(&header(MAX_RASTER_SIDE + 1), ImageFormat::Png).is_err());
+        assert!(refuse_oversized_raster(&header(MAX_RASTER_SIDE), ImageFormat::Png).is_ok());
+    }
+
     #[test]
     fn malformed_images_and_raster_svg_are_rejected() {
         let mut bytes = png(512, 512);
