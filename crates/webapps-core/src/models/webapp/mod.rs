@@ -248,6 +248,12 @@ mod tests {
             break_field(&mut app);
             assert!(app.validate_domain().is_err(), "{name}");
         }
+        let viewer = WebApp {
+            app_mode: AppMode::App,
+            app_profile: String::new(),
+            ..valid
+        };
+        assert!(viewer.validate_domain().is_ok());
     }
 
     #[test]

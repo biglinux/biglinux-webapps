@@ -168,6 +168,11 @@ impl WebApp {
             app_file.validate()?;
         }
         self.browser_id().validate()?;
-        self.profile_kind().validate()
+        // The internal browser keys its data by app id; the profile name never
+        // becomes a path there.
+        if self.app_mode == AppMode::Browser {
+            self.profile_kind().validate()?;
+        }
+        Ok(())
     }
 }
