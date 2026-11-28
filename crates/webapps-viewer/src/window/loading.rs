@@ -61,6 +61,9 @@ fn connect_loading_state(
     spinner: &gtk::Spinner,
     generation: &Rc<Cell<u64>>,
 ) {
+    // The veil covers only the first load, before any page is on screen; a
+    // later navigation keeps the current page visible, as a browser does.
+    let first_page_shown = Rc::new(Cell::new(false));
     webview.connect_load_changed(clone!(
         #[weak]
         veil,
@@ -69,10 +72,15 @@ fn connect_loading_state(
         #[strong]
         generation,
         move |_, event| match event {
-            webkit::LoadEvent::Started | webkit::LoadEvent::Redirected => {
+            webkit::LoadEvent::Started | webkit::LoadEvent::Redirected
+                if !first_page_shown.get() =>
+            {
                 show_loading(&veil, &spinner, &generation);
             }
-            webkit::LoadEvent::Committed => schedule_hide(&veil, &spinner, &generation),
+            webkit::LoadEvent::Committed => {
+                first_page_shown.set(true);
+                schedule_hide(&veil, &spinner, &generation);
+            }
             webkit::LoadEvent::Finished => {
                 hide_loading(&veil, &spinner);
             }

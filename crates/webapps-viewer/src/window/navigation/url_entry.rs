@@ -36,6 +36,15 @@ pub(crate) fn connect_url_entry(
         }
     ));
     url_entry.add_controller(key_ctrl);
+
+    // Clicking into the page or anywhere else closes the bar.
+    let focus = gtk::EventControllerFocus::new();
+    focus.connect_leave(clone!(
+        #[weak]
+        url_bar,
+        move |_| url_bar.set_reveal_child(false)
+    ));
+    url_entry.add_controller(focus);
 }
 
 fn normalize_navigation_url(text: &str) -> Option<String> {

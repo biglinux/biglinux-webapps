@@ -7,7 +7,6 @@ use webkit6 as webkit;
 use webkit6::prelude::*;
 
 const INITIAL_LOAD_RECOVERY_DELAY: Duration = Duration::from_secs(1);
-const STALLED_INITIAL_PROGRESS: f64 = 0.35;
 
 pub(super) fn connect_initial_load(
     window: &adw::ApplicationWindow,
@@ -16,6 +15,18 @@ pub(super) fn connect_initial_load(
 ) {
     let initial_url = url.to_string();
     let initial_load_started = Rc::new(Cell::new(false));
+    // A page that committed is loading; only one that never got that far is
+    // stalled. A missing title says nothing about it.
+    let committed = Rc::new(Cell::new(false));
+    webview.connect_load_changed(clone!(
+        #[strong]
+        committed,
+        move |_, event| {
+            if event == webkit::LoadEvent::Committed {
+                committed.set(true);
+            }
+        }
+    ));
 
     window.connect_map(clone!(
         #[weak]
@@ -29,12 +40,16 @@ pub(super) fn connect_initial_load(
                 return;
             }
             webview.load_uri(&initial_url);
-            schedule_initial_load_recovery(&webview, &initial_url);
+            schedule_initial_load_recovery(&webview, &initial_url, committed.clone());
         }
     ));
 }
 
-fn schedule_initial_load_recovery(webview: &webkit::WebView, initial_url: &str) {
+fn schedule_initial_load_recovery(
+    webview: &webkit::WebView,
+    initial_url: &str,
+    committed: Rc<Cell<bool>>,
+) {
     let initial_url = initial_url.to_string();
     glib::timeout_add_local_once(
         INITIAL_LOAD_RECOVERY_DELAY,
@@ -44,7 +59,7 @@ fn schedule_initial_load_recovery(webview: &webkit::WebView, initial_url: &str) 
             #[strong]
             initial_url,
             move || {
-                if should_reload_initial_load(&webview, &initial_url) {
+                if !committed.get() && should_reload_initial_load(&webview, &initial_url) {
                     log::info!("Reloading stalled initial viewer load: {initial_url}");
                     webview.reload();
                 }
@@ -55,18 +70,7 @@ fn schedule_initial_load_recovery(webview: &webkit::WebView, initial_url: &str) 
 
 fn should_reload_initial_load(webview: &webkit::WebView, initial_url: &str) -> bool {
     let current_url = webview.uri().map(|uri| uri.to_string()).unwrap_or_default();
-    if !same_initial_site(initial_url, &current_url) {
-        return false;
-    }
-
-    title_is_missing(webview) || webview.estimated_load_progress() < STALLED_INITIAL_PROGRESS
-}
-
-fn title_is_missing(webview: &webkit::WebView) -> bool {
-    webview
-        .title()
-        .map(|title| title.trim().is_empty())
-        .unwrap_or(true)
+    same_initial_site(initial_url, &current_url)
 }
 
 fn same_initial_site(initial_url: &str, current_url: &str) -> bool {

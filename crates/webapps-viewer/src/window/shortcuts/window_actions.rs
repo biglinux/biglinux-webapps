@@ -87,6 +87,7 @@ pub(super) fn register_close_action(window: &adw::ApplicationWindow, app: &gtk::
 pub(super) fn register_url_focus_action(
     window: &adw::ApplicationWindow,
     app: &gtk::Application,
+    toolbar: &adw::ToolbarView,
     url_bar: &gtk::Revealer,
     url_entry: &gtk::Entry,
     webview: &webkit::WebView,
@@ -96,12 +97,17 @@ pub(super) fn register_url_focus_action(
         "focus-url",
         clone!(
             #[weak]
+            toolbar,
+            #[weak]
             url_bar,
             #[weak]
             url_entry,
             #[weak]
             webview,
             move || {
+                // The bar lives in the top bars, which auto-hide and fullscreen
+                // keep hidden.
+                toolbar.set_reveal_top_bars(true);
                 url_bar.set_reveal_child(true);
                 if let Some(uri) = webview.uri() {
                     url_entry.set_text(&uri);

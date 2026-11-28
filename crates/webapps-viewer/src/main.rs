@@ -56,7 +56,13 @@ fn main() -> glib::ExitCode {
     let app_id = cli.app_id.clone();
     let auto_hide_headerbar = cli.auto_hide_headerbar;
 
+    // A second launch reaches this process; a second window would open a second
+    // WebKit session on the same cookie jar, so the open window is raised.
     app.connect_activate(move |app| {
+        if let Some(window) = app.active_window() {
+            window.present();
+            return;
+        }
         let win = window::build(app, &url, &name, &icon, &app_id, auto_hide_headerbar);
         win.present();
     });
