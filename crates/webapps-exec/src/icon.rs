@@ -12,9 +12,8 @@ use std::fs;
 /// Returns the value to pass via `XAPP_FORCE_GTKWINDOW_ICON`, or `None` if
 /// the desktop file or its `Icon=` field cannot be read.
 pub fn normalize(filename: &str) -> Option<String> {
-    let home = std::env::var("HOME").ok()?;
-    let desktop_path = format!("{home}/.local/share/applications/{filename}");
-    let content = fs::read_to_string(&desktop_path).ok()?;
+    let desktop_path = webapps_core::config::applications_dir().join(filename);
+    let content = fs::read_to_string(desktop_path).ok()?;
 
     let icon_line = content.lines().find(|l| l.starts_with("Icon="))?;
     let icon = icon_line.strip_prefix("Icon=")?.trim();
