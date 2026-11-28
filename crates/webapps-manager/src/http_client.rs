@@ -91,16 +91,14 @@ fn parse(url: &str) -> Result<url::Url> {
     url::Url::parse(url).with_context(|| format!("Parse {url}"))
 }
 
-/// The address after redirects. `http::Uri` never holds a fragment, so the
-/// requested one carries over, as browsers do when the redirect names none
-/// (RFC 9110, section 10.2.2).
+/// The address after redirects, with the requested fragment. ureq keeps every
+/// hop as an `http::Uri`, which holds no fragment, so one a redirect names is
+/// lost.
 fn final_url(requested: &url::Url, response: &ureq::http::Response<ureq::Body>) -> String {
     let Ok(mut reached) = url::Url::parse(&response.get_uri().to_string()) else {
         return requested.to_string();
     };
-    if reached.fragment().is_none() {
-        reached.set_fragment(requested.fragment());
-    }
+    reached.set_fragment(requested.fragment());
     reached.into()
 }
 
