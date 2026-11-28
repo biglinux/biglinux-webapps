@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-webapps\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/biglinux-webapps/issues\n"
-"POT-Creation-Date: 2026-11-28 09:15+0000\n"
+"POT-Creation-Date: 2026-11-28 18:59+0000\n"
 "PO-Revision-Date: 2026-10-03 09:25+0000\n"
 "Last-Translator: Codex (AI-assisted translation review)\n"
 "Language-Team: Chinese (China)\n"
@@ -43,7 +43,7 @@ msgstr "隐藏标题栏；将光标移动到顶部边缘即可重新显示。"
 #: crates/webapps-manager/src/window/actions/remove_all.rs:25
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:147
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:205
-#: crates/webapps-manager/src/window/list.rs:180
+#: crates/webapps-manager/src/window/list.rs:188
 #: crates/webapps-viewer/src/window/navigation/webview.rs:137
 msgid "Cancel"
 msgstr "取消"
@@ -77,8 +77,7 @@ msgstr "不可用：此网站需要 DRM，而内置浏览器不支持该功能�
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/browser_dialog.py, line: 50
 #: crates/webapps-manager/src/browser_dialog.rs:222
-#: crates/webapps-manager/src/webapp_dialog/handlers/fields.rs:216
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:67
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:81
 msgid "Internal Browser"
 msgstr "内置浏览器"
 
@@ -101,6 +100,7 @@ msgstr "将任何网站转换为桌面应用。按“添加”开始。"
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 109
 #: crates/webapps-manager/src/relm4_window/empty.rs:18
+#: crates/webapps-manager/src/window/component.rs:97
 #: crates/webapps-manager/src/window/ui.rs:41
 #: crates/webapps-manager/src/window/ui.rs:42
 msgid "Add WebApp"
@@ -137,7 +137,7 @@ msgstr "编辑"
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 353
 #: crates/webapps-manager/src/relm4_window/row.rs:140
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:207
-#: crates/webapps-manager/src/window/list.rs:182
+#: crates/webapps-manager/src/window/list.rs:190
 msgid "Remove"
 msgstr "移除"
 
@@ -208,27 +208,27 @@ msgstr ""
 msgid "Failed to save webapp"
 msgstr "保存 WebApp 失败"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:88
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:132
 msgid "Could not reach the site to detect its name and icon."
 msgstr ""
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:114
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:159
 msgid "Icon candidate {n}"
 msgstr "图标候选项 {n}"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:121
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:166
 msgid "Recommended icon"
 msgstr "推荐图标"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:145
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:190
 msgid "No icon with sufficient quality found (minimum 64 × 64 px)."
 msgstr "未找到质量足够的图标（最低 64 × 64 px）。"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:187
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:232
 msgid "Select Icon"
 msgstr "选择图标"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:189
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:234
 msgid "Images"
 msgstr "图片"
 
@@ -247,7 +247,7 @@ msgstr "应用图标"
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 240
 #: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs:27
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:33
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:38
 msgid "Select"
 msgstr "选择"
 
@@ -263,21 +263,25 @@ msgstr "类别"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 226
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:25
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:26
 msgid "Browser"
 msgstr "浏览器"
 
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:79
+msgid "Internal Browser, which cannot play this site's protected media"
+msgstr ""
+
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:77
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:92
 msgid "Use named profile"
 msgstr "使用命名配置文件"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:79
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:94
 msgid ""
 "By default, each webapp is isolated. A name shares sessions with webapps "
 "using the same browser and profile."
@@ -287,7 +291,7 @@ msgstr ""
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 264
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:88
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:103
 msgid "Profile Name"
 msgstr "配置文件名称"
 
@@ -601,22 +605,22 @@ msgstr "正在检测已安装的浏览器…"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 214
-#: crates/webapps-manager/src/window/list.rs:82
-#: crates/webapps-manager/src/window/list.rs:111
+#: crates/webapps-manager/src/window/list.rs:92
+#: crates/webapps-manager/src/window/list.rs:119
 msgid "WebApp created successfully"
 msgstr "WebApp 创建成功"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 257
-#: crates/webapps-manager/src/window/list.rs:129
+#: crates/webapps-manager/src/window/list.rs:137
 msgid "WebApp updated successfully"
 msgstr "WebApp 更新成功"
 
-#: crates/webapps-manager/src/window/list.rs:164
+#: crates/webapps-manager/src/window/list.rs:172
 msgid "Browser changed"
 msgstr "浏览器已更改"
 
-#: crates/webapps-manager/src/window/list.rs:168
+#: crates/webapps-manager/src/window/list.rs:176
 msgid "Browser change failed"
 msgstr "更改浏览器失败"
 
@@ -624,7 +628,7 @@ msgstr "更改浏览器失败"
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 68
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 389
-#: crates/webapps-manager/src/window/list.rs:178
+#: crates/webapps-manager/src/window/list.rs:186
 msgid "Remove WebApp?"
 msgstr "移除 WebApp？"
 
@@ -634,19 +638,19 @@ msgstr "移除 WebApp？"
 #
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
-#: crates/webapps-manager/src/window/list.rs:191
+#: crates/webapps-manager/src/window/list.rs:199
 msgid "Also delete configuration folder"
 msgstr "同时删除配置文件夹"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443
-#: crates/webapps-manager/src/window/list.rs:211
+#: crates/webapps-manager/src/window/list.rs:219
 msgid "WebApp removed"
 msgstr "WebApp 已移除"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 353
-#: crates/webapps-manager/src/window/list.rs:214
+#: crates/webapps-manager/src/window/list.rs:222
 msgid "Remove failed"
 msgstr "移除失败"
 

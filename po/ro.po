@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-webapps\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/biglinux-webapps/issues\n"
-"POT-Creation-Date: 2026-11-28 09:15+0000\n"
+"POT-Creation-Date: 2026-11-28 18:59+0000\n"
 "PO-Revision-Date: 2026-10-03 09:25+0000\n"
 "Last-Translator: Codex (AI-assisted translation review)\n"
 "Language-Team: ro\n"
@@ -45,7 +45,7 @@ msgstr ""
 #: crates/webapps-manager/src/window/actions/remove_all.rs:25
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:147
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:205
-#: crates/webapps-manager/src/window/list.rs:180
+#: crates/webapps-manager/src/window/list.rs:188
 #: crates/webapps-viewer/src/window/navigation/webview.rs:137
 msgid "Cancel"
 msgstr "Anulează"
@@ -83,8 +83,7 @@ msgstr ""
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/browser_dialog.py, line: 50
 #: crates/webapps-manager/src/browser_dialog.rs:222
-#: crates/webapps-manager/src/webapp_dialog/handlers/fields.rs:216
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:67
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:81
 msgid "Internal Browser"
 msgstr "Browser intern"
 
@@ -108,6 +107,7 @@ msgstr ""
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 109
 #: crates/webapps-manager/src/relm4_window/empty.rs:18
+#: crates/webapps-manager/src/window/component.rs:97
 #: crates/webapps-manager/src/window/ui.rs:41
 #: crates/webapps-manager/src/window/ui.rs:42
 msgid "Add WebApp"
@@ -146,7 +146,7 @@ msgstr "Editează"
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 353
 #: crates/webapps-manager/src/relm4_window/row.rs:140
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:207
-#: crates/webapps-manager/src/window/list.rs:182
+#: crates/webapps-manager/src/window/list.rs:190
 msgid "Remove"
 msgstr "Elimină"
 
@@ -217,29 +217,29 @@ msgstr ""
 msgid "Failed to save webapp"
 msgstr "Salvarea WebApp a eșuat"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:88
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:132
 msgid "Could not reach the site to detect its name and icon."
 msgstr ""
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:114
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:159
 msgid "Icon candidate {n}"
 msgstr "Candidat pentru pictogramă {n}"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:121
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:166
 msgid "Recommended icon"
 msgstr "Pictogramă recomandată"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:145
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:190
 msgid "No icon with sufficient quality found (minimum 64 × 64 px)."
 msgstr ""
 "Nu a fost găsită nicio pictogramă de calitate suficientă (minimum 64 × 64 "
 "px)."
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:187
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:232
 msgid "Select Icon"
 msgstr "Selectează pictogramă"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:189
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:234
 msgid "Images"
 msgstr "Imagini"
 
@@ -258,7 +258,7 @@ msgstr "Pictograma aplicației"
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 240
 #: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs:27
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:33
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:38
 msgid "Select"
 msgstr "Selectează"
 
@@ -274,21 +274,25 @@ msgstr "Categorie"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 226
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:25
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:26
 msgid "Browser"
 msgstr "Browser"
 
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:79
+msgid "Internal Browser, which cannot play this site's protected media"
+msgstr ""
+
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:77
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:92
 msgid "Use named profile"
 msgstr "Folosește un profil cu nume"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:79
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:94
 msgid ""
 "By default, each webapp is isolated. A name shares sessions with webapps "
 "using the same browser and profile."
@@ -299,7 +303,7 @@ msgstr ""
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 264
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:88
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:103
 msgid "Profile Name"
 msgstr "Nume profil"
 
@@ -635,22 +639,22 @@ msgstr "Se detectează browserele instalate…"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 214
-#: crates/webapps-manager/src/window/list.rs:82
-#: crates/webapps-manager/src/window/list.rs:111
+#: crates/webapps-manager/src/window/list.rs:92
+#: crates/webapps-manager/src/window/list.rs:119
 msgid "WebApp created successfully"
 msgstr "WebApp creată cu succes"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 257
-#: crates/webapps-manager/src/window/list.rs:129
+#: crates/webapps-manager/src/window/list.rs:137
 msgid "WebApp updated successfully"
 msgstr "WebApp actualizată cu succes"
 
-#: crates/webapps-manager/src/window/list.rs:164
+#: crates/webapps-manager/src/window/list.rs:172
 msgid "Browser changed"
 msgstr "Browserul a fost schimbat"
 
-#: crates/webapps-manager/src/window/list.rs:168
+#: crates/webapps-manager/src/window/list.rs:176
 msgid "Browser change failed"
 msgstr "Schimbarea browserului a eșuat"
 
@@ -658,7 +662,7 @@ msgstr "Schimbarea browserului a eșuat"
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 68
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 389
-#: crates/webapps-manager/src/window/list.rs:178
+#: crates/webapps-manager/src/window/list.rs:186
 msgid "Remove WebApp?"
 msgstr "Elimini WebApp?"
 
@@ -668,19 +672,19 @@ msgstr "Elimini WebApp?"
 #
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
-#: crates/webapps-manager/src/window/list.rs:191
+#: crates/webapps-manager/src/window/list.rs:199
 msgid "Also delete configuration folder"
 msgstr "Șterge și dosarul de configurare"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443
-#: crates/webapps-manager/src/window/list.rs:211
+#: crates/webapps-manager/src/window/list.rs:219
 msgid "WebApp removed"
 msgstr "WebApp eliminată"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 353
-#: crates/webapps-manager/src/window/list.rs:214
+#: crates/webapps-manager/src/window/list.rs:222
 msgid "Remove failed"
 msgstr "Eliminarea a eșuat"
 

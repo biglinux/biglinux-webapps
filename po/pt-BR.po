@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-webapps\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/biglinux-webapps/issues\n"
-"POT-Creation-Date: 2026-11-28 09:15+0000\n"
+"POT-Creation-Date: 2026-11-28 18:59+0000\n"
 "PO-Revision-Date: 2026-10-03 09:25+0000\n"
 "Last-Translator: Codex (AI-assisted translation review)\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -25,15 +25,15 @@ msgstr "Ocultar a barra de título automaticamente"
 #: crates/webapps-manager/src/browser_dialog.rs:73
 msgid "Hide the titlebar; reveal it by moving the cursor to the top edge."
 msgstr ""
-"Oculta a barra de título. Para exibi-la novamente, mova o cursor até a borda"
-" superior."
+"Oculta a barra de título. Para exibi-la novamente, mova o cursor até a borda "
+"superior."
 
 #: crates/webapps-manager/src/browser_dialog.rs:151
 #: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:38
 #: crates/webapps-manager/src/window/actions/remove_all.rs:25
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:147
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:205
-#: crates/webapps-manager/src/window/list.rs:180
+#: crates/webapps-manager/src/window/list.rs:188
 #: crates/webapps-viewer/src/window/navigation/webview.rs:137
 msgid "Cancel"
 msgstr "Cancelar"
@@ -58,8 +58,7 @@ msgstr ""
 "Indisponível: este site exige DRM, que o navegador interno não suporta."
 
 #: crates/webapps-manager/src/browser_dialog.rs:222
-#: crates/webapps-manager/src/webapp_dialog/handlers/fields.rs:216
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:67
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:81
 msgid "Internal Browser"
 msgstr "Navegador interno"
 
@@ -74,6 +73,7 @@ msgstr ""
 "para começar."
 
 #: crates/webapps-manager/src/relm4_window/empty.rs:18
+#: crates/webapps-manager/src/window/component.rs:97
 #: crates/webapps-manager/src/window/ui.rs:41
 #: crates/webapps-manager/src/window/ui.rs:42
 msgid "Add WebApp"
@@ -103,7 +103,7 @@ msgstr "Editar"
 
 #: crates/webapps-manager/src/relm4_window/row.rs:140
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:207
-#: crates/webapps-manager/src/window/list.rs:182
+#: crates/webapps-manager/src/window/list.rs:190
 msgid "Remove"
 msgstr "Remover"
 
@@ -156,28 +156,28 @@ msgstr "Um nome de perfil não pode ser . nem .. nem conter /"
 msgid "Failed to save webapp"
 msgstr "Falha ao salvar o WebApp"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:88
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:132
 msgid "Could not reach the site to detect its name and icon."
 msgstr "Não foi possível acessar o site para detectar o nome e o ícone."
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:114
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:159
 msgid "Icon candidate {n}"
 msgstr "Opção de ícone {n}"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:121
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:166
 msgid "Recommended icon"
 msgstr "Ícone recomendado"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:145
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:190
 msgid "No icon with sufficient quality found (minimum 64 × 64 px)."
 msgstr ""
 "Nenhum ícone com qualidade suficiente foi encontrado (mínimo de 64 × 64 px)."
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:187
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:232
 msgid "Select Icon"
 msgstr "Selecionar ícone"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:189
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:234
 msgid "Images"
 msgstr "Imagens"
 
@@ -186,7 +186,7 @@ msgid "Application Icon"
 msgstr "Ícone do aplicativo"
 
 #: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs:27
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:33
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:38
 msgid "Select"
 msgstr "Selecionar"
 
@@ -198,24 +198,28 @@ msgstr "Opções de ícone detectadas"
 msgid "Category"
 msgstr "Categoria"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:25
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:26
 msgid "Browser"
 msgstr "Navegador"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:77
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:79
+msgid "Internal Browser, which cannot play this site's protected media"
+msgstr "Navegador interno, que não reproduz a mídia protegida deste site"
+
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:92
 msgid "Use named profile"
 msgstr "Usar perfil com nome"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:79
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:94
 msgid ""
 "By default, each webapp is isolated. A name shares sessions with webapps "
 "using the same browser and profile."
 msgstr ""
-"Por padrão, cada WebApp tem um perfil isolado. Definir um nome para o perfil"
-" permite compartilhar sessões entre WebApps que usam o mesmo navegador e "
+"Por padrão, cada WebApp tem um perfil isolado. Definir um nome para o perfil "
+"permite compartilhar sessões entre WebApps que usam o mesmo navegador e "
 "perfil."
 
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:88
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:103
 msgid "Profile Name"
 msgstr "Nome do perfil"
 
@@ -415,13 +419,11 @@ msgstr "Remover WebApps selecionados?"
 
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:196
 msgid ""
-"This will remove {count} WebApp and its desktop entry. This cannot be "
-"undone."
+"This will remove {count} WebApp and its desktop entry. This cannot be undone."
 msgid_plural ""
 "This will remove {count} WebApps and their desktop entries. This cannot be "
 "undone."
-msgstr[0] ""
-"Isso removerá {count} WebApp e seu atalho. Não é possível desfazer."
+msgstr[0] "Isso removerá {count} WebApp e seu atalho. Não é possível desfazer."
 msgstr[1] ""
 "Isso removerá {count} WebApps e seus atalhos. Não é possível desfazer."
 
@@ -442,36 +444,36 @@ msgstr[1] "{count} não puderam ser removidos"
 msgid "Detecting installed browsers…"
 msgstr "Detectando navegadores instalados…"
 
-#: crates/webapps-manager/src/window/list.rs:82
-#: crates/webapps-manager/src/window/list.rs:111
+#: crates/webapps-manager/src/window/list.rs:92
+#: crates/webapps-manager/src/window/list.rs:119
 msgid "WebApp created successfully"
 msgstr "WebApp criado com sucesso"
 
-#: crates/webapps-manager/src/window/list.rs:129
+#: crates/webapps-manager/src/window/list.rs:137
 msgid "WebApp updated successfully"
 msgstr "WebApp atualizado com sucesso"
 
-#: crates/webapps-manager/src/window/list.rs:164
+#: crates/webapps-manager/src/window/list.rs:172
 msgid "Browser changed"
 msgstr "Navegador alterado"
 
-#: crates/webapps-manager/src/window/list.rs:168
+#: crates/webapps-manager/src/window/list.rs:176
 msgid "Browser change failed"
 msgstr "Falha ao alterar o navegador"
 
-#: crates/webapps-manager/src/window/list.rs:178
+#: crates/webapps-manager/src/window/list.rs:186
 msgid "Remove WebApp?"
 msgstr "Remover WebApp?"
 
-#: crates/webapps-manager/src/window/list.rs:191
+#: crates/webapps-manager/src/window/list.rs:199
 msgid "Also delete configuration folder"
 msgstr "Também excluir a pasta de configuração"
 
-#: crates/webapps-manager/src/window/list.rs:211
+#: crates/webapps-manager/src/window/list.rs:219
 msgid "WebApp removed"
 msgstr "WebApp removido"
 
-#: crates/webapps-manager/src/window/list.rs:214
+#: crates/webapps-manager/src/window/list.rs:222
 msgid "Remove failed"
 msgstr "Falha ao remover"
 

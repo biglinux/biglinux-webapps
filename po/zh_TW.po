@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-webapps 4.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/biglinux-webapps/issues\n"
-"POT-Creation-Date: 2026-11-28 09:15+0000\n"
+"POT-Creation-Date: 2026-11-28 18:59+0000\n"
 "PO-Revision-Date: 2026-10-03 09:25+0000\n"
 "Last-Translator: Codex (AI-assisted translation review)\n"
 "Language-Team: Chinese (Taiwan)\n"
@@ -32,7 +32,7 @@ msgstr "隱藏標題列；將游標移至頂端邊緣即可再次顯示。"
 #: crates/webapps-manager/src/window/actions/remove_all.rs:25
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:147
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:205
-#: crates/webapps-manager/src/window/list.rs:180
+#: crates/webapps-manager/src/window/list.rs:188
 #: crates/webapps-viewer/src/window/navigation/webview.rs:137
 msgid "Cancel"
 msgstr "取消"
@@ -54,8 +54,7 @@ msgid ""
 msgstr "無法使用：此網站需要 DRM，而內建瀏覽器不支援此功能。"
 
 #: crates/webapps-manager/src/browser_dialog.rs:222
-#: crates/webapps-manager/src/webapp_dialog/handlers/fields.rs:216
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:67
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:81
 msgid "Internal Browser"
 msgstr "內建瀏覽器"
 
@@ -68,6 +67,7 @@ msgid "Turn any website into a desktop app. Press Add to get started."
 msgstr "將任何網站轉換為桌面應用程式。按下「新增」即可開始。"
 
 #: crates/webapps-manager/src/relm4_window/empty.rs:18
+#: crates/webapps-manager/src/window/component.rs:97
 #: crates/webapps-manager/src/window/ui.rs:41
 #: crates/webapps-manager/src/window/ui.rs:42
 msgid "Add WebApp"
@@ -100,7 +100,7 @@ msgstr "編輯"
 
 #: crates/webapps-manager/src/relm4_window/row.rs:140
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:207
-#: crates/webapps-manager/src/window/list.rs:182
+#: crates/webapps-manager/src/window/list.rs:190
 msgid "Remove"
 msgstr "移除"
 
@@ -155,27 +155,27 @@ msgstr ""
 msgid "Failed to save webapp"
 msgstr "無法儲存 WebApp"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:88
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:132
 msgid "Could not reach the site to detect its name and icon."
 msgstr ""
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:114
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:159
 msgid "Icon candidate {n}"
 msgstr "圖示候選項目 {n}"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:121
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:166
 msgid "Recommended icon"
 msgstr "建議的圖示"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:145
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:190
 msgid "No icon with sufficient quality found (minimum 64 × 64 px)."
 msgstr "找不到品質足夠的圖示（至少 64 × 64 px）。"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:187
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:232
 msgid "Select Icon"
 msgstr "選擇圖示"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:189
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:234
 msgid "Images"
 msgstr "圖片"
 
@@ -184,7 +184,7 @@ msgid "Application Icon"
 msgstr "應用程式圖示"
 
 #: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs:27
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:33
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:38
 msgid "Select"
 msgstr "選擇"
 
@@ -196,15 +196,19 @@ msgstr "偵測到的圖示候選項目"
 msgid "Category"
 msgstr "分類"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:25
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:26
 msgid "Browser"
 msgstr "瀏覽器"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:77
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:79
+msgid "Internal Browser, which cannot play this site's protected media"
+msgstr ""
+
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:92
 msgid "Use named profile"
 msgstr "使用具名設定檔"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:79
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:94
 msgid ""
 "By default, each webapp is isolated. A name shares sessions with webapps "
 "using the same browser and profile."
@@ -212,7 +216,7 @@ msgstr ""
 "預設情況下，每個 WebApp 都是獨立的。為設定檔命名後，使用相同瀏覽器與設定檔的 "
 "WebApp 即可共用工作階段。"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:88
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:103
 msgid "Profile Name"
 msgstr "設定檔名稱"
 
@@ -438,36 +442,36 @@ msgstr[0] "已移除 {count} 個 WebApps"
 msgid "Detecting installed browsers…"
 msgstr "正在偵測已安裝的瀏覽器…"
 
-#: crates/webapps-manager/src/window/list.rs:82
-#: crates/webapps-manager/src/window/list.rs:111
+#: crates/webapps-manager/src/window/list.rs:92
+#: crates/webapps-manager/src/window/list.rs:119
 msgid "WebApp created successfully"
 msgstr "WebApp 已成功建立"
 
-#: crates/webapps-manager/src/window/list.rs:129
+#: crates/webapps-manager/src/window/list.rs:137
 msgid "WebApp updated successfully"
 msgstr "WebApp 已成功更新"
 
-#: crates/webapps-manager/src/window/list.rs:164
+#: crates/webapps-manager/src/window/list.rs:172
 msgid "Browser changed"
 msgstr "已變更瀏覽器"
 
-#: crates/webapps-manager/src/window/list.rs:168
+#: crates/webapps-manager/src/window/list.rs:176
 msgid "Browser change failed"
 msgstr "變更瀏覽器失敗"
 
-#: crates/webapps-manager/src/window/list.rs:178
+#: crates/webapps-manager/src/window/list.rs:186
 msgid "Remove WebApp?"
 msgstr "移除 WebApp？"
 
-#: crates/webapps-manager/src/window/list.rs:191
+#: crates/webapps-manager/src/window/list.rs:199
 msgid "Also delete configuration folder"
 msgstr "同時刪除設定資料夾"
 
-#: crates/webapps-manager/src/window/list.rs:211
+#: crates/webapps-manager/src/window/list.rs:219
 msgid "WebApp removed"
 msgstr "已移除 WebApp"
 
-#: crates/webapps-manager/src/window/list.rs:214
+#: crates/webapps-manager/src/window/list.rs:222
 msgid "Remove failed"
 msgstr "移除失敗"
 
