@@ -11,7 +11,7 @@ use webapps_core::templates::default_registry;
 
 use crate::browser_dialog;
 
-use super::super::ui::{DialogWidgets, CATEGORIES};
+use super::super::ui::{browser_label, DialogWidgets, CATEGORIES};
 use super::super::validation;
 
 pub(crate) fn setup_url_handler(
@@ -49,7 +49,11 @@ pub(crate) fn setup_url_handler(
             }
         }
         let selected_browser = webapp_cell.borrow().browser.clone();
-        update_browser_row_subtitle(&browser_row, &browsers.borrow(), &selected_browser);
+        browser_row.set_subtitle(&browser_label(
+            &selected_browser,
+            &browsers.borrow(),
+            drm_required.get(),
+        ));
         super::super::ui::update_browser_icon(&browser_icon, &webapp_cell.borrow());
         profile_row.set_visible(!webapp_cell.borrow().browser_id().is_viewer());
 
@@ -133,11 +137,11 @@ pub(crate) fn setup_browser_handler(
                     &selection.browser_id,
                     selection.auto_hide_headerbar,
                 );
-                update_browser_row_subtitle(
-                    &browser_row,
-                    &browsers.borrow(),
+                browser_row.set_subtitle(&browser_label(
                     &selection.browser_id,
-                );
+                    &browsers.borrow(),
+                    !allow_viewer,
+                ));
                 super::super::ui::update_browser_icon(&browser_icon, &webapp_cell.borrow());
                 profile_row.set_visible(selection.browser_id != BrowserId::VIEWER);
                 // A save error may name the profile row the internal browser hides.
@@ -207,23 +211,7 @@ fn apply_browser_selection(
     }
 }
 
-fn update_browser_row_subtitle(
-    browser_row: &adw::ActionRow,
-    browsers: &BrowserCollection,
-    id: &str,
-) {
-    let label = if id == BrowserId::VIEWER {
-        gettextrs::gettext("Internal Browser")
-    } else {
-        browsers
-            .get_by_id(id)
-            .map(|b| b.display_name().to_string())
-            .unwrap_or_else(|| id.to_string())
-    };
-    browser_row.set_subtitle(&label);
-}
-
-fn preferred_external_browser(browsers: &BrowserCollection) -> Option<String> {
+pub(crate) fn preferred_external_browser(browsers: &BrowserCollection) -> Option<String> {
     browsers
         .default_browser()
         .filter(|browser| browser.browser_id != BrowserId::VIEWER)

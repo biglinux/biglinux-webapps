@@ -13,7 +13,7 @@ use libadwaita as adw;
 
 use webapps_core::models::{BrowserCollection, WebApp};
 
-pub(crate) use sections::update_browser_icon;
+pub(crate) use sections::{browser_label, update_browser_icon};
 
 pub(super) const CATEGORIES: &[&str] = &[
     "Webapps",
@@ -50,13 +50,14 @@ pub(super) struct DialogWidgets {
 
 pub(super) fn build_dialog(
     webapp: &WebApp,
-    _is_new: bool,
+    is_new: bool,
     browsers: Rc<RefCell<BrowserCollection>>,
+    drm_required: bool,
 ) -> DialogWidgets {
-    let shell = shell::build_dialog_shell(_is_new);
+    let shell = shell::build_dialog_shell(is_new);
     let website = sections::build_website_section(webapp);
     let appearance = sections::build_appearance_section(webapp);
-    let behavior = sections::build_behavior_section(webapp, browsers);
+    let behavior = sections::build_behavior_section(webapp, browsers, drm_required);
 
     let group = adw::PreferencesGroup::new();
     group.add(&website.url_row);
