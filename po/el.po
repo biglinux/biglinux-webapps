@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-webapps\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/biglinux-webapps/issues\n"
-"POT-Creation-Date: 2026-10-03 09:17+0000\n"
+"POT-Creation-Date: 2026-11-28 08:02+0000\n"
 "PO-Revision-Date: 2026-10-03 09:25+0000\n"
 "Last-Translator: Codex (AI-assisted translation review)\n"
 "Language-Team: el\n"
@@ -24,11 +24,11 @@ msgstr ""
 msgid "Select Browser"
 msgstr "Επιλέξτε πρόγραμμα περιήγησης"
 
-#: crates/webapps-manager/src/browser_dialog.rs:70
+#: crates/webapps-manager/src/browser_dialog.rs:71
 msgid "Auto-hide headerbar"
 msgstr "Αυτόματη απόκρυψη της γραμμής κεφαλίδας"
 
-#: crates/webapps-manager/src/browser_dialog.rs:72
+#: crates/webapps-manager/src/browser_dialog.rs:73
 msgid "Hide the titlebar; reveal it by moving the cursor to the top edge."
 msgstr ""
 "Κρύβει τη γραμμή τίτλου. Εμφανίστε την ξανά μετακινώντας τον δρομέα στο "
@@ -40,12 +40,12 @@ msgstr ""
 #
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
-#: crates/webapps-manager/src/browser_dialog.rs:150
-#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:43
+#: crates/webapps-manager/src/browser_dialog.rs:151
+#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:38
 #: crates/webapps-manager/src/window/actions/remove_all.rs:25
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:138
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:190
-#: crates/webapps-manager/src/window/list.rs:183
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:137
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:188
+#: crates/webapps-manager/src/window/list.rs:180
 msgid "Cancel"
 msgstr "Ακύρωση"
 
@@ -59,11 +59,11 @@ msgstr "Ακύρωση"
 # webapps/usr/share/biglinux/webapps/webapps/ui/browser_dialog.py, line: 173
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 638
-#: crates/webapps-manager/src/browser_dialog.rs:151
+#: crates/webapps-manager/src/browser_dialog.rs:152
 msgid "OK"
 msgstr "OK"
 
-#: crates/webapps-manager/src/browser_dialog.rs:203
+#: crates/webapps-manager/src/browser_dialog.rs:217
 msgid ""
 "Embedded browser with better system integration. May not work on all "
 "websites."
@@ -71,7 +71,7 @@ msgstr ""
 "Ενσωματωμένο πρόγραμμα περιήγησης με καλύτερη ενσωμάτωση στο σύστημα. "
 "Ενδέχεται να μη λειτουργεί σε όλους τους ιστότοπους."
 
-#: crates/webapps-manager/src/browser_dialog.rs:205
+#: crates/webapps-manager/src/browser_dialog.rs:219
 msgid ""
 "Unavailable: this site requires DRM, which the internal browser does not "
 "support."
@@ -81,19 +81,19 @@ msgstr ""
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/browser_dialog.py, line: 50
-#: crates/webapps-manager/src/browser_dialog.rs:208
-#: crates/webapps-manager/src/webapp_dialog/handlers/fields.rs:191
+#: crates/webapps-manager/src/browser_dialog.rs:222
+#: crates/webapps-manager/src/webapp_dialog/handlers/fields.rs:193
 #: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:67
 msgid "Internal Browser"
 msgstr "Εσωτερικό πρόγραμμα περιήγησης"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
-#: crates/webapps-manager/src/relm4_window/empty.rs:16
+#: crates/webapps-manager/src/relm4_window/empty.rs:14
 msgid "No WebApps yet"
 msgstr "Δεν υπάρχουν ακόμη WebApps"
 
-#: crates/webapps-manager/src/relm4_window/empty.rs:18
+#: crates/webapps-manager/src/relm4_window/empty.rs:16
 msgid "Turn any website into a desktop app. Press Add to get started."
 msgstr ""
 "Μετατρέψτε οποιονδήποτε ιστότοπο σε εφαρμογή επιφάνειας εργασίας. Πατήστε "
@@ -107,15 +107,31 @@ msgstr ""
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 101
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 109
-#: crates/webapps-manager/src/relm4_window/empty.rs:20
+#: crates/webapps-manager/src/relm4_window/empty.rs:18
 #: crates/webapps-manager/src/window/ui.rs:41
 #: crates/webapps-manager/src/window/ui.rs:42
 msgid "Add WebApp"
 msgstr "Προσθήκη WebApp"
 
-#: crates/webapps-manager/src/relm4_window/list.rs:178
-msgid "{} results"
-msgstr "Αποτελέσματα: {}"
+# File: biglinux-webapps/biglinux-
+# webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
+#: crates/webapps-manager/src/relm4_window/empty.rs:24
+#, fuzzy
+#| msgid "No WebApps yet"
+msgid "No WebApps Match"
+msgstr "Δεν υπάρχουν ακόμη WebApps"
+
+#: crates/webapps-manager/src/relm4_window/empty.rs:25
+msgid "Try a different name or address."
+msgstr ""
+
+#: crates/webapps-manager/src/relm4_window/list.rs:176
+#, fuzzy
+#| msgid "{} results"
+msgid "{} result"
+msgid_plural "{} results"
+msgstr[0] "Αποτελέσματα: {}"
+msgstr[1] "Αποτελέσματα: {}"
 
 #: crates/webapps-manager/src/relm4_window/row.rs:118
 msgid "Change browser"
@@ -128,8 +144,8 @@ msgstr "Επεξεργασία"
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 353
 #: crates/webapps-manager/src/relm4_window/row.rs:140
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:192
-#: crates/webapps-manager/src/window/list.rs:185
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:190
+#: crates/webapps-manager/src/window/list.rs:182
 msgid "Remove"
 msgstr "Αφαίρεση"
 
@@ -148,35 +164,47 @@ msgstr "Επιλογή προτύπου"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/template_gallery.py, line: 56
-#: crates/webapps-manager/src/template_gallery.rs:38
+#: crates/webapps-manager/src/template_gallery.rs:39
 msgid "Search templates..."
 msgstr "Αναζήτηση προτύπων..."
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/template_gallery.py, line: 63
-#: crates/webapps-manager/src/template_gallery.rs:41
+#: crates/webapps-manager/src/template_gallery.rs:42
 msgid "Search templates"
 msgstr "Αναζήτηση προτύπων"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/template_gallery.py, line: 96
-#: crates/webapps-manager/src/template_gallery.rs:106
+#: crates/webapps-manager/src/template_gallery.rs:109
 msgid "No templates found"
 msgstr "Δεν βρέθηκαν πρότυπα"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/template_gallery.py, line: 94
-#: crates/webapps-manager/src/template_gallery.rs:114
+#: crates/webapps-manager/src/template_gallery.rs:117
 msgid "Search Results"
 msgstr "Αποτελέσματα αναζήτησης"
 
-#: crates/webapps-manager/src/template_gallery.rs:186
+#: crates/webapps-manager/src/template_gallery.rs:189
 msgid "Requires external browser (DRM)"
 msgstr "Απαιτεί εξωτερικό πρόγραμμα περιήγησης (DRM)"
 
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:56
+msgid "Enter a name"
+msgstr ""
+
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:58
+msgid "Enter a valid web address"
+msgstr ""
+
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:62
+msgid "Enter a profile name without slashes"
+msgstr ""
+
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 445
-#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:105
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:111
 msgid "Failed to save webapp"
 msgstr "Αποτυχία αποθήκευσης της web εφαρμογής"
 
@@ -192,11 +220,11 @@ msgstr "Προτεινόμενο εικονίδιο"
 msgid "No icon with sufficient quality found (minimum 64 × 64 px)."
 msgstr "Δεν βρέθηκε εικονίδιο επαρκούς ποιότητας (τουλάχιστον 64 × 64 px)."
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:156
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:159
 msgid "Select Icon"
 msgstr "Επιλογή εικονιδίου"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:158
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:161
 msgid "Images"
 msgstr "Εικόνες"
 
@@ -225,7 +253,7 @@ msgstr "Εντοπισμένα υποψήφια εικονίδια"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 221
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs:44
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs:49
 msgid "Category"
 msgstr "Κατηγορία"
 
@@ -286,7 +314,7 @@ msgstr "Ανίχνευση ονόματος και εικονιδίου από �
 msgid "Name"
 msgstr "Όνομα"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:23
+#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:20
 #: crates/webapps-manager/src/window/shortcuts_window.rs:19
 msgid "New WebApp"
 msgstr "Νέα WebApp"
@@ -299,7 +327,7 @@ msgstr "Νέα WebApp"
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 46
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 101
-#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:25
+#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:22
 msgid "Edit WebApp"
 msgstr "Επεξεργασία WebApp"
 
@@ -309,13 +337,13 @@ msgstr "Επεξεργασία WebApp"
 #
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
-#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:44
+#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:39
 msgid "Save"
 msgstr "Αποθήκευση"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 336
-#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:59
+#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:54
 msgid "Loading…"
 msgstr "Φόρτωση…"
 
@@ -352,8 +380,8 @@ msgstr "Εστίαση"
 #: crates/webapps-manager/src/welcome_dialog.rs:54
 msgid "Work without the distractions of other browser tabs"
 msgstr ""
-"Εργαστείτε χωρίς να σας αποσπούν την προσοχή άλλες καρτέλες του προγράμματος"
-" περιήγησης"
+"Εργαστείτε χωρίς να σας αποσπούν την προσοχή άλλες καρτέλες του προγράμματος "
+"περιήγησης"
 
 #: crates/webapps-manager/src/welcome_dialog.rs:58
 msgid "Desktop Integration"
@@ -380,7 +408,7 @@ msgstr "Να μην εμφανιστεί ξανά"
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 62
 #: crates/webapps-manager/src/window/actions/import_export.rs:15
-#: crates/webapps-manager/src/window/ui.rs:105
+#: crates/webapps-manager/src/window/ui.rs:107
 msgid "Import WebApps"
 msgstr "Εισαγωγή WebApps"
 
@@ -395,7 +423,7 @@ msgstr "Η εισαγωγή απέτυχε"
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 61
 #: crates/webapps-manager/src/window/actions/import_export.rs:40
-#: crates/webapps-manager/src/window/ui.rs:106
+#: crates/webapps-manager/src/window/ui.rs:108
 msgid "Export WebApps"
 msgstr "Εξαγωγή WebApps"
 
@@ -424,7 +452,7 @@ msgstr "Οι εφαρμογές ιστού εξήχθησαν με επιτυχ�
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 389
 #: crates/webapps-manager/src/window/actions/remove_all.rs:23
-#: crates/webapps-manager/src/window/ui.rs:121
+#: crates/webapps-manager/src/window/ui.rs:123
 msgid "Remove All WebApps"
 msgstr "Αφαίρεση όλων των WebApps"
 
@@ -435,8 +463,8 @@ msgid ""
 "Are you sure you want to remove all your WebApps? This action cannot be "
 "undone."
 msgstr ""
-"Είστε βέβαιοι ότι θέλετε να αφαιρέσετε όλες τις WebApps σας; Αυτή η ενέργεια"
-" δεν μπορεί να αναιρεθεί."
+"Είστε βέβαιοι ότι θέλετε να αφαιρέσετε όλες τις WebApps σας; Αυτή η ενέργεια "
+"δεν μπορεί να αναιρεθεί."
 
 #: crates/webapps-manager/src/window/actions/remove_all.rs:27
 msgid "Continue"
@@ -492,11 +520,11 @@ msgstr "Δεν υπάρχουν WebApps για αφαίρεση"
 msgid "Remove WebApps"
 msgstr "Αφαίρεση WebApps"
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:44
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:45
 msgid "Select the WebApps you want to remove. This cannot be undone."
 msgstr ""
-"Επιλέξτε τις WebApps που θέλετε να αφαιρέσετε. Αυτή η ενέργεια δεν μπορεί να"
-" αναιρεθεί."
+"Επιλέξτε τις WebApps που θέλετε να αφαιρέσετε. Αυτή η ενέργεια δεν μπορεί να "
+"αναιρεθεί."
 
 # #-#-#-#-#  biglinux-webapps.pot (biglinux-webapps)  #-#-#-#-#
 #
@@ -506,20 +534,20 @@ msgstr ""
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 179
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 240
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:65
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:66
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:67
 msgid "Select all"
 msgstr "Επιλογή όλων"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 353
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:139
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:138
 msgid "Remove Selected"
 msgstr "Αφαίρεση επιλεγμένων"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_row.py, line: 114
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:162
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:160
 msgid "Select at least one WebApp"
 msgstr "Επιλέξτε τουλάχιστον μία WebApp"
 
@@ -527,11 +555,11 @@ msgstr "Επιλέξτε τουλάχιστον μία WebApp"
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 68
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 389
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:181
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:179
 msgid "Remove Selected WebApps?"
 msgstr "Αφαίρεση επιλεγμένων WebApps;"
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:183
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:181
 msgid ""
 "This will remove {count} WebApps and their desktop entries. This cannot be "
 "undone."
@@ -541,11 +569,11 @@ msgstr ""
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:222
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:220
 msgid "{count} WebApps removed"
 msgstr "Αφαιρέθηκαν {count} WebApps"
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:224
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:222
 msgid "{ok} removed, {fail} failed"
 msgstr "{ok} αφαιρέθηκαν, {fail} απέτυχαν"
 
@@ -555,22 +583,22 @@ msgstr "Εντοπισμός εγκατεστημένων προγραμμάτω
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 214
-#: crates/webapps-manager/src/window/list.rs:83
-#: crates/webapps-manager/src/window/list.rs:113
+#: crates/webapps-manager/src/window/list.rs:82
+#: crates/webapps-manager/src/window/list.rs:111
 msgid "WebApp created successfully"
 msgstr "Η εφαρμογή Web δημιουργήθηκε με επιτυχία"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 257
-#: crates/webapps-manager/src/window/list.rs:131
+#: crates/webapps-manager/src/window/list.rs:129
 msgid "WebApp updated successfully"
 msgstr "Η εφαρμογή Web ενημερώθηκε με επιτυχία"
 
-#: crates/webapps-manager/src/window/list.rs:167
+#: crates/webapps-manager/src/window/list.rs:164
 msgid "Browser changed"
 msgstr "Το πρόγραμμα περιήγησης άλλαξε"
 
-#: crates/webapps-manager/src/window/list.rs:171
+#: crates/webapps-manager/src/window/list.rs:168
 msgid "Browser change failed"
 msgstr "Η αλλαγή προγράμματος περιήγησης απέτυχε"
 
@@ -578,7 +606,7 @@ msgstr "Η αλλαγή προγράμματος περιήγησης απέτυ
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 68
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 389
-#: crates/webapps-manager/src/window/list.rs:181
+#: crates/webapps-manager/src/window/list.rs:178
 msgid "Remove WebApp?"
 msgstr "Αφαίρεση WebApp;"
 
@@ -588,19 +616,19 @@ msgstr "Αφαίρεση WebApp;"
 #
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
-#: crates/webapps-manager/src/window/list.rs:193
+#: crates/webapps-manager/src/window/list.rs:190
 msgid "Also delete configuration folder"
 msgstr "Διαγραφή και του φακέλου ρυθμίσεων"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443
-#: crates/webapps-manager/src/window/list.rs:213
+#: crates/webapps-manager/src/window/list.rs:210
 msgid "WebApp removed"
 msgstr "Η WebApp αφαιρέθηκε"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 353
-#: crates/webapps-manager/src/window/list.rs:216
+#: crates/webapps-manager/src/window/list.rs:213
 msgid "Remove failed"
 msgstr "Η αφαίρεση απέτυχε"
 
@@ -625,7 +653,7 @@ msgstr "Εμφάνιση αυτού του διαλόγου"
 
 #: crates/webapps-manager/src/window/shortcuts_window.rs:25
 #: crates/webapps-manager/src/window/shortcuts_window.rs:31
-#: crates/webapps-manager/src/window/ui.rs:125
+#: crates/webapps-manager/src/window/ui.rs:127
 #: crates/webapps-viewer/src/window/chrome.rs:101
 #: crates/webapps-viewer/src/window/shortcuts_window.rs:44
 #: crates/webapps-viewer/src/window/shortcuts_window.rs:52
@@ -636,6 +664,8 @@ msgstr "Συντομεύσεις πληκτρολογίου"
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 51
 #: crates/webapps-manager/src/window/ui.rs:36
 #: crates/webapps-manager/src/window/ui.rs:37
+#: crates/webapps-manager/src/window/ui.rs:66
+#: crates/webapps-manager/src/window/ui.rs:67
 msgid "Search WebApps"
 msgstr "Αναζήτηση WebApps"
 
@@ -660,13 +690,13 @@ msgstr "Κύριο μενού"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 65
-#: crates/webapps-manager/src/window/ui.rs:108
+#: crates/webapps-manager/src/window/ui.rs:110
 msgid "Browse Applications Folder"
 msgstr "Άνοιγμα φακέλου εφαρμογών"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 66
-#: crates/webapps-manager/src/window/ui.rs:112
+#: crates/webapps-manager/src/window/ui.rs:114
 msgid "Browse Profiles Folder"
 msgstr "Άνοιγμα φακέλου προφίλ"
 
@@ -674,13 +704,13 @@ msgstr "Άνοιγμα φακέλου προφίλ"
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 68
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 389
-#: crates/webapps-manager/src/window/ui.rs:118
+#: crates/webapps-manager/src/window/ui.rs:120
 msgid "Remove WebApps in Bulk"
 msgstr "Μαζική αφαίρεση WebApps"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 69
-#: crates/webapps-manager/src/window/ui.rs:126
+#: crates/webapps-manager/src/window/ui.rs:128
 msgid "About"
 msgstr "Σχετικά"
 
@@ -742,57 +772,56 @@ msgstr "Η λήψη ολοκληρώθηκε"
 msgid "Save File"
 msgstr "Αποθήκευση αρχείου"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:103
+#: crates/webapps-viewer/src/window/permissions/mod.rs:111
 msgid "Camera Access"
 msgstr "Πρόσβαση στην κάμερα"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:104
+#: crates/webapps-viewer/src/window/permissions/mod.rs:112
 msgid "This webapp wants to use your camera. Allow?"
 msgstr ""
 "Αυτή η εφαρμογή ιστού θέλει να χρησιμοποιήσει την κάμερά σας. Να επιτραπεί;"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:107
+#: crates/webapps-viewer/src/window/permissions/mod.rs:115
 msgid "Microphone Access"
 msgstr "Πρόσβαση στο μικρόφωνο"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:108
+#: crates/webapps-viewer/src/window/permissions/mod.rs:116
 msgid "This webapp wants to use your microphone. Allow?"
 msgstr ""
-"Αυτή η εφαρμογή ιστού θέλει να χρησιμοποιήσει το μικρόφωνό σας. Να "
-"επιτραπεί;"
+"Αυτή η εφαρμογή ιστού θέλει να χρησιμοποιήσει το μικρόφωνό σας. Να επιτραπεί;"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:111
+#: crates/webapps-viewer/src/window/permissions/mod.rs:119
 msgid "Location Access"
 msgstr "Πρόσβαση τοποθεσίας"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:112
+#: crates/webapps-viewer/src/window/permissions/mod.rs:120
 msgid "This webapp wants to access your location. Allow?"
 msgstr ""
 "Αυτή η εφαρμογή ιστού θέλει να αποκτήσει πρόσβαση στην τοποθεσία σας. Να "
 "επιτραπεί;"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:115
+#: crates/webapps-viewer/src/window/permissions/mod.rs:123
 msgid "Clipboard Access"
 msgstr "Πρόσβαση στο πρόχειρο"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:116
+#: crates/webapps-viewer/src/window/permissions/mod.rs:124
 msgid "This webapp wants to read from your clipboard. Allow?"
 msgstr ""
 "Αυτή η εφαρμογή ιστού θέλει να διαβάσει από το πρόχειρό σας. Να επιτραπεί;"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:119
+#: crates/webapps-viewer/src/window/permissions/mod.rs:127
 msgid "Permission Request"
 msgstr "Αίτημα άδειας"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:120
+#: crates/webapps-viewer/src/window/permissions/mod.rs:128
 msgid "This webapp is requesting a special permission. Allow?"
 msgstr "Αυτή η εφαρμογή ιστού ζητά μια ειδική άδεια. Να επιτραπεί;"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:131
+#: crates/webapps-viewer/src/window/permissions/mod.rs:139
 msgid "Deny"
 msgstr "Απόρριψη"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:133
+#: crates/webapps-viewer/src/window/permissions/mod.rs:141
 msgid "Allow"
 msgstr "Να επιτραπεί"
 
@@ -843,3 +872,53 @@ msgstr "Παράθυρο"
 #: crates/webapps-viewer/src/window/shortcuts_window.rs:38
 msgid "Close window"
 msgstr "Κλείσιμο παραθύρου"
+
+# File: biglinux-webapps/biglinux-
+# webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
+#: crates/webapps-core/src/models/webapp/types/categories.rs:58
+#, fuzzy
+#| msgid "No WebApps"
+msgid "WebApps"
+msgstr "Δεν υπάρχουν WebApps"
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs:59
+msgid "Internet"
+msgstr ""
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs:60
+msgid "Office"
+msgstr ""
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs:61
+#, fuzzy
+#| msgid "Developer Tools"
+msgid "Development"
+msgstr "Εργαλεία προγραμματιστή"
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs:62
+msgid "Graphics"
+msgstr ""
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs:63
+msgid "Audio & Video"
+msgstr ""
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs:64
+msgid "Games"
+msgstr ""
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs:65
+msgid "Utilities"
+msgstr ""
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs:66
+msgid "System"
+msgstr ""
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs:67
+msgid "Education"
+msgstr ""
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs:68
+msgid "Science"
+msgstr ""

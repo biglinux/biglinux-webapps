@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-webapps 4.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/biglinux-webapps/issues\n"
-"POT-Creation-Date: 2026-10-03 09:17+0000\n"
+"POT-Creation-Date: 2026-11-28 08:02+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -21,49 +21,59 @@ msgstr ""
 msgid "Select Browser"
 msgstr ""
 
-#: crates/webapps-manager/src/browser_dialog.rs:70
+#: crates/webapps-manager/src/browser_dialog.rs:71
 msgid "Auto-hide headerbar"
 msgstr ""
 
-#: crates/webapps-manager/src/browser_dialog.rs:72
+#: crates/webapps-manager/src/browser_dialog.rs:73
 msgid "Hide the titlebar; reveal it by moving the cursor to the top edge."
 msgstr ""
 
-#: crates/webapps-manager/src/browser_dialog.rs:150 crates/webapps-manager/src/webapp_dialog/ui/shell.rs:43 crates/webapps-manager/src/window/actions/remove_all.rs:25 crates/webapps-manager/src/window/actions/remove_multiple.rs:138 crates/webapps-manager/src/window/actions/remove_multiple.rs:190 crates/webapps-manager/src/window/list.rs:183
+#: crates/webapps-manager/src/browser_dialog.rs:151 crates/webapps-manager/src/webapp_dialog/ui/shell.rs:38 crates/webapps-manager/src/window/actions/remove_all.rs:25 crates/webapps-manager/src/window/actions/remove_multiple.rs:137 crates/webapps-manager/src/window/actions/remove_multiple.rs:188 crates/webapps-manager/src/window/list.rs:180
 msgid "Cancel"
 msgstr ""
 
-#: crates/webapps-manager/src/browser_dialog.rs:151
+#: crates/webapps-manager/src/browser_dialog.rs:152
 msgid "OK"
 msgstr ""
 
-#: crates/webapps-manager/src/browser_dialog.rs:203
+#: crates/webapps-manager/src/browser_dialog.rs:217
 msgid "Embedded browser with better system integration. May not work on all websites."
 msgstr ""
 
-#: crates/webapps-manager/src/browser_dialog.rs:205
+#: crates/webapps-manager/src/browser_dialog.rs:219
 msgid "Unavailable: this site requires DRM, which the internal browser does not support."
 msgstr ""
 
-#: crates/webapps-manager/src/browser_dialog.rs:208 crates/webapps-manager/src/webapp_dialog/handlers/fields.rs:191 crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:67
+#: crates/webapps-manager/src/browser_dialog.rs:222 crates/webapps-manager/src/webapp_dialog/handlers/fields.rs:193 crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:67
 msgid "Internal Browser"
 msgstr ""
 
-#: crates/webapps-manager/src/relm4_window/empty.rs:16
+#: crates/webapps-manager/src/relm4_window/empty.rs:14
 msgid "No WebApps yet"
 msgstr ""
 
-#: crates/webapps-manager/src/relm4_window/empty.rs:18
+#: crates/webapps-manager/src/relm4_window/empty.rs:16
 msgid "Turn any website into a desktop app. Press Add to get started."
 msgstr ""
 
-#: crates/webapps-manager/src/relm4_window/empty.rs:20 crates/webapps-manager/src/window/ui.rs:41 crates/webapps-manager/src/window/ui.rs:42
+#: crates/webapps-manager/src/relm4_window/empty.rs:18 crates/webapps-manager/src/window/ui.rs:41 crates/webapps-manager/src/window/ui.rs:42
 msgid "Add WebApp"
 msgstr ""
 
-#: crates/webapps-manager/src/relm4_window/list.rs:178
-msgid "{} results"
+#: crates/webapps-manager/src/relm4_window/empty.rs:24
+msgid "No WebApps Match"
 msgstr ""
+
+#: crates/webapps-manager/src/relm4_window/empty.rs:25
+msgid "Try a different name or address."
+msgstr ""
+
+#: crates/webapps-manager/src/relm4_window/list.rs:176
+msgid "{} result"
+msgid_plural "{} results"
+msgstr[0] ""
+msgstr[1] ""
 
 #: crates/webapps-manager/src/relm4_window/row.rs:118
 msgid "Change browser"
@@ -73,7 +83,7 @@ msgstr ""
 msgid "Edit"
 msgstr ""
 
-#: crates/webapps-manager/src/relm4_window/row.rs:140 crates/webapps-manager/src/window/actions/remove_multiple.rs:192 crates/webapps-manager/src/window/list.rs:185
+#: crates/webapps-manager/src/relm4_window/row.rs:140 crates/webapps-manager/src/window/actions/remove_multiple.rs:190 crates/webapps-manager/src/window/list.rs:182
 msgid "Remove"
 msgstr ""
 
@@ -85,27 +95,39 @@ msgstr ""
 msgid "Choose a Template"
 msgstr ""
 
-#: crates/webapps-manager/src/template_gallery.rs:38
+#: crates/webapps-manager/src/template_gallery.rs:39
 msgid "Search templates..."
 msgstr ""
 
-#: crates/webapps-manager/src/template_gallery.rs:41
+#: crates/webapps-manager/src/template_gallery.rs:42
 msgid "Search templates"
 msgstr ""
 
-#: crates/webapps-manager/src/template_gallery.rs:106
+#: crates/webapps-manager/src/template_gallery.rs:109
 msgid "No templates found"
 msgstr ""
 
-#: crates/webapps-manager/src/template_gallery.rs:114
+#: crates/webapps-manager/src/template_gallery.rs:117
 msgid "Search Results"
 msgstr ""
 
-#: crates/webapps-manager/src/template_gallery.rs:186
+#: crates/webapps-manager/src/template_gallery.rs:189
 msgid "Requires external browser (DRM)"
 msgstr ""
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:105
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:56
+msgid "Enter a name"
+msgstr ""
+
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:58
+msgid "Enter a valid web address"
+msgstr ""
+
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:62
+msgid "Enter a profile name without slashes"
+msgstr ""
+
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:111
 msgid "Failed to save webapp"
 msgstr ""
 
@@ -121,11 +143,11 @@ msgstr ""
 msgid "No icon with sufficient quality found (minimum 64 × 64 px)."
 msgstr ""
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:156
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:159
 msgid "Select Icon"
 msgstr ""
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:158
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:161
 msgid "Images"
 msgstr ""
 
@@ -141,7 +163,7 @@ msgstr ""
 msgid "Detected icon candidates"
 msgstr ""
 
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs:44
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs:49
 msgid "Category"
 msgstr ""
 
@@ -177,19 +199,19 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:23 crates/webapps-manager/src/window/shortcuts_window.rs:19
+#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:20 crates/webapps-manager/src/window/shortcuts_window.rs:19
 msgid "New WebApp"
 msgstr ""
 
-#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:25
+#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:22
 msgid "Edit WebApp"
 msgstr ""
 
-#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:44
+#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:39
 msgid "Save"
 msgstr ""
 
-#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:59
+#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:54
 msgid "Loading…"
 msgstr ""
 
@@ -237,7 +259,7 @@ msgstr ""
 msgid "Don't show this again"
 msgstr ""
 
-#: crates/webapps-manager/src/window/actions/import_export.rs:15 crates/webapps-manager/src/window/ui.rs:105
+#: crates/webapps-manager/src/window/actions/import_export.rs:15 crates/webapps-manager/src/window/ui.rs:107
 msgid "Import WebApps"
 msgstr ""
 
@@ -249,7 +271,7 @@ msgstr ""
 msgid "Import failed"
 msgstr ""
 
-#: crates/webapps-manager/src/window/actions/import_export.rs:40 crates/webapps-manager/src/window/ui.rs:106
+#: crates/webapps-manager/src/window/actions/import_export.rs:40 crates/webapps-manager/src/window/ui.rs:108
 msgid "Export WebApps"
 msgstr ""
 
@@ -269,7 +291,7 @@ msgstr ""
 msgid "WebApps exported successfully"
 msgstr ""
 
-#: crates/webapps-manager/src/window/actions/remove_all.rs:23 crates/webapps-manager/src/window/ui.rs:121
+#: crates/webapps-manager/src/window/actions/remove_all.rs:23 crates/webapps-manager/src/window/ui.rs:123
 msgid "Remove All WebApps"
 msgstr ""
 
@@ -313,35 +335,35 @@ msgstr ""
 msgid "Remove WebApps"
 msgstr ""
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:44
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:45
 msgid "Select the WebApps you want to remove. This cannot be undone."
 msgstr ""
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:65 crates/webapps-manager/src/window/actions/remove_multiple.rs:66
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:66 crates/webapps-manager/src/window/actions/remove_multiple.rs:67
 msgid "Select all"
 msgstr ""
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:139
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:138
 msgid "Remove Selected"
 msgstr ""
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:162
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:160
 msgid "Select at least one WebApp"
 msgstr ""
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:181
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:179
 msgid "Remove Selected WebApps?"
 msgstr ""
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:183
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:181
 msgid "This will remove {count} WebApps and their desktop entries. This cannot be undone."
 msgstr ""
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:222
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:220
 msgid "{count} WebApps removed"
 msgstr ""
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:224
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:222
 msgid "{ok} removed, {fail} failed"
 msgstr ""
 
@@ -349,35 +371,35 @@ msgstr ""
 msgid "Detecting installed browsers…"
 msgstr ""
 
-#: crates/webapps-manager/src/window/list.rs:83 crates/webapps-manager/src/window/list.rs:113
+#: crates/webapps-manager/src/window/list.rs:82 crates/webapps-manager/src/window/list.rs:111
 msgid "WebApp created successfully"
 msgstr ""
 
-#: crates/webapps-manager/src/window/list.rs:131
+#: crates/webapps-manager/src/window/list.rs:129
 msgid "WebApp updated successfully"
 msgstr ""
 
-#: crates/webapps-manager/src/window/list.rs:167
+#: crates/webapps-manager/src/window/list.rs:164
 msgid "Browser changed"
 msgstr ""
 
-#: crates/webapps-manager/src/window/list.rs:171
+#: crates/webapps-manager/src/window/list.rs:168
 msgid "Browser change failed"
 msgstr ""
 
-#: crates/webapps-manager/src/window/list.rs:181
+#: crates/webapps-manager/src/window/list.rs:178
 msgid "Remove WebApp?"
 msgstr ""
 
-#: crates/webapps-manager/src/window/list.rs:193
+#: crates/webapps-manager/src/window/list.rs:190
 msgid "Also delete configuration folder"
 msgstr ""
 
-#: crates/webapps-manager/src/window/list.rs:213
+#: crates/webapps-manager/src/window/list.rs:210
 msgid "WebApp removed"
 msgstr ""
 
-#: crates/webapps-manager/src/window/list.rs:216
+#: crates/webapps-manager/src/window/list.rs:213
 msgid "Remove failed"
 msgstr ""
 
@@ -397,11 +419,11 @@ msgstr ""
 msgid "Show this dialog"
 msgstr ""
 
-#: crates/webapps-manager/src/window/shortcuts_window.rs:25 crates/webapps-manager/src/window/shortcuts_window.rs:31 crates/webapps-manager/src/window/ui.rs:125 crates/webapps-viewer/src/window/chrome.rs:101 crates/webapps-viewer/src/window/shortcuts_window.rs:44 crates/webapps-viewer/src/window/shortcuts_window.rs:52
+#: crates/webapps-manager/src/window/shortcuts_window.rs:25 crates/webapps-manager/src/window/shortcuts_window.rs:31 crates/webapps-manager/src/window/ui.rs:127 crates/webapps-viewer/src/window/chrome.rs:101 crates/webapps-viewer/src/window/shortcuts_window.rs:44 crates/webapps-viewer/src/window/shortcuts_window.rs:52
 msgid "Keyboard Shortcuts"
 msgstr ""
 
-#: crates/webapps-manager/src/window/ui.rs:36 crates/webapps-manager/src/window/ui.rs:37
+#: crates/webapps-manager/src/window/ui.rs:36 crates/webapps-manager/src/window/ui.rs:37 crates/webapps-manager/src/window/ui.rs:66 crates/webapps-manager/src/window/ui.rs:67
 msgid "Search WebApps"
 msgstr ""
 
@@ -417,19 +439,19 @@ msgstr ""
 msgid "Main Menu"
 msgstr ""
 
-#: crates/webapps-manager/src/window/ui.rs:108
+#: crates/webapps-manager/src/window/ui.rs:110
 msgid "Browse Applications Folder"
 msgstr ""
 
-#: crates/webapps-manager/src/window/ui.rs:112
+#: crates/webapps-manager/src/window/ui.rs:114
 msgid "Browse Profiles Folder"
 msgstr ""
 
-#: crates/webapps-manager/src/window/ui.rs:118
+#: crates/webapps-manager/src/window/ui.rs:120
 msgid "Remove WebApps in Bulk"
 msgstr ""
 
-#: crates/webapps-manager/src/window/ui.rs:126
+#: crates/webapps-manager/src/window/ui.rs:128
 msgid "About"
 msgstr ""
 
@@ -490,51 +512,51 @@ msgstr ""
 msgid "Save File"
 msgstr ""
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:103
+#: crates/webapps-viewer/src/window/permissions/mod.rs:111
 msgid "Camera Access"
 msgstr ""
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:104
+#: crates/webapps-viewer/src/window/permissions/mod.rs:112
 msgid "This webapp wants to use your camera. Allow?"
 msgstr ""
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:107
+#: crates/webapps-viewer/src/window/permissions/mod.rs:115
 msgid "Microphone Access"
 msgstr ""
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:108
+#: crates/webapps-viewer/src/window/permissions/mod.rs:116
 msgid "This webapp wants to use your microphone. Allow?"
 msgstr ""
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:111
+#: crates/webapps-viewer/src/window/permissions/mod.rs:119
 msgid "Location Access"
 msgstr ""
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:112
+#: crates/webapps-viewer/src/window/permissions/mod.rs:120
 msgid "This webapp wants to access your location. Allow?"
 msgstr ""
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:115
+#: crates/webapps-viewer/src/window/permissions/mod.rs:123
 msgid "Clipboard Access"
 msgstr ""
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:116
+#: crates/webapps-viewer/src/window/permissions/mod.rs:124
 msgid "This webapp wants to read from your clipboard. Allow?"
 msgstr ""
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:119
+#: crates/webapps-viewer/src/window/permissions/mod.rs:127
 msgid "Permission Request"
 msgstr ""
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:120
+#: crates/webapps-viewer/src/window/permissions/mod.rs:128
 msgid "This webapp is requesting a special permission. Allow?"
 msgstr ""
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:131
+#: crates/webapps-viewer/src/window/permissions/mod.rs:139
 msgid "Deny"
 msgstr ""
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:133
+#: crates/webapps-viewer/src/window/permissions/mod.rs:141
 msgid "Allow"
 msgstr ""
 
@@ -584,4 +606,48 @@ msgstr ""
 
 #: crates/webapps-viewer/src/window/shortcuts_window.rs:38
 msgid "Close window"
+msgstr ""
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs:58
+msgid "WebApps"
+msgstr ""
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs:59
+msgid "Internet"
+msgstr ""
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs:60
+msgid "Office"
+msgstr ""
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs:61
+msgid "Development"
+msgstr ""
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs:62
+msgid "Graphics"
+msgstr ""
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs:63
+msgid "Audio & Video"
+msgstr ""
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs:64
+msgid "Games"
+msgstr ""
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs:65
+msgid "Utilities"
+msgstr ""
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs:66
+msgid "System"
+msgstr ""
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs:67
+msgid "Education"
+msgstr ""
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs:68
+msgid "Science"
 msgstr ""
