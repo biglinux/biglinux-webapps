@@ -155,7 +155,7 @@ pub(super) fn install(transaction: &mut RegistryTransaction, app: &mut WebApp) -
 /// Default and Browser profiles live under the launcher's name (big-webapps-exec
 /// keys them by the `.desktop` stem), so a renamed launcher takes its profile
 /// along; a different browser cannot read it and starts fresh.
-fn keep_default_profile(
+pub(in crate::service) fn keep_default_profile(
     transaction: &mut RegistryTransaction,
     previous: &WebApp,
     app: &WebApp,

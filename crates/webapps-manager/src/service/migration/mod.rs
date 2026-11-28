@@ -161,6 +161,7 @@ fn migrate_once(
             )?;
             if app.app_file != updated.app_file && !app.app_file.is_empty() {
                 transaction.remove(&config::applications_dir().join(&app.app_file))?;
+                super::crud::keep_default_profile(&mut transaction, app, &updated)?;
             }
             if mode == Some(AppMode::App) {
                 migrate_viewer_storage(&updated, &snapshot, &mut transaction)?;
