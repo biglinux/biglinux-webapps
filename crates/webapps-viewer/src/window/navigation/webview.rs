@@ -89,7 +89,7 @@ pub(crate) fn connect_new_window_requests(webview: &webkit::WebView) {
         if is_same_origin(&current, &uri) {
             wv.load_uri(&uri);
         } else {
-            hand_off(wv, &uri);
+            hand_off(wv, &uri, false);
         }
         None
     });
@@ -120,9 +120,14 @@ fn handoff_for(uri: &str) -> Handoff {
 }
 
 /// Opens `uri` outside the webapp: a link a page opened in a new window, or one
-/// chosen from the context menu.
-pub(crate) fn hand_off(webview: &webkit::WebView, uri: &str) {
-    match handoff_for(uri) {
+/// the person chose from the context menu (`chosen`), where a local file of a
+/// `file://` webapp may open too after confirmation.
+pub(crate) fn hand_off(webview: &webkit::WebView, uri: &str, chosen: bool) {
+    let handoff = match handoff_for(uri) {
+        Handoff::Refuse if chosen && uri.starts_with("file:") => Handoff::Ask,
+        handoff => handoff,
+    };
+    match handoff {
         Handoff::Open => launch(webview, uri),
         Handoff::Ask => {
             let dialog = crate::platform::dialogs::confirm_dialog_with_cancel_id(
@@ -156,6 +161,10 @@ fn launch(webview: &webkit::WebView, uri: &str) {
         let Err(err) = result else {
             return;
         };
+        // A chooser the person closed is an answer, not a missing browser.
+        if err.matches(gtk::DialogError::Dismissed) || err.matches(gio::IOErrorEnum::Cancelled) {
+            return;
+        }
         log::warn!("Failed to open {target} in its default handler: {err}");
         // With no system browser, a web link still opens here.
         if let Some(webview) = webview_ref.upgrade().filter(|_| web_link) {

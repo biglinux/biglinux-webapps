@@ -13,7 +13,7 @@ pub(super) fn setup_context_menu(webview: &webkit::WebView) {
     let webview_ref = webview.downgrade();
     let action = desktop::install_string_action(&ctx_group, "open-link-browser", move |uri| {
         if let Some(webview) = webview_ref.upgrade() {
-            super::navigation::hand_off(&webview, &uri);
+            super::navigation::hand_off(&webview, &uri, true);
         }
     });
     webview.insert_action_group("ctx", Some(&ctx_group));
