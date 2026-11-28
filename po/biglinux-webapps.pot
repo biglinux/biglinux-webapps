@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-webapps 4.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/biglinux-webapps/issues\n"
-"POT-Creation-Date: 2026-11-28 08:02+0000\n"
+"POT-Creation-Date: 2026-11-28 08:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -131,23 +131,27 @@ msgstr ""
 msgid "Failed to save webapp"
 msgstr ""
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:91
-msgid "Icon candidate {n}"
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:72
+msgid "Could not reach the site to detect its name and icon."
 msgstr ""
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:98
+msgid "Icon candidate {n}"
+msgstr ""
+
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:105
 msgid "Recommended icon"
 msgstr ""
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:121
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:129
 msgid "No icon with sufficient quality found (minimum 64 × 64 px)."
 msgstr ""
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:159
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:171
 msgid "Select Icon"
 msgstr ""
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:161
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:173
 msgid "Images"
 msgstr ""
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-webapps\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/biglinux-webapps/issues\n"
-"POT-Creation-Date: 2026-11-28 08:02+0000\n"
+"POT-Creation-Date: 2026-11-28 08:04+0000\n"
 "PO-Revision-Date: 2026-10-03 09:25+0000\n"
 "Last-Translator: Codex (AI-assisted translation review)\n"
 "Language-Team: nl\n"
@@ -207,23 +207,27 @@ msgstr ""
 msgid "Failed to save webapp"
 msgstr "Opslaan van WebApp mislukt"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:91
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:72
+msgid "Could not reach the site to detect its name and icon."
+msgstr ""
+
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:98
 msgid "Icon candidate {n}"
 msgstr "Pictogramkandidaat {n}"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:98
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:105
 msgid "Recommended icon"
 msgstr "Aanbevolen pictogram"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:121
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:129
 msgid "No icon with sufficient quality found (minimum 64 × 64 px)."
 msgstr "Geen pictogram met voldoende kwaliteit gevonden (minimaal 64 × 64 px)."
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:159
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:171
 msgid "Select Icon"
 msgstr "Pictogram selecteren"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:161
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:173
 msgid "Images"
 msgstr "Afbeeldingen"
 

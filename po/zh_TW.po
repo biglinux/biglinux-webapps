@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-webapps 4.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/biglinux-webapps/issues\n"
-"POT-Creation-Date: 2026-11-28 08:02+0000\n"
+"POT-Creation-Date: 2026-11-28 08:04+0000\n"
 "PO-Revision-Date: 2026-10-03 09:25+0000\n"
 "Last-Translator: Codex (AI-assisted translation review)\n"
 "Language-Team: Chinese (Taiwan)\n"
@@ -148,23 +148,27 @@ msgstr ""
 msgid "Failed to save webapp"
 msgstr "無法儲存 WebApp"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:91
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:72
+msgid "Could not reach the site to detect its name and icon."
+msgstr ""
+
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:98
 msgid "Icon candidate {n}"
 msgstr "圖示候選項目 {n}"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:98
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:105
 msgid "Recommended icon"
 msgstr "建議的圖示"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:121
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:129
 msgid "No icon with sufficient quality found (minimum 64 × 64 px)."
 msgstr "找不到品質足夠的圖示（至少 64 × 64 px）。"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:159
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:171
 msgid "Select Icon"
 msgstr "選擇圖示"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:161
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:173
 msgid "Images"
 msgstr "圖片"
 
