@@ -33,19 +33,40 @@ pub(crate) fn setup_save_handler(
     on_done: impl Fn(DialogResult) + 'static,
 ) {
     let dialog = widgets.dialog.downgrade();
-    let url_row = widgets.url_row.clone();
-    let name_row = widgets.name_row.clone();
-    let profile_entry = widgets.profile_entry.clone();
-    let cancel_button = widgets.cancel_button.clone();
-    let spinner_box = widgets.spinner_box.clone();
+    let url_row = widgets.url_row.downgrade();
+    let name_row = widgets.name_row.downgrade();
+    let profile_entry = widgets.profile_entry.downgrade();
+    let cancel_button = widgets.cancel_button.downgrade();
+    let spinner_box = widgets.spinner_box.downgrade();
     // on_done fires at most once; wrap it so it can be moved into the worker
     // callback without Fn/FnOnce conflicts.
     let on_done = Rc::new(on_done);
-    for row in [&url_row, &name_row, &profile_entry] {
-        row.connect_changed(clear_row_error);
+    for row in [&widgets.url_row, &widgets.name_row, &widgets.profile_entry] {
+        let dialog = dialog.clone();
+        row.connect_changed(move |row| {
+            clear_row_error(row);
+            if let Some(dialog) = dialog.upgrade() {
+                hide_save_error(&dialog);
+            }
+        });
     }
     widgets.save_button.connect_clicked(move |save_button| {
-        let Some(dialog) = dialog.upgrade() else {
+        let (
+            Some(dialog),
+            Some(url_row),
+            Some(name_row),
+            Some(profile_entry),
+            Some(cancel_button),
+            Some(spinner_box),
+        ) = (
+            dialog.upgrade(),
+            url_row.upgrade(),
+            name_row.upgrade(),
+            profile_entry.upgrade(),
+            cancel_button.upgrade(),
+            spinner_box.upgrade(),
+        )
+        else {
             return;
         };
         let app = webapp_cell.borrow().clone();
@@ -76,8 +97,6 @@ pub(crate) fn setup_save_handler(
         spinner_box.set_visible(true);
 
         let save_button = save_button.downgrade();
-        let cancel_button = cancel_button.clone();
-        let spinner_box = spinner_box.clone();
         let on_done = on_done.clone();
         let app_for_log = app.clone();
         ui_async::run_with_result(
@@ -144,6 +163,22 @@ fn clear_row_error(row: &adw::EntryRow) {
     row.reset_property(gtk::AccessibleProperty::Description);
 }
 
+/// The banner `reveal_save_error` placed after the header, if any.
+fn save_error_banner(dialog: &adw::Dialog) -> Option<adw::Banner> {
+    dialog
+        .child()?
+        .first_child()?
+        .next_sibling()?
+        .downcast::<adw::Banner>()
+        .ok()
+}
+
+fn hide_save_error(dialog: &adw::Dialog) {
+    if let Some(banner) = save_error_banner(dialog) {
+        banner.set_revealed(false);
+    }
+}
+
 fn reveal_save_error(dialog: &adw::Dialog, message: &str) {
     let Some(child) = dialog.child() else {
         return;
@@ -154,11 +189,7 @@ fn reveal_save_error(dialog: &adw::Dialog, message: &str) {
 
     // The outer Box from shell.rs is [HeaderBar, Overlay]; insert the banner
     // between them. If an AdwBanner is already present (second child), reuse it.
-    if let Some(banner) = container
-        .first_child()
-        .and_then(|first| first.next_sibling())
-        .and_then(|second| second.downcast::<adw::Banner>().ok())
-    {
+    if let Some(banner) = save_error_banner(dialog) {
         banner.set_title(message);
         banner.set_revealed(true);
         return;

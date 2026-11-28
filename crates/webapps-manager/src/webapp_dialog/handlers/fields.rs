@@ -22,11 +22,19 @@ pub(crate) fn setup_url_handler(
     skip_auto_detect: Rc<Cell<bool>>,
     debounce_handle: Rc<RefCell<Option<glib::SourceId>>>,
 ) {
-    let detect_button = widgets.detect_button.clone();
-    let browser_row = widgets.browser_row.clone();
-    let browser_icon = widgets.browser_icon.clone();
-    let profile_row = widgets.profile_row.clone();
+    let detect_button = widgets.detect_button.downgrade();
+    let browser_row = widgets.browser_row.downgrade();
+    let browser_icon = widgets.browser_icon.downgrade();
+    let profile_row = widgets.profile_row.downgrade();
     widgets.url_row.connect_changed(move |row| {
+        let (Some(detect_button), Some(browser_row), Some(browser_icon), Some(profile_row)) = (
+            detect_button.upgrade(),
+            browser_row.upgrade(),
+            browser_icon.upgrade(),
+            profile_row.upgrade(),
+        ) else {
+            return;
+        };
         let text = row.text().to_string();
         {
             let mut webapp = webapp_cell.borrow_mut();
@@ -53,7 +61,6 @@ pub(crate) fn setup_url_handler(
             return;
         }
 
-        let detect_button = detect_button.clone();
         let scheduled_handle = debounce_handle.clone();
         let source =
             glib::timeout_add_local_once(std::time::Duration::from_millis(800), move || {
@@ -89,12 +96,17 @@ pub(crate) fn setup_browser_handler(
     browsers: Rc<RefCell<BrowserCollection>>,
     drm_required: Rc<Cell<bool>>,
 ) {
-    let browser_row = widgets.browser_row.clone();
-    let profile_row = widgets.profile_row.clone();
-    let browser_icon = widgets.browser_icon.clone();
+    let browser_row = widgets.browser_row.downgrade();
+    let profile_row = widgets.profile_row.downgrade();
+    let browser_icon = widgets.browser_icon.downgrade();
     let dialog = widgets.dialog.downgrade();
     widgets.browser_button.connect_clicked(move |_| {
-        let Some(dialog) = dialog.upgrade() else {
+        let (Some(dialog), Some(browser_row), Some(profile_row), Some(browser_icon)) = (
+            dialog.upgrade(),
+            browser_row.upgrade(),
+            profile_row.upgrade(),
+            browser_icon.upgrade(),
+        ) else {
             return;
         };
         let (current_id, current_auto_hide) = {
@@ -102,9 +114,6 @@ pub(crate) fn setup_browser_handler(
             (app.browser.clone(), app.auto_hide_headerbar)
         };
         let browsers_snapshot = browsers.borrow().clone();
-        let browser_row = browser_row.clone();
-        let profile_row = profile_row.clone();
-        let browser_icon = browser_icon.clone();
         let webapp_cell = webapp_cell.clone();
         let browsers = browsers.clone();
         let allow_viewer = !drm_required.get();
@@ -134,7 +143,7 @@ pub(crate) fn setup_browser_handler(
 }
 
 pub(crate) fn setup_profile_handlers(widgets: &DialogWidgets, webapp_cell: Rc<RefCell<WebApp>>) {
-    let profile_entry = widgets.profile_entry.clone();
+    let profile_entry = widgets.profile_entry.downgrade();
     let expansion_webapp = webapp_cell.clone();
     widgets
         .profile_row
@@ -142,7 +151,9 @@ pub(crate) fn setup_profile_handlers(widgets: &DialogWidgets, webapp_cell: Rc<Re
             if row.enables_expansion() {
                 let profile_name = expansion_webapp.borrow().derive_profile_name();
                 expansion_webapp.borrow_mut().app_profile = profile_name.clone();
-                profile_entry.set_text(&profile_name);
+                if let Some(profile_entry) = profile_entry.upgrade() {
+                    profile_entry.set_text(&profile_name);
+                }
             } else {
                 expansion_webapp.borrow_mut().app_profile = "Default".into();
             }
