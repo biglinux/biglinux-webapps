@@ -45,11 +45,20 @@ pub(super) fn build_loading_overlay(webview: &webkit::WebView) -> gtk::Overlay {
     spinner.set_valign(gtk::Align::Center);
     spinner.start();
 
+    // Later navigations keep the page on screen; this bar shows they progress.
+    let progress = gtk::ProgressBar::new();
+    progress.add_css_class("osd");
+    progress.set_valign(gtk::Align::Start);
+    progress.set_can_target(false);
+    progress.set_visible(false);
+
     overlay.add_overlay(&veil);
     overlay.add_overlay(&spinner);
+    overlay.add_overlay(&progress);
 
     let generation = Rc::new(Cell::new(0_u64));
     connect_loading_state(webview, &veil, &spinner, &generation);
+    connect_navigation_progress(webview, &progress);
     sync_initial_state(webview, &veil, &spinner, &generation);
 
     overlay
@@ -115,6 +124,26 @@ fn connect_loading_state(
             if wv.estimated_load_progress() >= 0.35 {
                 schedule_hide(&veil, &spinner, &generation);
             }
+        }
+    ));
+}
+
+fn connect_navigation_progress(webview: &webkit::WebView, progress: &gtk::ProgressBar) {
+    webview.connect_estimated_load_progress_notify(clone!(
+        #[weak]
+        progress,
+        move |webview| {
+            let fraction = webview.estimated_load_progress();
+            progress.set_fraction(fraction);
+            progress.set_visible(webview.is_loading() && fraction < 1.0);
+        }
+    ));
+    webview.connect_is_loading_notify(clone!(
+        #[weak]
+        progress,
+        move |webview| {
+            progress.set_fraction(webview.estimated_load_progress());
+            progress.set_visible(webview.is_loading());
         }
     ));
 }

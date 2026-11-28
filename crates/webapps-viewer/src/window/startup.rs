@@ -15,8 +15,9 @@ pub(super) fn connect_initial_load(
 ) {
     let initial_url = url.to_string();
     let initial_load_started = Rc::new(Cell::new(false));
-    // A page that committed is loading; only one that never got that far is
-    // stalled. A missing title says nothing about it.
+    // A stall is a first load that never committed, or one still loading with
+    // no title (a restored session that reopens blank); a finished page
+    // without a title is not one.
     let committed = Rc::new(Cell::new(false));
     webview.connect_load_changed(clone!(
         #[strong]
@@ -59,7 +60,9 @@ fn schedule_initial_load_recovery(
             #[strong]
             initial_url,
             move || {
-                if !committed.get() && should_reload_initial_load(&webview, &initial_url) {
+                let stalled =
+                    !committed.get() || (title_is_missing(&webview) && webview.is_loading());
+                if stalled && should_reload_initial_load(&webview, &initial_url) {
                     log::info!("Reloading stalled initial viewer load: {initial_url}");
                     webview.reload();
                 }
@@ -71,6 +74,10 @@ fn schedule_initial_load_recovery(
 fn should_reload_initial_load(webview: &webkit::WebView, initial_url: &str) -> bool {
     let current_url = webview.uri().map(|uri| uri.to_string()).unwrap_or_default();
     same_initial_site(initial_url, &current_url)
+}
+
+fn title_is_missing(webview: &webkit::WebView) -> bool {
+    webview.title().is_none_or(|title| title.trim().is_empty())
 }
 
 fn same_initial_site(initial_url: &str, current_url: &str) -> bool {
