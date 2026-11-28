@@ -9,5 +9,6 @@ pub mod i18n;
 pub mod models;
 pub mod subprocess;
 pub mod templates;
+pub mod window_geometry;
 
 pub mod storage;

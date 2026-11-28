@@ -29,8 +29,9 @@ pub fn show(parent: &impl IsA<gtk::Widget>, on_selected: impl FnOnce(String) + '
 
     let dialog = adw::Dialog::builder()
         .title(gettext("Choose a Template"))
+        .content_width(600)
+        .content_height(500)
         .build();
-    crate::geometry::bind_adw_dialog(&dialog, "template-gallery.json", 600, 500);
 
     let toolbar = adw::ToolbarView::new();
     let header = adw::HeaderBar::new();

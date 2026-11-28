@@ -36,8 +36,9 @@ pub fn show(
 ) {
     let dialog = adw::Dialog::builder()
         .title(gettext("Select Browser"))
+        .content_width(400)
+        .content_height(520)
         .build();
-    crate::geometry::bind_adw_dialog(&dialog, "browser-dialog.json", 400, 520);
 
     let selected_id: Rc<RefCell<String>> = Rc::new(RefCell::new(current_id.to_string()));
     let auto_hide: Rc<RefCell<bool>> = Rc::new(RefCell::new(current_auto_hide));
