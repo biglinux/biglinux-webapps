@@ -397,3 +397,33 @@ fn shell_syntax_browser_id_refused() {
         .unwrap_or(0);
     assert_eq!(launchers, 0);
 }
+
+#[test]
+#[serial]
+fn url_edit_keeps_default_profile() {
+    let _sandbox = XdgSandbox::new();
+    // Closed local ports: the redirect lookup fails fast and keeps the URL.
+    let mut app = make_browser_app("Chat", "http://127.0.0.1:9/chat");
+    app.app_file.clear();
+    webapps_manager::service::create_webapp(&app).unwrap();
+    let saved = webapps_manager::service::load_webapps().webapps.remove(0);
+    let profile = |file: &str| {
+        config::profiles_dir()
+            .join("brave")
+            .join(file.trim_end_matches(".desktop"))
+    };
+    fs::create_dir_all(profile(&saved.app_file)).unwrap();
+    fs::write(profile(&saved.app_file).join("Cookies"), b"session").unwrap();
+
+    let mut edited = saved.clone();
+    edited.app_url = "http://127.0.0.1:9/chat/v2".into();
+    webapps_manager::service::update_webapp(&edited).unwrap();
+
+    let renamed = webapps_manager::service::load_webapps().webapps.remove(0);
+    assert_ne!(renamed.app_file, saved.app_file);
+    assert_eq!(
+        fs::read(profile(&renamed.app_file).join("Cookies")).unwrap(),
+        b"session"
+    );
+    assert!(!profile(&saved.app_file).exists());
+}
