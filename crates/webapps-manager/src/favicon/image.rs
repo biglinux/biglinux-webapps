@@ -303,7 +303,7 @@ fn jpeg_dimensions(bytes: &[u8]) -> Option<Dimensions> {
 pub(super) struct IcoFrame<'a> {
     /// Square side in pixels.
     pub side: u32,
-    /// Zero-based directory index, for `magick "ICO:-[index]"`.
+    /// Zero-based directory index.
     pub index: usize,
     /// Payload when it is a whole embedded PNG (modern ICOs do this for the
     /// larger frames); `None` for BMP-encoded frames, which need a decoder.

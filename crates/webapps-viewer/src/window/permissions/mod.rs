@@ -55,7 +55,7 @@ pub(super) fn classify_request(request: &webkit::PermissionRequest) -> Permissio
         return PermissionDecision::Allow;
     }
     if request.is::<webkit::MediaKeySystemPermissionRequest>() {
-        // EME / DRM (Netflix, Spotify) — webapps with `requires_drm` opt-in to this.
+        // EME / DRM (Netflix, Spotify): allowed for every webapp.
         return PermissionDecision::Allow;
     }
     if request.is::<webkit::DeviceInfoPermissionRequest>() {

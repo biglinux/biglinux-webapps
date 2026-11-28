@@ -186,13 +186,9 @@ fn store_ico(
 }
 
 #[cfg(test)]
-/// Run `magick` with `args`, feeding `stdin_bytes` when non-empty.
-///
-/// stdin is closed before `wait_with_output` in both paths: ImageMagick reads
-/// its input to EOF, so holding the pipe open while waiting for exit would
-/// deadlock. Writing to a closed pipe is also tolerated — `magick` exits early
-/// on malformed input, and the resulting `EPIPE` must surface as a conversion
-/// failure, not a panic.
+/// Run `magick` with `args` to build a real-world fixture, feeding `stdin_bytes`
+/// when non-empty; stdin is closed before waiting, since ImageMagick reads it to
+/// EOF.
 fn run_magick(stdin_bytes: &[u8], args: &[String]) -> Result<()> {
     let mut command = Command::new("magick");
     command.args(args);
@@ -394,9 +390,6 @@ mod tests {
             return;
         };
         let stored = store_ico(&ico, tmp.path(), 0, IconSource::Icon).expect("stored");
-        // Regression pin for the two magick bugs: a bare `magick -` could not
-        // decode ICO at all, and an unaddressed multi-frame input never wrote
-        // `icon_0.png`. Both showed up as a 16 px icon or a missing file.
         assert_eq!(stored.path, tmp.path().join("icon_0.png"));
         assert!(stored.path.is_file(), "the reported path must exist");
         assert_eq!(
@@ -404,20 +397,6 @@ mod tests {
             48,
             "the 48 px frame must win over the 16/32 px frames"
         );
-    }
-
-    #[test]
-    fn run_magick_reports_failure_for_garbage_input() {
-        if !magick_available() {
-            return;
-        }
-        let tmp = TempDir::new().unwrap();
-        let out = tmp.path().join("out.png");
-        let result = run_magick(
-            b"not an image at all",
-            &["ICO:-[0]".into(), format!("PNG32:{}", out.display())],
-        );
-        assert!(result.is_err(), "garbage input must not report success");
     }
 }
 
