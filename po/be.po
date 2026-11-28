@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-webapps 4.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/biglinux-webapps/issues\n"
-"POT-Creation-Date: 2026-11-28 08:44+0000\n"
+"POT-Creation-Date: 2026-11-28 09:15+0000\n"
 "PO-Revision-Date: 2026-10-03 09:25+0000\n"
 "Last-Translator: Codex (AI-assisted translation review)\n"
 "Language-Team: Belarusian\n"
@@ -61,7 +61,7 @@ msgstr ""
 "падтрымлівае."
 
 #: crates/webapps-manager/src/browser_dialog.rs:222
-#: crates/webapps-manager/src/webapp_dialog/handlers/fields.rs:214
+#: crates/webapps-manager/src/webapp_dialog/handlers/fields.rs:216
 #: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:67
 msgid "Internal Browser"
 msgstr "Убудаваны браўзер"
@@ -444,6 +444,7 @@ msgstr[2] ""
 "дзеянне нельга скасаваць."
 
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:238
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:246
 #, fuzzy
 #| msgid "{count} WebApps removed"
 msgid "{count} WebApp removed"
@@ -452,20 +453,11 @@ msgstr[0] "Выдалена вэб-праграм: {count}"
 msgstr[1] "Выдалена вэб-праграм: {count}"
 msgstr[2] "Выдалена вэб-праграм: {count}"
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:246
-#, fuzzy
-#| msgid "{count} WebApps removed"
-msgid "{count} WebApp removed."
-msgid_plural "{count} WebApps removed."
-msgstr[0] "Выдалена вэб-праграм: {count}"
-msgstr[1] "Выдалена вэб-праграм: {count}"
-msgstr[2] "Выдалена вэб-праграм: {count}"
-
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:252
 #, fuzzy
 #| msgid "{count} WebApps removed"
-msgid "{count} could not be removed."
-msgid_plural "{count} could not be removed."
+msgid "{count} could not be removed"
+msgid_plural "{count} could not be removed"
 msgstr[0] "Выдалена вэб-праграм: {count}"
 msgstr[1] "Выдалена вэб-праграм: {count}"
 msgstr[2] "Выдалена вэб-праграм: {count}"
@@ -595,14 +587,17 @@ msgid "Address"
 msgstr "Адрас"
 
 #: crates/webapps-viewer/src/window/chrome.rs:93
+#: crates/webapps-viewer/src/window/shortcuts_window.rs:29
 msgid "Zoom In"
 msgstr "Павялічыць"
 
 #: crates/webapps-viewer/src/window/chrome.rs:94
+#: crates/webapps-viewer/src/window/shortcuts_window.rs:30
 msgid "Zoom Out"
 msgstr "Паменшыць"
 
 #: crates/webapps-viewer/src/window/chrome.rs:95
+#: crates/webapps-viewer/src/window/shortcuts_window.rs:31
 msgid "Reset Zoom"
 msgstr "Скінуць маштаб"
 
@@ -713,18 +708,6 @@ msgstr "Выгляд"
 msgid "Toggle fullscreen"
 msgstr "Пераключыць поўнаэкранны рэжым"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:29
-msgid "Zoom in"
-msgstr "Павялічыць"
-
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:30
-msgid "Zoom out"
-msgstr "Паменшыць"
-
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:31
-msgid "Reset zoom"
-msgstr "Скінуць маштаб"
-
 #: crates/webapps-viewer/src/window/shortcuts_window.rs:36
 msgid "Window"
 msgstr "Акно"
@@ -780,6 +763,23 @@ msgstr ""
 #: crates/webapps-core/src/models/webapp/types/categories.rs:68
 msgid "Science"
 msgstr ""
+
+#, fuzzy
+#~| msgid "{count} WebApps removed"
+#~ msgid "{count} WebApp removed."
+#~ msgid_plural "{count} WebApps removed."
+#~ msgstr[0] "Выдалена вэб-праграм: {count}"
+#~ msgstr[1] "Выдалена вэб-праграм: {count}"
+#~ msgstr[2] "Выдалена вэб-праграм: {count}"
+
+#~ msgid "Zoom in"
+#~ msgstr "Павялічыць"
+
+#~ msgid "Zoom out"
+#~ msgstr "Паменшыць"
+
+#~ msgid "Reset zoom"
+#~ msgstr "Скінуць маштаб"
 
 #~ msgid "{ok} removed, {fail} failed"
 #~ msgstr "Выдалена: {ok}, не ўдалося выдаліць: {fail}"

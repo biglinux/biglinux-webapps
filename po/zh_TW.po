@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-webapps 4.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/biglinux-webapps/issues\n"
-"POT-Creation-Date: 2026-11-28 08:44+0000\n"
+"POT-Creation-Date: 2026-11-28 09:15+0000\n"
 "PO-Revision-Date: 2026-10-03 09:25+0000\n"
 "Last-Translator: Codex (AI-assisted translation review)\n"
 "Language-Team: Chinese (Taiwan)\n"
@@ -54,7 +54,7 @@ msgid ""
 msgstr "無法使用：此網站需要 DRM，而內建瀏覽器不支援此功能。"
 
 #: crates/webapps-manager/src/browser_dialog.rs:222
-#: crates/webapps-manager/src/webapp_dialog/handlers/fields.rs:214
+#: crates/webapps-manager/src/webapp_dialog/handlers/fields.rs:216
 #: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:67
 msgid "Internal Browser"
 msgstr "內建瀏覽器"
@@ -420,24 +420,18 @@ msgid_plural ""
 msgstr[0] "這將移除 {count} 個 WebApps 及其應用程式選單項目。此操作無法復原。"
 
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:238
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:246
 #, fuzzy
 #| msgid "{count} WebApps removed"
 msgid "{count} WebApp removed"
 msgid_plural "{count} WebApps removed"
 msgstr[0] "已移除 {count} 個 WebApps"
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:246
-#, fuzzy
-#| msgid "{count} WebApps removed"
-msgid "{count} WebApp removed."
-msgid_plural "{count} WebApps removed."
-msgstr[0] "已移除 {count} 個 WebApps"
-
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:252
 #, fuzzy
 #| msgid "{count} WebApps removed"
-msgid "{count} could not be removed."
-msgid_plural "{count} could not be removed."
+msgid "{count} could not be removed"
+msgid_plural "{count} could not be removed"
 msgstr[0] "已移除 {count} 個 WebApps"
 
 #: crates/webapps-manager/src/window/component.rs:88
@@ -565,14 +559,17 @@ msgid "Address"
 msgstr "位址"
 
 #: crates/webapps-viewer/src/window/chrome.rs:93
+#: crates/webapps-viewer/src/window/shortcuts_window.rs:29
 msgid "Zoom In"
 msgstr "放大"
 
 #: crates/webapps-viewer/src/window/chrome.rs:94
+#: crates/webapps-viewer/src/window/shortcuts_window.rs:30
 msgid "Zoom Out"
 msgstr "縮小"
 
 #: crates/webapps-viewer/src/window/chrome.rs:95
+#: crates/webapps-viewer/src/window/shortcuts_window.rs:31
 msgid "Reset Zoom"
 msgstr "重設縮放"
 
@@ -681,18 +678,6 @@ msgstr "檢視"
 msgid "Toggle fullscreen"
 msgstr "切換全螢幕"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:29
-msgid "Zoom in"
-msgstr "放大"
-
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:30
-msgid "Zoom out"
-msgstr "縮小"
-
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:31
-msgid "Reset zoom"
-msgstr "重設縮放"
-
 #: crates/webapps-viewer/src/window/shortcuts_window.rs:36
 msgid "Window"
 msgstr "視窗"
@@ -748,6 +733,21 @@ msgstr ""
 #: crates/webapps-core/src/models/webapp/types/categories.rs:68
 msgid "Science"
 msgstr ""
+
+#, fuzzy
+#~| msgid "{count} WebApps removed"
+#~ msgid "{count} WebApp removed."
+#~ msgid_plural "{count} WebApps removed."
+#~ msgstr[0] "已移除 {count} 個 WebApps"
+
+#~ msgid "Zoom in"
+#~ msgstr "放大"
+
+#~ msgid "Zoom out"
+#~ msgstr "縮小"
+
+#~ msgid "Reset zoom"
+#~ msgstr "重設縮放"
 
 #~ msgid "{ok} removed, {fail} failed"
 #~ msgstr "已移除 {ok} 個，{fail} 個失敗"

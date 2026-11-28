@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-webapps 4.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/biglinux-webapps/issues\n"
-"POT-Creation-Date: 2026-11-28 08:44+0000\n"
+"POT-Creation-Date: 2026-11-28 09:15+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -45,7 +45,7 @@ msgstr ""
 msgid "Unavailable: this site requires DRM, which the internal browser does not support."
 msgstr ""
 
-#: crates/webapps-manager/src/browser_dialog.rs:222 crates/webapps-manager/src/webapp_dialog/handlers/fields.rs:214 crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:67
+#: crates/webapps-manager/src/browser_dialog.rs:222 crates/webapps-manager/src/webapp_dialog/handlers/fields.rs:216 crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:67
 msgid "Internal Browser"
 msgstr ""
 
@@ -377,21 +377,15 @@ msgid_plural "This will remove {count} WebApps and their desktop entries. This c
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:238
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:238 crates/webapps-manager/src/window/actions/remove_multiple.rs:246
 msgid "{count} WebApp removed"
 msgid_plural "{count} WebApps removed"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:246
-msgid "{count} WebApp removed."
-msgid_plural "{count} WebApps removed."
-msgstr[0] ""
-msgstr[1] ""
-
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:252
-msgid "{count} could not be removed."
-msgid_plural "{count} could not be removed."
+msgid "{count} could not be removed"
+msgid_plural "{count} could not be removed"
 msgstr[0] ""
 msgstr[1] ""
 
@@ -508,15 +502,15 @@ msgstr ""
 msgid "Address"
 msgstr ""
 
-#: crates/webapps-viewer/src/window/chrome.rs:93
+#: crates/webapps-viewer/src/window/chrome.rs:93 crates/webapps-viewer/src/window/shortcuts_window.rs:29
 msgid "Zoom In"
 msgstr ""
 
-#: crates/webapps-viewer/src/window/chrome.rs:94
+#: crates/webapps-viewer/src/window/chrome.rs:94 crates/webapps-viewer/src/window/shortcuts_window.rs:30
 msgid "Zoom Out"
 msgstr ""
 
-#: crates/webapps-viewer/src/window/chrome.rs:95
+#: crates/webapps-viewer/src/window/chrome.rs:95 crates/webapps-viewer/src/window/shortcuts_window.rs:31
 msgid "Reset Zoom"
 msgstr ""
 
@@ -622,18 +616,6 @@ msgstr ""
 
 #: crates/webapps-viewer/src/window/shortcuts_window.rs:28
 msgid "Toggle fullscreen"
-msgstr ""
-
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:29
-msgid "Zoom in"
-msgstr ""
-
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:30
-msgid "Zoom out"
-msgstr ""
-
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:31
-msgid "Reset zoom"
 msgstr ""
 
 #: crates/webapps-viewer/src/window/shortcuts_window.rs:36

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-webapps\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/biglinux-webapps/issues\n"
-"POT-Creation-Date: 2026-11-28 08:44+0000\n"
+"POT-Creation-Date: 2026-11-28 09:15+0000\n"
 "PO-Revision-Date: 2026-10-03 09:25+0000\n"
 "Last-Translator: Codex (AI-assisted translation review)\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -58,7 +58,7 @@ msgstr ""
 "Indisponível: este site exige DRM, que o navegador interno não suporta."
 
 #: crates/webapps-manager/src/browser_dialog.rs:222
-#: crates/webapps-manager/src/webapp_dialog/handlers/fields.rs:214
+#: crates/webapps-manager/src/webapp_dialog/handlers/fields.rs:216
 #: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:67
 msgid "Internal Browser"
 msgstr "Navegador interno"
@@ -426,22 +426,17 @@ msgstr[1] ""
 "Isso removerá {count} WebApps e seus atalhos. Não é possível desfazer."
 
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:238
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:246
 msgid "{count} WebApp removed"
 msgid_plural "{count} WebApps removed"
 msgstr[0] "{count} WebApp removido"
 msgstr[1] "{count} WebApps removidos"
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:246
-msgid "{count} WebApp removed."
-msgid_plural "{count} WebApps removed."
-msgstr[0] "{count} WebApp removido."
-msgstr[1] "{count} WebApps removidos."
-
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:252
-msgid "{count} could not be removed."
-msgid_plural "{count} could not be removed."
-msgstr[0] "{count} não pôde ser removido."
-msgstr[1] "{count} não puderam ser removidos."
+msgid "{count} could not be removed"
+msgid_plural "{count} could not be removed"
+msgstr[0] "{count} não pôde ser removido"
+msgstr[1] "{count} não puderam ser removidos"
 
 #: crates/webapps-manager/src/window/component.rs:88
 msgid "Detecting installed browsers…"
@@ -568,14 +563,17 @@ msgid "Address"
 msgstr "Endereço"
 
 #: crates/webapps-viewer/src/window/chrome.rs:93
+#: crates/webapps-viewer/src/window/shortcuts_window.rs:29
 msgid "Zoom In"
 msgstr "Aumentar zoom"
 
 #: crates/webapps-viewer/src/window/chrome.rs:94
+#: crates/webapps-viewer/src/window/shortcuts_window.rs:30
 msgid "Zoom Out"
 msgstr "Diminuir zoom"
 
 #: crates/webapps-viewer/src/window/chrome.rs:95
+#: crates/webapps-viewer/src/window/shortcuts_window.rs:31
 msgid "Reset Zoom"
 msgstr "Redefinir zoom"
 
@@ -684,18 +682,6 @@ msgstr "Exibição"
 msgid "Toggle fullscreen"
 msgstr "Alternar tela cheia"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:29
-msgid "Zoom in"
-msgstr "Aumentar zoom"
-
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:30
-msgid "Zoom out"
-msgstr "Diminuir zoom"
-
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:31
-msgid "Reset zoom"
-msgstr "Redefinir zoom"
-
 #: crates/webapps-viewer/src/window/shortcuts_window.rs:36
 msgid "Window"
 msgstr "Janela"
@@ -747,6 +733,20 @@ msgstr "Educação"
 #: crates/webapps-core/src/models/webapp/types/categories.rs:68
 msgid "Science"
 msgstr "Ciência"
+
+#~ msgid "{count} WebApp removed."
+#~ msgid_plural "{count} WebApps removed."
+#~ msgstr[0] "{count} WebApp removido."
+#~ msgstr[1] "{count} WebApps removidos."
+
+#~ msgid "Zoom in"
+#~ msgstr "Aumentar zoom"
+
+#~ msgid "Zoom out"
+#~ msgstr "Diminuir zoom"
+
+#~ msgid "Reset zoom"
+#~ msgstr "Redefinir zoom"
 
 #~ msgid "Enter a profile name without slashes"
 #~ msgstr "Digite um nome de perfil sem barras"

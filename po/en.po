@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-webapps\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/biglinux-webapps/issues\n"
-"POT-Creation-Date: 2026-11-28 08:44+0000\n"
+"POT-Creation-Date: 2026-11-28 09:15+0000\n"
 "PO-Revision-Date: 2026-10-03 09:25+0000\n"
 "Last-Translator: Codex (AI-assisted translation review)\n"
 "Language-Team: English\n"
@@ -57,7 +57,7 @@ msgstr ""
 "support."
 
 #: crates/webapps-manager/src/browser_dialog.rs:222
-#: crates/webapps-manager/src/webapp_dialog/handlers/fields.rs:214
+#: crates/webapps-manager/src/webapp_dialog/handlers/fields.rs:216
 #: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:67
 msgid "Internal Browser"
 msgstr "Internal Browser"
@@ -433,6 +433,7 @@ msgstr[1] ""
 "undone."
 
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:238
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:246
 #, fuzzy
 #| msgid "{count} WebApps removed"
 msgid "{count} WebApp removed"
@@ -440,19 +441,11 @@ msgid_plural "{count} WebApps removed"
 msgstr[0] "{count} WebApps removed"
 msgstr[1] "{count} WebApps removed"
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:246
-#, fuzzy
-#| msgid "{count} WebApps removed"
-msgid "{count} WebApp removed."
-msgid_plural "{count} WebApps removed."
-msgstr[0] "{count} WebApps removed"
-msgstr[1] "{count} WebApps removed"
-
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:252
 #, fuzzy
 #| msgid "{count} WebApps removed"
-msgid "{count} could not be removed."
-msgid_plural "{count} could not be removed."
+msgid "{count} could not be removed"
+msgid_plural "{count} could not be removed"
 msgstr[0] "{count} WebApps removed"
 msgstr[1] "{count} WebApps removed"
 
@@ -581,14 +574,17 @@ msgid "Address"
 msgstr "Address"
 
 #: crates/webapps-viewer/src/window/chrome.rs:93
+#: crates/webapps-viewer/src/window/shortcuts_window.rs:29
 msgid "Zoom In"
 msgstr "Zoom In"
 
 #: crates/webapps-viewer/src/window/chrome.rs:94
+#: crates/webapps-viewer/src/window/shortcuts_window.rs:30
 msgid "Zoom Out"
 msgstr "Zoom Out"
 
 #: crates/webapps-viewer/src/window/chrome.rs:95
+#: crates/webapps-viewer/src/window/shortcuts_window.rs:31
 msgid "Reset Zoom"
 msgstr "Reset Zoom"
 
@@ -697,18 +693,6 @@ msgstr "View"
 msgid "Toggle fullscreen"
 msgstr "Toggle fullscreen"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:29
-msgid "Zoom in"
-msgstr "Zoom in"
-
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:30
-msgid "Zoom out"
-msgstr "Zoom out"
-
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:31
-msgid "Reset zoom"
-msgstr "Reset zoom"
-
 #: crates/webapps-viewer/src/window/shortcuts_window.rs:36
 msgid "Window"
 msgstr "Window"
@@ -764,6 +748,22 @@ msgstr ""
 #: crates/webapps-core/src/models/webapp/types/categories.rs:68
 msgid "Science"
 msgstr ""
+
+#, fuzzy
+#~| msgid "{count} WebApps removed"
+#~ msgid "{count} WebApp removed."
+#~ msgid_plural "{count} WebApps removed."
+#~ msgstr[0] "{count} WebApps removed"
+#~ msgstr[1] "{count} WebApps removed"
+
+#~ msgid "Zoom in"
+#~ msgstr "Zoom in"
+
+#~ msgid "Zoom out"
+#~ msgstr "Zoom out"
+
+#~ msgid "Reset zoom"
+#~ msgstr "Reset zoom"
 
 #~ msgid "{ok} removed, {fail} failed"
 #~ msgstr "{ok} removed, {fail} failed"

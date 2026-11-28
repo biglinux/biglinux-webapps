@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-webapps\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/biglinux-webapps/issues\n"
-"POT-Creation-Date: 2026-11-28 08:44+0000\n"
+"POT-Creation-Date: 2026-11-28 09:15+0000\n"
 "PO-Revision-Date: 2026-10-03 09:25+0000\n"
 "Last-Translator: Codex (AI-assisted translation review)\n"
 "Language-Team: is\n"
@@ -80,7 +80,7 @@ msgstr "Ekki tiltækt: þessi síða krefst DRM sem innbyggði vafrinn styður e
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/browser_dialog.py, line: 50
 #: crates/webapps-manager/src/browser_dialog.rs:222
-#: crates/webapps-manager/src/webapp_dialog/handlers/fields.rs:214
+#: crates/webapps-manager/src/webapp_dialog/handlers/fields.rs:216
 #: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:67
 msgid "Internal Browser"
 msgstr "Innbyggður vafri"
@@ -597,6 +597,7 @@ msgstr[1] ""
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:238
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:246
 #, fuzzy
 #| msgid "{count} WebApps removed"
 msgid "{count} WebApp removed"
@@ -606,21 +607,11 @@ msgstr[1] "{count} vefforrit fjarlægð"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:246
-#, fuzzy
-#| msgid "{count} WebApps removed"
-msgid "{count} WebApp removed."
-msgid_plural "{count} WebApps removed."
-msgstr[0] "{count} vefforrit fjarlægð"
-msgstr[1] "{count} vefforrit fjarlægð"
-
-# File: biglinux-webapps/biglinux-
-# webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:252
 #, fuzzy
 #| msgid "{count} WebApps removed"
-msgid "{count} could not be removed."
-msgid_plural "{count} could not be removed."
+msgid "{count} could not be removed"
+msgid_plural "{count} could not be removed"
 msgstr[0] "{count} vefforrit fjarlægð"
 msgstr[1] "{count} vefforrit fjarlægð"
 
@@ -787,14 +778,17 @@ msgid "Address"
 msgstr "Slóð"
 
 #: crates/webapps-viewer/src/window/chrome.rs:93
+#: crates/webapps-viewer/src/window/shortcuts_window.rs:29
 msgid "Zoom In"
 msgstr "Stækka"
 
 #: crates/webapps-viewer/src/window/chrome.rs:94
+#: crates/webapps-viewer/src/window/shortcuts_window.rs:30
 msgid "Zoom Out"
 msgstr "Minnka"
 
 #: crates/webapps-viewer/src/window/chrome.rs:95
+#: crates/webapps-viewer/src/window/shortcuts_window.rs:31
 msgid "Reset Zoom"
 msgstr "Endurstilla aðdrátt"
 
@@ -903,18 +897,6 @@ msgstr "Sýn"
 msgid "Toggle fullscreen"
 msgstr "Víxla heilskjá"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:29
-msgid "Zoom in"
-msgstr "Stækka"
-
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:30
-msgid "Zoom out"
-msgstr "Minnka"
-
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:31
-msgid "Reset zoom"
-msgstr "Endurstilla aðdrátt"
-
 #: crates/webapps-viewer/src/window/shortcuts_window.rs:36
 msgid "Window"
 msgstr "Gluggi"
@@ -972,6 +954,24 @@ msgstr ""
 #: crates/webapps-core/src/models/webapp/types/categories.rs:68
 msgid "Science"
 msgstr ""
+
+# File: biglinux-webapps/biglinux-
+# webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443
+#, fuzzy
+#~| msgid "{count} WebApps removed"
+#~ msgid "{count} WebApp removed."
+#~ msgid_plural "{count} WebApps removed."
+#~ msgstr[0] "{count} vefforrit fjarlægð"
+#~ msgstr[1] "{count} vefforrit fjarlægð"
+
+#~ msgid "Zoom in"
+#~ msgstr "Stækka"
+
+#~ msgid "Zoom out"
+#~ msgstr "Minnka"
+
+#~ msgid "Reset zoom"
+#~ msgstr "Endurstilla aðdrátt"
 
 #~ msgid "{ok} removed, {fail} failed"
 #~ msgstr "{ok} fjarlægð, {fail} mistókst"
