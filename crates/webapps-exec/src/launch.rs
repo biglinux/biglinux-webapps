@@ -234,6 +234,27 @@ fn migrate_named_profile(previous: &Path, destination: &Path) -> std::io::Result
 #[cfg(test)]
 mod profile_tests {
     use super::*;
+    /// Guards: security refusal: a browser id never becomes the program name.
+    #[test]
+    fn unresolved_browser_has_no_program() {
+        let unregistered = BrowserDef {
+            id: "missing".into(),
+            display_name: "Missing".into(),
+            native_paths: vec!["/nonexistent/bin/missing".into()],
+            wm_class_prefix: String::new(),
+            desktop_pattern: String::new(),
+            desktop_aliases: Vec::new(),
+            firefox_like: false,
+            flatpak_app_id: None,
+            flatpak_id: None,
+            legacy_flatpak_ids: Vec::new(),
+        };
+        assert!(base_spec(None, false).is_none());
+        assert!(base_spec(None, true).is_none());
+        assert!(base_spec(Some(&unregistered), false).is_none());
+        assert!(base_spec(Some(&unregistered), true).is_none());
+    }
+
     #[test]
     fn custom_profiles_share_a_name_and_default_profiles_remain_isolated() {
         let mut args = Args {

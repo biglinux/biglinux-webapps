@@ -110,6 +110,21 @@ mod tests {
     }
 
     #[test]
+    fn exec_escapes_percent_field_codes() {
+        // Desktop Entry spec: a literal % in Exec= is written %%.
+        let w = app("https://example.com/a%20b", AppMode::Browser);
+        let exec = generate_desktop_entry(&w)
+            .lines()
+            .find(|line| line.starts_with("Exec="))
+            .unwrap()
+            .to_string();
+        assert!(
+            exec.contains("--app=\"https://example.com/a%%20b\""),
+            "{exec}"
+        );
+    }
+
+    #[test]
     fn sanitize_desktop_value_strips_line_breaks() {
         let input = "hello\nworld\r!";
         let out = sanitize_desktop_value(input);

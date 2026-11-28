@@ -126,3 +126,25 @@ fn read_capped(mut response: Response, max_bytes: u64) -> Result<ByteResponse> {
         bytes,
     })
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::test_server::{ok_response, serve};
+
+    /// Guards: hostile input: the only bound on page, manifest and icon bodies.
+    #[test]
+    fn body_over_cap_refused() {
+        let url = serve(ok_response("text/plain", &[b'x'; 101]));
+        let fetch = |max| {
+            http_get_bytes_capped(
+                &url,
+                &RequestHeaders::browser(),
+                max,
+                Duration::from_secs(5),
+            )
+        };
+        assert!(fetch(100).is_err());
+        assert_eq!(fetch(101).unwrap().bytes.len(), 101);
+    }
+}

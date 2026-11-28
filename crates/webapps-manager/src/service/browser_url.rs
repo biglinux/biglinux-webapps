@@ -151,6 +151,7 @@ pub fn display_url(url: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_server::{ok_response, serve};
 
     #[test]
     fn display_url_drops_oauth_query_and_scheme() {
@@ -227,27 +228,13 @@ mod tests {
         }
     }
 
-    /// Serves one response per accepted connection on a fresh local port.
-    fn serve(response: String) -> String {
-        use std::io::{Read, Write};
-        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
-        let url = format!("http://{}/", listener.local_addr().unwrap());
-        std::thread::spawn(move || {
-            for mut stream in listener.incoming().flatten() {
-                let mut request = [0; 2048];
-                let _ = stream.read(&mut request);
-                let _ = stream.write_all(response.as_bytes());
-            }
-        });
-        url
-    }
-
     #[test]
     fn cross_origin_login_redirect_ignored() {
-        let login = serve("HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\r\n".into());
-        let app = serve(format!(
-            "HTTP/1.1 302 Found\r\nLocation: {login}signin\r\nContent-Length: 0\r\n\r\n"
-        ));
+        let login = serve(ok_response("text/html", b""));
+        let app = serve(
+            format!("HTTP/1.1 302 Found\r\nLocation: {login}signin\r\nContent-Length: 0\r\n\r\n")
+                .into_bytes(),
+        );
         assert_eq!(resolve_browser_url_uncached(&app, ""), app);
     }
 

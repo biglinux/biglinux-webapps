@@ -341,3 +341,6 @@ fn app_mode_migration_keeps_shared_legacy_viewer_storage() {
 
 #[path = "crud_integration/regressions.rs"]
 mod regressions;
+
+#[path = "crud_integration/refusals.rs"]
+mod refusals;
