@@ -7,10 +7,8 @@ use libadwaita as adw;
 
 /// Register window-scoped GActions backed by [`Gtk::Application::set_accels_for_action`].
 ///
-/// Going through GActions (instead of a raw `ShortcutController`) lets the
-/// accelerators surface in `AdwAboutDialog`, `GtkShortcutsWindow`, and the
-/// keyboard-shortcut cheat-sheet, and keeps them discoverable via Orca / other
-/// AT-SPI consumers.
+/// GActions, rather than a raw `ShortcutController`, let menus show the
+/// accelerators and let assistive technology find them.
 pub(super) fn install_shortcuts(
     app: &adw::Application,
     window: &adw::ApplicationWindow,

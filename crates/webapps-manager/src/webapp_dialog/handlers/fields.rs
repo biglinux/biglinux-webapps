@@ -99,6 +99,7 @@ pub(crate) fn setup_browser_handler(
     let browser_row = widgets.browser_row.downgrade();
     let profile_row = widgets.profile_row.downgrade();
     let browser_icon = widgets.browser_icon.downgrade();
+    let profile_entry = widgets.profile_entry.downgrade();
     let dialog = widgets.dialog.downgrade();
     widgets.browser_button.connect_clicked(move |_| {
         let (Some(dialog), Some(browser_row), Some(profile_row), Some(browser_icon)) = (
@@ -117,6 +118,8 @@ pub(crate) fn setup_browser_handler(
         let webapp_cell = webapp_cell.clone();
         let browsers = browsers.clone();
         let allow_viewer = !drm_required.get();
+        let dialog_ref = dialog.downgrade();
+        let profile_entry = profile_entry.clone();
         browser_dialog::show(
             &dialog,
             &browsers_snapshot,
@@ -137,6 +140,13 @@ pub(crate) fn setup_browser_handler(
                 );
                 super::super::ui::update_browser_icon(&browser_icon, &webapp_cell.borrow());
                 profile_row.set_visible(selection.browser_id != BrowserId::VIEWER);
+                // A save error may name the profile row this choice just hid.
+                if let Some(profile_entry) = profile_entry.upgrade() {
+                    super::lifecycle::clear_row_error(&profile_entry);
+                }
+                if let Some(dialog) = dialog_ref.upgrade() {
+                    super::lifecycle::hide_save_error(&dialog);
+                }
             },
         );
     });

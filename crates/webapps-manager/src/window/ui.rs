@@ -84,14 +84,6 @@ pub(super) fn build_content(
     scroll.set_child(Some(&clamp));
     main_box.append(&scroll);
 
-    let status_label = gtk::Label::new(None);
-    status_label.set_visible(false);
-    status_label.set_accessible_role(gtk::AccessibleRole::Status);
-    status_label.add_css_class("dim-label");
-    status_label.add_css_class("caption");
-    status_label.set_margin_bottom(6);
-    main_box.append(&status_label);
-
     toast_overlay.set_child(Some(&main_box));
 
     WindowControls {

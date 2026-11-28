@@ -80,7 +80,11 @@ pub(crate) fn setup_save_handler(
                     }
                     SaveValidationError::InvalidProfile(_) => (
                         &profile_entry,
-                        gettext("Enter a profile name without slashes"),
+                        if profile_entry.text().trim().is_empty() {
+                            gettext("Enter a profile name")
+                        } else {
+                            gettext("A profile name cannot be . or .. or contain /")
+                        },
                     ),
                 };
                 mark_row_error(row, &message);
@@ -157,7 +161,7 @@ fn mark_row_error(row: &adw::EntryRow, message: &str) {
     row.update_property(&[gtk::accessible::Property::Description(message)]);
 }
 
-fn clear_row_error(row: &adw::EntryRow) {
+pub(super) fn clear_row_error(row: &adw::EntryRow) {
     row.remove_css_class("error");
     row.reset_state(gtk::AccessibleState::Invalid);
     row.reset_property(gtk::AccessibleProperty::Description);
@@ -173,7 +177,7 @@ fn save_error_banner(dialog: &adw::Dialog) -> Option<adw::Banner> {
         .ok()
 }
 
-fn hide_save_error(dialog: &adw::Dialog) {
+pub(super) fn hide_save_error(dialog: &adw::Dialog) {
     if let Some(banner) = save_error_banner(dialog) {
         banner.set_revealed(false);
     }
