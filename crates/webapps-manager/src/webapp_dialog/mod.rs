@@ -34,11 +34,12 @@ pub fn show(
     on_done: impl Fn(DialogResult) + 'static,
 ) {
     let requires_drm = default_registry().requires_drm(&webapp.template_id, &webapp.app_url);
-    if requires_drm && webapp.browser_id().is_viewer() {
-        if let Some(browser_id) = handlers::preferred_external_browser(&browsers.borrow()) {
-            webapp.browser = browser_id;
-            webapp.app_mode = AppMode::Browser;
-        }
+    if requires_drm
+        && webapp.browser_id().is_viewer()
+        && let Some(browser_id) = handlers::preferred_external_browser(&browsers.borrow())
+    {
+        webapp.browser = browser_id;
+        webapp.app_mode = AppMode::Browser;
     }
 
     let webapp_cell = Rc::new(RefCell::new(webapp));

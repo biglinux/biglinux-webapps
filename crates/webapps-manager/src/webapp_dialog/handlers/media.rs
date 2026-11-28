@@ -206,13 +206,13 @@ pub(crate) fn setup_favicon_picker(widgets: &DialogWidgets, webapp_cell: Rc<RefC
     widgets
         .favicon_flow
         .connect_child_activated(move |_, child| {
-            if let Some(image) = child.child().and_then(|c| c.downcast::<gtk::Image>().ok()) {
-                if let Some(file) = image.file() {
-                    let path = file.to_string();
-                    icon_preview.set_from_file(Some(&*path));
-                    webapp_cell.borrow_mut().app_icon = path.clone();
-                    webapp_cell.borrow_mut().app_icon_url = path;
-                }
+            if let Some(image) = child.child().and_then(|c| c.downcast::<gtk::Image>().ok())
+                && let Some(file) = image.file()
+            {
+                let path = file.to_string();
+                icon_preview.set_from_file(Some(&*path));
+                webapp_cell.borrow_mut().app_icon = path.clone();
+                webapp_cell.borrow_mut().app_icon_url = path;
             }
         });
 }

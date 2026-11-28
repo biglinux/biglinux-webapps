@@ -118,31 +118,31 @@ pub(super) fn extract_icon_candidates(doc: &Html, base_url: &str) -> Vec<IconCan
         let Some(source) = icon_source_from_rel(&rel) else {
             continue;
         };
-        if let Some(href) = element.value().attr("href") {
-            if let Some(abs) = resolve_url(href, &base) {
-                let sizes = element.value().attr("sizes").unwrap_or("");
-                let mime_type = element.value().attr("type").unwrap_or("");
-                push_best_candidate(
-                    &mut urls,
-                    IconCandidate::new(
-                        abs,
-                        largest_declared_size(sizes),
-                        source,
-                        is_vector_hint(href, sizes, mime_type),
-                    ),
-                );
-            }
+        if let Some(href) = element.value().attr("href")
+            && let Some(abs) = resolve_url(href, &base)
+        {
+            let sizes = element.value().attr("sizes").unwrap_or("");
+            let mime_type = element.value().attr("type").unwrap_or("");
+            push_best_candidate(
+                &mut urls,
+                IconCandidate::new(
+                    abs,
+                    largest_declared_size(sizes),
+                    source,
+                    is_vector_hint(href, sizes, mime_type),
+                ),
+            );
         }
     }
 
     for element in doc.select(&META_OG_IMAGE) {
-        if let Some(content) = element.value().attr("content") {
-            if let Some(abs) = resolve_url(content, &base) {
-                push_best_candidate(
-                    &mut urls,
-                    IconCandidate::new(abs, None, IconSource::OgImage, false),
-                );
-            }
+        if let Some(content) = element.value().attr("content")
+            && let Some(abs) = resolve_url(content, &base)
+        {
+            push_best_candidate(
+                &mut urls,
+                IconCandidate::new(abs, None, IconSource::OgImage, false),
+            );
         }
     }
 
@@ -159,10 +159,10 @@ pub(super) fn extract_manifest_urls(doc: &Html, base_url: &str) -> Vec<String> {
         if !rel.split_whitespace().any(|token| token == "manifest") {
             continue;
         }
-        if let Some(href) = element.value().attr("href") {
-            if let Some(abs) = resolve_url(href, &base) {
-                urls.push(abs);
-            }
+        if let Some(href) = element.value().attr("href")
+            && let Some(abs) = resolve_url(href, &base)
+        {
+            urls.push(abs);
         }
     }
 

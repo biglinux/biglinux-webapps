@@ -3,7 +3,7 @@ use super::{
     cleanup::{cleanup_deleted_app, cleanup_unused_icon},
     validation::validate_webapp,
 };
-use anyhow::{bail, Context, Result};
+use anyhow::{Context, Result, bail};
 use webapps_core::{
     desktop,
     models::{AppMode, WebApp},

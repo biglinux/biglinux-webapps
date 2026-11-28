@@ -35,14 +35,18 @@ impl XdgSandbox {
         let guard = ENV_GUARD.lock().unwrap_or_else(|p| p.into_inner());
         let dir = TempDir::new().expect("create tempdir");
         let root = dir.path();
-        std::env::set_var(
-            "BIGLINUX_WEBAPPS_PREFIX",
-            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../biglinux-webapps/usr"),
-        );
-        std::env::set_var("HOME", root);
-        std::env::set_var("XDG_DATA_HOME", root.join("data"));
-        std::env::set_var("XDG_CONFIG_HOME", root.join("config"));
-        std::env::set_var("XDG_CACHE_HOME", root.join("cache"));
+        // SAFETY: every test in this binary is #[serial] and holds ENV_GUARD from
+        // here on, so no other test thread runs while the environment changes.
+        unsafe {
+            std::env::set_var(
+                "BIGLINUX_WEBAPPS_PREFIX",
+                std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../biglinux-webapps/usr"),
+            );
+            std::env::set_var("HOME", root);
+            std::env::set_var("XDG_DATA_HOME", root.join("data"));
+            std::env::set_var("XDG_CONFIG_HOME", root.join("config"));
+            std::env::set_var("XDG_CACHE_HOME", root.join("cache"));
+        }
         Self {
             _dir: dir,
             _guard: guard,
@@ -334,9 +338,11 @@ fn app_mode_migration_keeps_shared_legacy_viewer_storage() {
 
     assert_eq!(count, 2);
     assert!(legacy_data.exists());
-    assert!(!config::data_dir()
-        .join(webapps_core::desktop::desktop_file_id(&notes.app_url))
-        .exists());
+    assert!(
+        !config::data_dir()
+            .join(webapps_core::desktop::desktop_file_id(&notes.app_url))
+            .exists()
+    );
 }
 
 #[path = "crud_integration/regressions.rs"]

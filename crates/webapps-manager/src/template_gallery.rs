@@ -6,7 +6,7 @@ use adw::prelude::*;
 use gettextrs::gettext;
 use std::cell::RefCell;
 use std::rc::Rc;
-use webapps_core::templates::{default_registry, TemplateRegistry, WebAppTemplate};
+use webapps_core::templates::{TemplateRegistry, WebAppTemplate, default_registry};
 
 /// One-shot owning callback container; fires its inner closure at most once.
 type OnceCallbackCell = Rc<RefCell<Option<Box<dyn FnOnce(String)>>>>;

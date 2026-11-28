@@ -10,7 +10,7 @@ use std::time::Duration;
 
 use super::html::IconSource;
 use super::image::{self, ImageFormat};
-use crate::http_client::{http_get_bytes_capped, RequestHeaders};
+use crate::http_client::{RequestHeaders, http_get_bytes_capped};
 
 /// Hard cap on icon byte size.
 ///

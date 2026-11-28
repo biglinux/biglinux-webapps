@@ -166,16 +166,24 @@ impl Component for ManagerWindow {
                         log::info!("Migrated {migrated} legacy webapps from .desktop files");
                     }
                     if regenerated_app > 0 {
-                        log::info!("Regenerated {regenerated_app} viewer-mode .desktop entries (StartupWMClass alignment)");
+                        log::info!(
+                            "Regenerated {regenerated_app} viewer-mode .desktop entries (StartupWMClass alignment)"
+                        );
                     }
                     if regenerated_browser > 0 {
-                        log::info!("Regenerated {regenerated_browser} browser-mode .desktop entries (StartupWMClass + --class alignment)");
+                        log::info!(
+                            "Regenerated {regenerated_browser} browser-mode .desktop entries (StartupWMClass + --class alignment)"
+                        );
                     }
                     if renamed_browser > 0 {
-                        log::info!("Renamed {renamed_browser} browser-mode .desktop entries to the Chromium app_id scheme");
+                        log::info!(
+                            "Renamed {renamed_browser} browser-mode .desktop entries to the Chromium app_id scheme"
+                        );
                     }
                     if persisted_icons > 0 {
-                        log::info!("Persisted {persisted_icons} webapp icons into the data directory (Icon= now uses a stable absolute path)");
+                        log::info!(
+                            "Persisted {persisted_icons} webapp icons into the data directory (Icon= now uses a stable absolute path)"
+                        );
                     }
                     if context_for_load.reload_generation.get() != load_generation {
                         return;

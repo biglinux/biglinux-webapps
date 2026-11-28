@@ -55,11 +55,13 @@ fn import_traversal_entry_refused() {
     );
     assert!(webapps_manager::service::import_webapps(&zip).is_err());
     assert!(!config::cache_dir().join("evil.png").exists());
-    assert!(!config::cache_dir()
-        .parent()
-        .unwrap()
-        .join("evil.png")
-        .exists());
+    assert!(
+        !config::cache_dir()
+            .parent()
+            .unwrap()
+            .join("evil.png")
+            .exists()
+    );
     assert!(webapps_manager::service::load_webapps().webapps.is_empty());
 }
 

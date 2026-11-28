@@ -194,10 +194,12 @@ mod tests {
 
     #[test]
     fn desktop_file_name_validation_requires_extension() {
-        assert!(DesktopFileName::parse("test.txt")
-            .expect("desktop file should parse")
-            .validate()
-            .is_err());
+        assert!(
+            DesktopFileName::parse("test.txt")
+                .expect("desktop file should parse")
+                .validate()
+                .is_err()
+        );
     }
 
     #[test]

@@ -13,7 +13,7 @@ use crate::{service, ui_async};
 
 use super::super::ui::DialogWidgets;
 use super::super::validation::SaveValidationError;
-use super::super::{validation, DialogResult};
+use super::super::{DialogResult, validation};
 
 // Handlers on widgets inside the dialog hold it weakly: a strong reference
 // would keep every closed dialog alive.

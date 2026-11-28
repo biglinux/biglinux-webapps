@@ -1,4 +1,4 @@
-use anyhow::{bail, Result};
+use anyhow::{Result, bail};
 use gettextrs::gettext;
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]

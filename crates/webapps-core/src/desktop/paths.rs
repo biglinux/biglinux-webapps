@@ -19,11 +19,7 @@ pub fn desktop_file_id(url: &str) -> String {
         id.push_str(&path_id);
     }
 
-    if id.is_empty() {
-        "webapp".into()
-    } else {
-        id
-    }
+    if id.is_empty() { "webapp".into() } else { id }
 }
 
 pub fn legacy_host_desktop_file_id(url: &str) -> String {

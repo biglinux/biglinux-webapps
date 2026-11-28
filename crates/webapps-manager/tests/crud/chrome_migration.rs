@@ -41,9 +41,11 @@ fn chrome_wmclass_migration_preserves_existing_profiles_and_icons() {
         b"existing session"
     );
     assert_eq!(fs::read(&icon).unwrap(), b"existing icon");
-    assert!(config::data_dir()
-        .join(".desktop-wmclass-browser-v3")
-        .exists());
+    assert!(
+        config::data_dir()
+            .join(".desktop-wmclass-browser-v3")
+            .exists()
+    );
     assert_eq!(
         webapps_manager::service::regenerate_browser_mode_desktops(),
         0

@@ -85,10 +85,10 @@ pub fn chromium_browser_app_id(short: &str, url: &str, profile: &str) -> String 
 
 /// Chromium's compiled browser process name, which prefixes its Wayland app ID.
 pub(super) fn chromium_short_name(browser_id: &str) -> String {
-    if let Some(definition) = crate::browsers::find_def(browser_id) {
-        if !definition.wm_class_prefix.is_empty() {
-            return definition.wm_class_prefix.clone();
-        }
+    if let Some(definition) = crate::browsers::find_def(browser_id)
+        && !definition.wm_class_prefix.is_empty()
+    {
+        return definition.wm_class_prefix.clone();
     }
 
     let lower = browser_id.to_lowercase();

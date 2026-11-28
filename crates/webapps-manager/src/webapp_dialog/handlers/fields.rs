@@ -11,7 +11,7 @@ use webapps_core::templates::default_registry;
 
 use crate::browser_dialog;
 
-use super::super::ui::{browser_label, DialogWidgets, CATEGORIES};
+use super::super::ui::{CATEGORIES, DialogWidgets, browser_label};
 use super::super::validation;
 
 pub(crate) fn setup_url_handler(
@@ -41,11 +41,12 @@ pub(crate) fn setup_url_handler(
             webapp.app_url = text.clone();
             let requires_drm = default_registry().requires_drm(&webapp.template_id, &text);
             drm_required.set(requires_drm);
-            if requires_drm && webapp.browser_id().is_viewer() {
-                if let Some(browser_id) = preferred_external_browser(&browsers.borrow()) {
-                    webapp.browser = browser_id;
-                    webapp.app_mode = AppMode::Browser;
-                }
+            if requires_drm
+                && webapp.browser_id().is_viewer()
+                && let Some(browser_id) = preferred_external_browser(&browsers.borrow())
+            {
+                webapp.browser = browser_id;
+                webapp.app_mode = AppMode::Browser;
             }
         }
         let selected_browser = webapp_cell.borrow().browser.clone();

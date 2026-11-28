@@ -8,4 +8,4 @@ mod office365;
 mod productivity;
 mod registry;
 
-pub use registry::{build_default_registry, default_registry, TemplateRegistry, WebAppTemplate};
+pub use registry::{TemplateRegistry, WebAppTemplate, build_default_registry, default_registry};

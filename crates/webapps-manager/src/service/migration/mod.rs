@@ -149,13 +149,11 @@ fn migrate_once(
                 );
                 continue;
             }
-            if icons {
-                if let Some(destination) = desktop::icon_destination(&updated) {
-                    let bytes = fs::read(&updated.app_icon)?;
-                    transaction.write(&destination, &bytes)?;
-                    updated.app_icon = destination.to_string_lossy().into_owned();
-                    updated.app_icon_url = updated.app_icon.clone();
-                }
+            if icons && let Some(destination) = desktop::icon_destination(&updated) {
+                let bytes = fs::read(&updated.app_icon)?;
+                transaction.write(&destination, &bytes)?;
+                updated.app_icon = destination.to_string_lossy().into_owned();
+                updated.app_icon_url = updated.app_icon.clone();
             }
             transaction.write(
                 &config::applications_dir().join(&updated.app_file),

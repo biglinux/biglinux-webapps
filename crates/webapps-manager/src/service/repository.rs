@@ -47,7 +47,7 @@ pub fn try_load_webapps() -> Result<WebAppCollection> {
     let contents = match fs::read_to_string(&path) {
         Ok(contents) => contents,
         Err(err) if err.kind() == std::io::ErrorKind::NotFound => {
-            return Ok(WebAppCollection::default())
+            return Ok(WebAppCollection::default());
         }
         Err(err) => return Err(err).context("Read webapps.json"),
     };

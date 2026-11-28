@@ -1,4 +1,4 @@
-use anyhow::{bail, Result};
+use anyhow::{Result, bail};
 use std::path::{Component, Path};
 
 pub(super) fn validate_optional_single_path_component(value: &str, field_name: &str) -> Result<()> {
