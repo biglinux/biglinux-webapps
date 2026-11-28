@@ -64,11 +64,18 @@ pub(crate) fn setup_detection_handler(widgets: &DialogWidgets, webapp_cell: Rc<R
             if generation.get() != request {
                 return;
             }
+            spinner_box.set_visible(false);
+            save_button.set_sensitive(true);
+            let Some(info) = info else {
+                show_detection_message(
+                    &favicon_flow,
+                    &gettext("Could not reach the site to detect its name and icon."),
+                );
+                return;
+            };
             if let Some(cache) = info.cache {
                 caches.borrow_mut().push(cache);
             }
-            spinner_box.set_visible(false);
-            save_button.set_sensitive(true);
             if original_name.is_empty()
                 && webapp_cell.borrow().app_name.is_empty()
                 && !info.title.is_empty()
@@ -117,15 +124,20 @@ pub(crate) fn setup_detection_handler(widgets: &DialogWidgets, webapp_cell: Rc<R
                     webapp_cell.borrow_mut().app_icon_url = path;
                 }
             } else {
-                let label = gtk::Label::new(Some(&gettext(
-                    "No icon with sufficient quality found (minimum 64 × 64 px).",
-                )));
-                label.set_wrap(true);
-                favicon_flow.append(&label);
-                favicon_flow.set_visible(true);
+                show_detection_message(
+                    &favicon_flow,
+                    &gettext("No icon with sufficient quality found (minimum 64 × 64 px)."),
+                );
             }
         });
     });
+}
+
+fn show_detection_message(favicon_flow: &gtk::FlowBox, message: &str) {
+    let label = gtk::Label::new(Some(message));
+    label.set_wrap(true);
+    favicon_flow.append(&label);
+    favicon_flow.set_visible(true);
 }
 
 pub(crate) fn setup_favicon_picker(widgets: &DialogWidgets, webapp_cell: Rc<RefCell<WebApp>>) {
