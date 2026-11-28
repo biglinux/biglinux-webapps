@@ -77,9 +77,11 @@ fn assign_default_browser(app: &mut WebApp, browsers: &BrowserCollection) {
 }
 
 pub(super) fn open_add_dialog(context: &WindowContext) {
-    let mut new_app = WebApp::default();
-    assign_default_browser(&mut new_app, &context.browsers.borrow());
+    open_new_webapp_dialog(context, WebApp::default());
+}
 
+fn open_new_webapp_dialog(context: &WindowContext, mut new_app: WebApp) {
+    assign_default_browser(&mut new_app, &context.browsers.borrow());
     let after_save = context.clone();
     webapp_dialog::show(
         &*context.window,
@@ -105,21 +107,7 @@ pub(super) fn open_template_gallery(context: &WindowContext) {
         if let Some(tpl) = default_registry().get(&template_id) {
             new_app.apply_template(tpl);
         }
-        assign_default_browser(&mut new_app, &context.browsers.borrow());
-
-        let after_save = context.clone();
-        webapp_dialog::show(
-            &*context.window,
-            new_app,
-            context.browsers.clone(),
-            true,
-            move |result| {
-                if result.saved {
-                    refresh_and_render(&after_save);
-                    after_save.show_toast(&gettext("WebApp created successfully"));
-                }
-            },
-        );
+        open_new_webapp_dialog(&context, new_app);
     });
 }
 

@@ -1,5 +1,8 @@
 //! Binary entrypoint for the WebApp Viewer: parses CLI args (URL, window
 //! title, profile) and launches the WebKit-based viewer window.
+//!
+//! - `platform`: GTK building blocks (dialogs, file choosers, rows, theme).
+//! - `window`: the viewer window, its WebView session and its actions.
 
 mod platform;
 mod window;
