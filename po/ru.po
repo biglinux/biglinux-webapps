@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-webapps\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/biglinux-webapps/issues\n"
-"POT-Creation-Date: 2026-11-28 08:04+0000\n"
+"POT-Creation-Date: 2026-11-28 08:11+0000\n"
 "PO-Revision-Date: 2026-10-03 09:25+0000\n"
 "Last-Translator: Codex (AI-assisted translation review)\n"
 "Language-Team: ru\n"
@@ -44,8 +44,8 @@ msgstr ""
 #: crates/webapps-manager/src/browser_dialog.rs:151
 #: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:38
 #: crates/webapps-manager/src/window/actions/remove_all.rs:25
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:137
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:188
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:147
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:205
 #: crates/webapps-manager/src/window/list.rs:180
 msgid "Cancel"
 msgstr "Отмена"
@@ -146,7 +146,7 @@ msgstr "Редактировать"
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 353
 #: crates/webapps-manager/src/relm4_window/row.rs:140
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:190
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:207
 #: crates/webapps-manager/src/window/list.rs:182
 msgid "Remove"
 msgstr "Удалить"
@@ -435,19 +435,33 @@ msgstr "Экспортировать веб-приложения"
 msgid "Export failed"
 msgstr "Ошибка экспорта"
 
-#: crates/webapps-manager/src/window/actions/import_export.rs:60
-msgid "Imported {imported}, skipped {dups} duplicates"
-msgstr "Импортировано {imported}, пропущено {dups} дубликатов"
+# File: biglinux-webapps/biglinux-
+# webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 62
+#: crates/webapps-manager/src/window/actions/import_export.rs:62
+#, fuzzy
+#| msgid "Import WebApps"
+msgid "Imported {count} WebApp."
+msgid_plural "Imported {count} WebApps."
+msgstr[0] "Импортировать веб-приложения"
+msgstr[1] "Импортировать веб-приложения"
+msgstr[2] "Импортировать веб-приложения"
+
+#: crates/webapps-manager/src/window/actions/import_export.rs:71
+msgid "Skipped {count} duplicate."
+msgid_plural "Skipped {count} duplicates."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
-#: crates/webapps-manager/src/window/actions/import_export.rs:67
+#: crates/webapps-manager/src/window/actions/import_export.rs:81
 msgid "No WebApps"
 msgstr "Нет веб-приложений"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 166
-#: crates/webapps-manager/src/window/actions/import_export.rs:69
+#: crates/webapps-manager/src/window/actions/import_export.rs:83
 msgid "WebApps exported successfully"
 msgstr "Веб-приложения успешно экспортированы"
 
@@ -545,13 +559,13 @@ msgstr "Выбрать все"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 353
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:138
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:148
 msgid "Remove Selected"
 msgstr "Удалить выбранные"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_row.py, line: 114
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:160
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:175
 msgid "Select at least one WebApp"
 msgstr "Выберите хотя бы одно веб-приложение"
 
@@ -559,25 +573,42 @@ msgstr "Выберите хотя бы одно веб-приложение"
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 68
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 389
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:179
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:194
 msgid "Remove Selected WebApps?"
 msgstr "Удалить выбранные веб-приложения?"
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:181
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:196
+#, fuzzy
+#| msgid ""
+#| "This will remove {count} WebApps and their desktop entries. This cannot "
+#| "be undone."
 msgid ""
+"This will remove {count} WebApp and its desktop entry. This cannot be undone."
+msgid_plural ""
 "This will remove {count} WebApps and their desktop entries. This cannot be "
 "undone."
-msgstr ""
+msgstr[0] ""
+"Будут удалены веб-приложения ({count}) и их записи в меню приложений. Это "
+"действие нельзя отменить."
+msgstr[1] ""
+"Будут удалены веб-приложения ({count}) и их записи в меню приложений. Это "
+"действие нельзя отменить."
+msgstr[2] ""
 "Будут удалены веб-приложения ({count}) и их записи в меню приложений. Это "
 "действие нельзя отменить."
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:220
-msgid "{count} WebApps removed"
-msgstr "Удалено веб-приложений: {count}"
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:238
+#, fuzzy
+#| msgid "{count} WebApps removed"
+msgid "{count} WebApp removed"
+msgid_plural "{count} WebApps removed"
+msgstr[0] "Удалено веб-приложений: {count}"
+msgstr[1] "Удалено веб-приложений: {count}"
+msgstr[2] "Удалено веб-приложений: {count}"
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:222
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:244
 msgid "{ok} removed, {fail} failed"
 msgstr "{ok} удалено, {fail} не удалось"
 
@@ -620,19 +651,19 @@ msgstr "Удалить веб-приложение?"
 #
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
-#: crates/webapps-manager/src/window/list.rs:190
+#: crates/webapps-manager/src/window/list.rs:191
 msgid "Also delete configuration folder"
 msgstr "Также удалить папку настроек"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443
-#: crates/webapps-manager/src/window/list.rs:210
+#: crates/webapps-manager/src/window/list.rs:211
 msgid "WebApp removed"
 msgstr "Веб-приложение удалено"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 353
-#: crates/webapps-manager/src/window/list.rs:213
+#: crates/webapps-manager/src/window/list.rs:214
 msgid "Remove failed"
 msgstr "Не удалось удалить"
 
@@ -923,3 +954,6 @@ msgstr ""
 #: crates/webapps-core/src/models/webapp/types/categories.rs:68
 msgid "Science"
 msgstr ""
+
+#~ msgid "Imported {imported}, skipped {dups} duplicates"
+#~ msgstr "Импортировано {imported}, пропущено {dups} дубликатов"

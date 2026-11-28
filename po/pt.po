@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-webapps\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/biglinux-webapps/issues\n"
-"POT-Creation-Date: 2026-11-28 08:04+0000\n"
+"POT-Creation-Date: 2026-11-28 08:11+0000\n"
 "PO-Revision-Date: 2026-10-03 09:25+0000\n"
 "Last-Translator: Codex (AI-assisted translation review)\n"
 "Language-Team: pt\n"
@@ -43,8 +43,8 @@ msgstr ""
 #: crates/webapps-manager/src/browser_dialog.rs:151
 #: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:38
 #: crates/webapps-manager/src/window/actions/remove_all.rs:25
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:137
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:188
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:147
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:205
 #: crates/webapps-manager/src/window/list.rs:180
 msgid "Cancel"
 msgstr "Cancelar"
@@ -143,7 +143,7 @@ msgstr "Editar"
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 353
 #: crates/webapps-manager/src/relm4_window/row.rs:140
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:190
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:207
 #: crates/webapps-manager/src/window/list.rs:182
 msgid "Remove"
 msgstr "Remover"
@@ -434,19 +434,31 @@ msgstr "Exportar WebApps"
 msgid "Export failed"
 msgstr "Falha na exportação"
 
-#: crates/webapps-manager/src/window/actions/import_export.rs:60
-msgid "Imported {imported}, skipped {dups} duplicates"
-msgstr "{imported} importadas, {dups} duplicadas ignoradas"
+# File: biglinux-webapps/biglinux-
+# webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 62
+#: crates/webapps-manager/src/window/actions/import_export.rs:62
+#, fuzzy
+#| msgid "Import WebApps"
+msgid "Imported {count} WebApp."
+msgid_plural "Imported {count} WebApps."
+msgstr[0] "Importar WebApps"
+msgstr[1] "Importar WebApps"
+
+#: crates/webapps-manager/src/window/actions/import_export.rs:71
+msgid "Skipped {count} duplicate."
+msgid_plural "Skipped {count} duplicates."
+msgstr[0] ""
+msgstr[1] ""
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
-#: crates/webapps-manager/src/window/actions/import_export.rs:67
+#: crates/webapps-manager/src/window/actions/import_export.rs:81
 msgid "No WebApps"
 msgstr "Sem WebApps"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 166
-#: crates/webapps-manager/src/window/actions/import_export.rs:69
+#: crates/webapps-manager/src/window/actions/import_export.rs:83
 msgid "WebApps exported successfully"
 msgstr "WebApps exportadas com sucesso"
 
@@ -543,13 +555,13 @@ msgstr "Selecionar todos"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 353
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:138
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:148
 msgid "Remove Selected"
 msgstr "Remover selecionadas"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_row.py, line: 114
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:160
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:175
 msgid "Select at least one WebApp"
 msgstr "Selecione pelo menos uma WebApp"
 
@@ -557,25 +569,38 @@ msgstr "Selecione pelo menos uma WebApp"
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 68
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 389
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:179
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:194
 msgid "Remove Selected WebApps?"
 msgstr "Remover as WebApps selecionadas?"
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:181
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:196
+#, fuzzy
+#| msgid ""
+#| "This will remove {count} WebApps and their desktop entries. This cannot "
+#| "be undone."
 msgid ""
+"This will remove {count} WebApp and its desktop entry. This cannot be undone."
+msgid_plural ""
 "This will remove {count} WebApps and their desktop entries. This cannot be "
 "undone."
-msgstr ""
+msgstr[0] ""
+"Isto irá remover {count} WebApps e os seus lançadores. Esta ação não pode "
+"ser anulada."
+msgstr[1] ""
 "Isto irá remover {count} WebApps e os seus lançadores. Esta ação não pode "
 "ser anulada."
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:220
-msgid "{count} WebApps removed"
-msgstr "{count} WebApps removidas"
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:238
+#, fuzzy
+#| msgid "{count} WebApps removed"
+msgid "{count} WebApp removed"
+msgid_plural "{count} WebApps removed"
+msgstr[0] "{count} WebApps removidas"
+msgstr[1] "{count} WebApps removidas"
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:222
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:244
 msgid "{ok} removed, {fail} failed"
 msgstr "{ok} removidas, {fail} falharam"
 
@@ -618,19 +643,19 @@ msgstr "Remover WebApp?"
 #
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
-#: crates/webapps-manager/src/window/list.rs:190
+#: crates/webapps-manager/src/window/list.rs:191
 msgid "Also delete configuration folder"
 msgstr "Eliminar também a pasta de configuração"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443
-#: crates/webapps-manager/src/window/list.rs:210
+#: crates/webapps-manager/src/window/list.rs:211
 msgid "WebApp removed"
 msgstr "WebApp removida"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 353
-#: crates/webapps-manager/src/window/list.rs:213
+#: crates/webapps-manager/src/window/list.rs:214
 msgid "Remove failed"
 msgstr "Falha ao remover"
 
@@ -919,3 +944,6 @@ msgstr ""
 #: crates/webapps-core/src/models/webapp/types/categories.rs:68
 msgid "Science"
 msgstr ""
+
+#~ msgid "Imported {imported}, skipped {dups} duplicates"
+#~ msgstr "{imported} importadas, {dups} duplicadas ignoradas"

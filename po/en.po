@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-webapps\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/biglinux-webapps/issues\n"
-"POT-Creation-Date: 2026-11-28 08:04+0000\n"
+"POT-Creation-Date: 2026-11-28 08:11+0000\n"
 "PO-Revision-Date: 2026-10-03 09:25+0000\n"
 "Last-Translator: Codex (AI-assisted translation review)\n"
 "Language-Team: English\n"
@@ -29,8 +29,8 @@ msgstr "Hide the titlebar; reveal it by moving the cursor to the top edge."
 #: crates/webapps-manager/src/browser_dialog.rs:151
 #: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:38
 #: crates/webapps-manager/src/window/actions/remove_all.rs:25
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:137
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:188
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:147
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:205
 #: crates/webapps-manager/src/window/list.rs:180
 msgid "Cancel"
 msgstr "Cancel"
@@ -102,7 +102,7 @@ msgid "Edit"
 msgstr "Edit"
 
 #: crates/webapps-manager/src/relm4_window/row.rs:140
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:190
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:207
 #: crates/webapps-manager/src/window/list.rs:182
 msgid "Remove"
 msgstr "Remove"
@@ -316,15 +316,25 @@ msgstr "Export WebApps"
 msgid "Export failed"
 msgstr "Export failed"
 
-#: crates/webapps-manager/src/window/actions/import_export.rs:60
-msgid "Imported {imported}, skipped {dups} duplicates"
-msgstr "Imported {imported}, skipped {dups} duplicates"
+#: crates/webapps-manager/src/window/actions/import_export.rs:62
+#, fuzzy
+#| msgid "Import WebApps"
+msgid "Imported {count} WebApp."
+msgid_plural "Imported {count} WebApps."
+msgstr[0] "Import WebApps"
+msgstr[1] "Import WebApps"
 
-#: crates/webapps-manager/src/window/actions/import_export.rs:67
+#: crates/webapps-manager/src/window/actions/import_export.rs:71
+msgid "Skipped {count} duplicate."
+msgid_plural "Skipped {count} duplicates."
+msgstr[0] ""
+msgstr[1] ""
+
+#: crates/webapps-manager/src/window/actions/import_export.rs:81
 msgid "No WebApps"
 msgstr "No WebApps"
 
-#: crates/webapps-manager/src/window/actions/import_export.rs:69
+#: crates/webapps-manager/src/window/actions/import_export.rs:83
 msgid "WebApps exported successfully"
 msgstr "WebApps exported successfully"
 
@@ -386,31 +396,44 @@ msgstr "Select the WebApps you want to remove. This cannot be undone."
 msgid "Select all"
 msgstr "Select all"
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:138
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:148
 msgid "Remove Selected"
 msgstr "Remove Selected"
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:160
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:175
 msgid "Select at least one WebApp"
 msgstr "Select at least one WebApp"
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:179
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:194
 msgid "Remove Selected WebApps?"
 msgstr "Remove Selected WebApps?"
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:181
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:196
+#, fuzzy
+#| msgid ""
+#| "This will remove {count} WebApps and their desktop entries. This cannot "
+#| "be undone."
 msgid ""
+"This will remove {count} WebApp and its desktop entry. This cannot be undone."
+msgid_plural ""
 "This will remove {count} WebApps and their desktop entries. This cannot be "
 "undone."
-msgstr ""
+msgstr[0] ""
+"This will remove {count} WebApps and their desktop entries. This cannot be "
+"undone."
+msgstr[1] ""
 "This will remove {count} WebApps and their desktop entries. This cannot be "
 "undone."
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:220
-msgid "{count} WebApps removed"
-msgstr "{count} WebApps removed"
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:238
+#, fuzzy
+#| msgid "{count} WebApps removed"
+msgid "{count} WebApp removed"
+msgid_plural "{count} WebApps removed"
+msgstr[0] "{count} WebApps removed"
+msgstr[1] "{count} WebApps removed"
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:222
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:244
 msgid "{ok} removed, {fail} failed"
 msgstr "{ok} removed, {fail} failed"
 
@@ -439,15 +462,15 @@ msgstr "Browser change failed"
 msgid "Remove WebApp?"
 msgstr "Remove WebApp?"
 
-#: crates/webapps-manager/src/window/list.rs:190
+#: crates/webapps-manager/src/window/list.rs:191
 msgid "Also delete configuration folder"
 msgstr "Also delete configuration folder"
 
-#: crates/webapps-manager/src/window/list.rs:210
+#: crates/webapps-manager/src/window/list.rs:211
 msgid "WebApp removed"
 msgstr "WebApp removed"
 
-#: crates/webapps-manager/src/window/list.rs:213
+#: crates/webapps-manager/src/window/list.rs:214
 msgid "Remove failed"
 msgstr "Remove failed"
 
@@ -714,3 +737,6 @@ msgstr ""
 #: crates/webapps-core/src/models/webapp/types/categories.rs:68
 msgid "Science"
 msgstr ""
+
+#~ msgid "Imported {imported}, skipped {dups} duplicates"
+#~ msgstr "Imported {imported}, skipped {dups} duplicates"
