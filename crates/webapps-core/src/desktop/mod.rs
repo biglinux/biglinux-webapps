@@ -180,6 +180,10 @@ mod tests {
         ] {
             assert_eq!(viewer_application_id(app_id), expected, "{app_id:?}");
         }
+        let long = format!("{}_0123456789abcdef", "a".repeat(400));
+        let id = viewer_application_id(&long);
+        assert!(id.len() <= 255, "{}", id.len());
+        assert!(id.ends_with("_0123456789abcdef"));
     }
 
     #[test]

@@ -73,7 +73,8 @@ fn init_logger() {
 mod tests {
     #[test]
     fn application_ids_pass_glib_validation() {
-        for app_id in ["gmailcom_0a", "9gagcom_0a", "192_168_0_1", "a.b c", ""] {
+        let long = "a".repeat(400);
+        for app_id in ["gmailcom_0a", "9gagcom_0a", "192_168_0_1", "a.b c", "", &long] {
             let id = webapps_core::desktop::viewer_application_id(app_id);
             assert!(gio::Application::id_is_valid(&id), "{id}");
         }

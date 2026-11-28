@@ -22,10 +22,16 @@ pub(super) fn derive_wm_class(webapp: &WebApp) -> String {
     }
 }
 
+/// GLib refuses an application id longer than this.
+const MAX_APPLICATION_ID: usize = 255;
+
 /// The viewer's GApplication id for `app_id`, valid by GLib's rules for every input:
 /// an element may hold only ASCII letters, digits, `_` and `-` and must not start
-/// with a digit, which a host such as `9gag.com` or an IP address would.
+/// with a digit, which a host such as `9gag.com` or an IP address would, and the
+/// id holds at most 255 characters; a longer one keeps its end, where the
+/// launcher's hash sits.
 pub fn viewer_application_id(app_id: &str) -> String {
+    const PREFIX: &str = "br.com.biglinux.webapp.";
     let mut element: String = app_id
         .chars()
         .map(|c| {
@@ -36,10 +42,14 @@ pub fn viewer_application_id(app_id: &str) -> String {
             }
         })
         .collect();
+    let room = MAX_APPLICATION_ID - PREFIX.len();
+    if element.len() >= room {
+        element.drain(..=element.len() - room);
+    }
     if element.is_empty() || element.starts_with(|c: char| c.is_ascii_digit()) {
         element.insert(0, '_');
     }
-    format!("br.com.biglinux.webapp.{element}")
+    format!("{PREFIX}{element}")
 }
 
 /// Canonical `.desktop` filename for a browser-mode webapp; the same string
