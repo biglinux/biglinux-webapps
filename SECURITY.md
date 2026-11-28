@@ -28,7 +28,7 @@ Include: affected version, reproduction steps, impact, suggested fix (optional).
 
 ## In scope
 
-- WebView settings: page scripts cannot read the clipboard, open windows without a gesture, or hand non-web URIs to the desktop
+- WebView settings: page scripts cannot read the clipboard or open windows without a gesture; a link to another app's scheme opens only after the person confirms, and local files never leave the webapp
 - Per-app profile dir isolation (cookies, storage, cache scoped per webapp)
 - URL validation: `http://`, `https://` and local `file://` webapps; any other input gets `https://` prefixed
 - Atomic JSON profile/state write via tmp-file + `rename` (crash-mid-rename safe; `crates/webapps-viewer/src/window/permissions/mod.rs`, `crates/webapps-manager/src/service/repository.rs`)

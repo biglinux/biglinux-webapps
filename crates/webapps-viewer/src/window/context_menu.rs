@@ -10,8 +10,11 @@ pub(super) fn setup_context_menu(webview: &webkit::WebView) {
     use gtk::gio;
 
     let ctx_group = gio::SimpleActionGroup::new();
-    let action = desktop::install_string_action(&ctx_group, "open-link-browser", |uri| {
-        let _ = gio::AppInfo::launch_default_for_uri(&uri, gio::AppLaunchContext::NONE);
+    let webview_ref = webview.downgrade();
+    let action = desktop::install_string_action(&ctx_group, "open-link-browser", move |uri| {
+        if let Some(webview) = webview_ref.upgrade() {
+            super::navigation::hand_off(&webview, &uri);
+        }
     });
     webview.insert_action_group("ctx", Some(&ctx_group));
 

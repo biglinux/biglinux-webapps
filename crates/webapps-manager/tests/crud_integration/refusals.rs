@@ -180,7 +180,10 @@ fn migration_moves_default_profile() {
     fs::create_dir_all(&old_profile).unwrap();
     fs::write(old_profile.join("Cookies"), b"session").unwrap();
 
-    assert_eq!(webapps_manager::service::migrate_browser_desktop_filenames(), 1);
+    assert_eq!(
+        webapps_manager::service::migrate_browser_desktop_filenames(),
+        1
+    );
     let renamed = webapps_manager::service::load_webapps().webapps.remove(0);
     let new_profile = config::profiles_dir()
         .join("brave")
