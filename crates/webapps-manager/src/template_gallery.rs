@@ -62,8 +62,11 @@ pub fn show(parent: &impl IsA<gtk::Widget>, on_selected: impl FnOnce(String) + '
 
     {
         let cb = callback.clone();
-        let d = dialog.clone();
+        let d = dialog.downgrade();
         search_entry.connect_search_changed(move |entry| {
+            let Some(d) = d.upgrade() else {
+                return;
+            };
             let query = entry.text().to_string();
             clear_box(&main_box);
             if query.is_empty() {
@@ -200,10 +203,12 @@ fn build_template_tile(
 
     let cb = callback.clone();
     let tid = tpl.template_id.clone();
-    let d = dialog.clone();
+    let d = dialog.downgrade();
     button.connect_clicked(move |_| {
         cb(tid.clone());
-        d.close();
+        if let Some(d) = d.upgrade() {
+            d.close();
+        }
     });
 
     let child = gtk::FlowBoxChild::new();

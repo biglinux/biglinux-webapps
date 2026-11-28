@@ -146,8 +146,11 @@ pub(crate) fn setup_favicon_picker(widgets: &DialogWidgets, webapp_cell: Rc<RefC
 
 pub(crate) fn setup_icon_picker(widgets: &DialogWidgets, webapp_cell: Rc<RefCell<WebApp>>) {
     let icon_preview = widgets.icon_preview.clone();
-    let webapp_dialog = widgets.dialog.clone();
+    let webapp_dialog = widgets.dialog.downgrade();
     widgets.icon_button.connect_clicked(move |_| {
+        let Some(webapp_dialog) = webapp_dialog.upgrade() else {
+            return;
+        };
         let icon_preview = icon_preview.clone();
         let webapp_cell = webapp_cell.clone();
         // FileDialog needs a top-level GtkWindow; AdwDialog is not one, so

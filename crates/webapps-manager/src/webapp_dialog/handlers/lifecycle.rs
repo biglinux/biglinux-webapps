@@ -1,7 +1,6 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
-use crate::platform::tooltip;
 use adw::prelude::*;
 use gettextrs::gettext;
 use gtk::glib;
@@ -16,10 +15,14 @@ use super::super::ui::DialogWidgets;
 use super::super::validation::SaveValidationError;
 use super::super::{validation, DialogResult};
 
+// Handlers on widgets inside the dialog hold it weakly: a strong reference
+// would keep every closed dialog alive.
 pub(crate) fn setup_cancel_handler(widgets: &DialogWidgets) {
-    let dialog = widgets.dialog.clone();
+    let dialog = widgets.dialog.downgrade();
     widgets.cancel_button.connect_clicked(move |_| {
-        dialog.close();
+        if let Some(dialog) = dialog.upgrade() {
+            dialog.close();
+        }
     });
 }
 
@@ -29,7 +32,7 @@ pub(crate) fn setup_save_handler(
     is_new: bool,
     on_done: impl Fn(DialogResult) + 'static,
 ) {
-    let dialog = widgets.dialog.clone();
+    let dialog = widgets.dialog.downgrade();
     let url_row = widgets.url_row.clone();
     let name_row = widgets.name_row.clone();
     let profile_entry = widgets.profile_entry.clone();
@@ -38,26 +41,30 @@ pub(crate) fn setup_save_handler(
     // on_done fires at most once; wrap it so it can be moved into the worker
     // callback without Fn/FnOnce conflicts.
     let on_done = Rc::new(on_done);
+    for row in [&url_row, &name_row, &profile_entry] {
+        row.connect_changed(clear_row_error);
+    }
     widgets.save_button.connect_clicked(move |save_button| {
-        clear_error_state(&url_row, &name_row, &profile_entry);
-
+        let Some(dialog) = dialog.upgrade() else {
+            return;
+        };
         let app = webapp_cell.borrow().clone();
         let app = match validation::validate_for_save(&app) {
             Ok(app) => app,
-            Err(SaveValidationError::EmptyName) => {
-                name_row.add_css_class("error");
-                name_row.grab_focus();
-                return;
-            }
-            Err(SaveValidationError::EmptyUrl | SaveValidationError::InvalidUrl) => {
-                url_row.add_css_class("error");
-                url_row.grab_focus();
-                return;
-            }
-            Err(SaveValidationError::InvalidProfile(message)) => {
-                profile_entry.add_css_class("error");
-                tooltip::set(&profile_entry, &message);
-                profile_entry.grab_focus();
+            Err(error) => {
+                let (row, message) = match error {
+                    SaveValidationError::EmptyName => (&name_row, gettext("Enter a name")),
+                    SaveValidationError::EmptyUrl | SaveValidationError::InvalidUrl => {
+                        (&url_row, gettext("Enter a valid web address"))
+                    }
+                    SaveValidationError::InvalidProfile(_) => (
+                        &profile_entry,
+                        gettext("Enter a profile name without slashes"),
+                    ),
+                };
+                mark_row_error(row, &message);
+                reveal_save_error(&dialog, &message);
+                row.grab_focus();
                 return;
             }
         };
@@ -68,7 +75,6 @@ pub(crate) fn setup_save_handler(
         cancel_button.set_sensitive(false);
         spinner_box.set_visible(true);
 
-        let dialog = dialog.clone();
         let save_button = save_button.downgrade();
         let cancel_button = cancel_button.clone();
         let spinner_box = spinner_box.clone();
@@ -124,15 +130,18 @@ pub(crate) fn setup_destroy_handler(
     });
 }
 
-fn clear_error_state(
-    url_row: &adw::EntryRow,
-    name_row: &adw::EntryRow,
-    profile_entry: &adw::EntryRow,
-) {
-    url_row.remove_css_class("error");
-    name_row.remove_css_class("error");
-    profile_entry.remove_css_class("error");
-    tooltip::clear(profile_entry);
+fn mark_row_error(row: &adw::EntryRow, message: &str) {
+    row.add_css_class("error");
+    row.update_state(&[gtk::accessible::State::Invalid(
+        gtk::AccessibleInvalidState::True,
+    )]);
+    row.update_property(&[gtk::accessible::Property::Description(message)]);
+}
+
+fn clear_row_error(row: &adw::EntryRow) {
+    row.remove_css_class("error");
+    row.reset_state(gtk::AccessibleState::Invalid);
+    row.reset_property(gtk::AccessibleProperty::Description);
 }
 
 fn reveal_save_error(dialog: &adw::Dialog, message: &str) {

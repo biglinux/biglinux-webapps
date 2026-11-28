@@ -92,8 +92,11 @@ pub(crate) fn setup_browser_handler(
     let browser_row = widgets.browser_row.clone();
     let profile_row = widgets.profile_row.clone();
     let browser_icon = widgets.browser_icon.clone();
-    let dialog = widgets.dialog.clone();
+    let dialog = widgets.dialog.downgrade();
     widgets.browser_button.connect_clicked(move |_| {
+        let Some(dialog) = dialog.upgrade() else {
+            return;
+        };
         let (current_id, current_auto_hide) = {
             let app = webapp_cell.borrow();
             (app.browser.clone(), app.auto_hide_headerbar)
@@ -146,10 +149,9 @@ pub(crate) fn setup_profile_handlers(widgets: &DialogWidgets, webapp_cell: Rc<Re
         });
 
     widgets.profile_entry.connect_changed(move |row| {
-        let text = row.text().to_string();
-        if !text.is_empty() {
-            webapp_cell.borrow_mut().app_profile = text;
-        }
+        // Stored as typed: an empty name is refused at save, never replaced by
+        // the last character left in the entry.
+        webapp_cell.borrow_mut().app_profile = row.text().to_string();
     });
 }
 
