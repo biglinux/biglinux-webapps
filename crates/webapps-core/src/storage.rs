@@ -36,5 +36,10 @@ fn replace(path: &Path, bytes: &[u8], sync: bool) -> Result<()> {
     staged
         .persist(path)
         .with_context(|| format!("Replace {}", path.display()))?;
+    if sync {
+        // The rename lives in the directory; without this a power loss can
+        // bring the old file back.
+        fs::File::open(parent)?.sync_all()?;
+    }
     Ok(())
 }
