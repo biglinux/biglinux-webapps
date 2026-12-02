@@ -41,6 +41,9 @@
               lockFile = ./Cargo.lock;
             };
 
+            # The test prefix (BIGLINUX_WEBAPPS_PREFIX) is read only in debug builds.
+            checkType = "debug";
+
             nativeBuildInputs = buildDeps;
             buildInputs = runtimeDeps;
 
