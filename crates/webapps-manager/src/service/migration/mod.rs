@@ -21,9 +21,9 @@ use super::{save_webapps, webapps_json_path};
 /// and only uses path-aware IDs for newly created entries, so WebKit cookies do
 /// not move just because the URL derivation changed. v4 rewrites
 /// `StartupWMClass` for ids starting with a digit, which GLib refuses as an
-/// application id element, and drops the `MimeType` and `%f` file arguments,
-/// which no launcher reads.
-const WMCLASS_MIGRATION_MARKER: &str = ".desktop-wmclass-aligned-v4";
+/// application id element. v5 drops the `MimeType` and `%f` file arguments,
+/// which the viewer no longer accepts.
+const WMCLASS_MIGRATION_MARKER: &str = ".desktop-wmclass-aligned-v5";
 
 /// Marker for the browser-mode realignment migration.
 ///
