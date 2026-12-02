@@ -9,7 +9,7 @@ use std::{convert::Infallible, os::unix::process::CommandExt, path::Path};
 use webapps_core::subprocess::SubprocessSpec;
 use webapps_core::{browsers::BrowserDef, config};
 
-use crate::{wayland, Args};
+use crate::{Args, wayland};
 
 // Public entry points
 

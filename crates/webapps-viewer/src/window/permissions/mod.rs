@@ -92,10 +92,10 @@ pub(super) fn load_permissions(path: &Path) -> std::io::Result<HashMap<String, b
 }
 
 pub(super) fn save_permissions(path: &Path, perms: &HashMap<String, bool>) {
-    if let Ok(bytes) = serde_json::to_vec_pretty(perms) {
-        if let Err(error) = webapps_core::storage::write_atomic(path, &bytes) {
-            log::warn!("Save permissions: {error}");
-        }
+    if let Ok(bytes) = serde_json::to_vec_pretty(perms)
+        && let Err(error) = webapps_core::storage::write_atomic(path, &bytes)
+    {
+        log::warn!("Save permissions: {error}");
     }
 }
 

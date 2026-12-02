@@ -30,15 +30,11 @@ pub struct WebApp {
     #[serde(default)]
     pub template_id: String,
     #[serde(default)]
-    pub mime_types: String,
-    #[serde(default)]
     pub comment: String,
     #[serde(default)]
     pub generic_name: String,
     #[serde(default)]
     pub keywords: String,
-    #[serde(default)]
-    pub url_schemes: String,
 }
 
 fn default_profile() -> String {
@@ -63,11 +59,9 @@ impl Default for WebApp {
             app_mode: AppMode::default(),
             auto_hide_headerbar: false,
             template_id: String::new(),
-            mime_types: String::new(),
             comment: String::new(),
             generic_name: String::new(),
             keywords: String::new(),
-            url_schemes: String::new(),
         }
     }
 }
@@ -124,9 +118,6 @@ impl WebApp {
             self.app_mode = AppMode::Browser;
         }
 
-        if !tpl.mime_types.is_empty() {
-            self.mime_types = format!("{};", tpl.mime_types.join(";"));
-        }
         if !tpl.comment.is_empty() {
             self.comment = tpl.comment.clone();
         }
@@ -135,9 +126,6 @@ impl WebApp {
         }
         if !tpl.keywords.is_empty() {
             self.keywords = format!("{};", tpl.keywords.join(";"));
-        }
-        if !tpl.url_schemes.is_empty() {
-            self.url_schemes = format!("{};", tpl.url_schemes.join(";"));
         }
         if !tpl.profile.is_empty() {
             self.app_profile = tpl.profile.clone();

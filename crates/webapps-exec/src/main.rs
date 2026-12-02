@@ -49,10 +49,8 @@ fn main() -> ExitCode {
     );
 
     // Grant Flatpak filesystem access to this browser's data directory
-    if is_flatpak {
-        if let Some(app_id) = def.and_then(|d| d.flatpak_app_id.as_deref()) {
-            launch::grant_flatpak_access(&args.browser, app_id);
-        }
+    if is_flatpak && let Some(app_id) = def.and_then(|d| d.flatpak_app_id.as_deref()) {
+        launch::grant_flatpak_access(&args.browser, app_id);
     }
 
     let launched = if is_firefox {

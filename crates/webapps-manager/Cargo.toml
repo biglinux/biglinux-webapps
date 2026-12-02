@@ -26,12 +26,10 @@ log.workspace = true
 env_logger.workspace = true
 anyhow.workspace = true
 dirs.workspace = true
-reqwest.workspace = true
+ureq.workspace = true
 scraper.workspace = true
 url.workspace = true
-open = "5"
 async-channel = "2"
-fs4 = "1"
 gettextrs.workspace = true
 tempfile.workspace = true
 relm4 = { version = "0.11", features = ["libadwaita"] }

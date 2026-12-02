@@ -12,11 +12,14 @@ fn main() {
     let prefix = tempfile::tempdir().expect("temporary locale prefix");
     compile_catalog(prefix.path());
 
-    std::env::set_var("LC_ALL", "en_US.UTF-8");
-    std::env::set_var("LANGUAGE", "pt_BR");
-    std::env::set_var("BIGLINUX_WEBAPPS_PREFIX", prefix.path());
-    // SAFETY: This standalone test has no test-harness threads or signal handlers.
-    unsafe { webapps_core::i18n::init() };
+    // SAFETY: This test has no harness; nothing runs beside `main` until the
+    // thread spawned below, so no other thread reads the environment.
+    unsafe {
+        std::env::set_var("LC_ALL", "en_US.UTF-8");
+        std::env::set_var("LANGUAGE", "pt_BR");
+        std::env::set_var("BIGLINUX_WEBAPPS_PREFIX", prefix.path());
+        webapps_core::i18n::init();
+    }
 
     assert_eq!(["Name", "Save"].map(gettext), ["Nome", "Salvar"]);
     let translated = std::thread::spawn(|| ["Name", "Save"].map(gettext))

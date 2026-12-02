@@ -24,9 +24,10 @@ use std::{
 const DEFAULT_SWAP_SETTLE_MS: u64 = 500;
 const ENV_SWAP_SETTLE_MS: &str = "BIG_WEBAPPS_SWAP_SETTLE_MS";
 
-fn swap_settle() -> Duration {
-    let ms = std::env::var(ENV_SWAP_SETTLE_MS)
-        .ok()
+/// `override_ms` is the raw `BIG_WEBAPPS_SWAP_SETTLE_MS`; a value that is not
+/// a whole number of milliseconds keeps the default.
+fn swap_settle(override_ms: Option<&str>) -> Duration {
+    let ms = override_ms
         .and_then(|raw| raw.parse::<u64>().ok())
         .unwrap_or(DEFAULT_SWAP_SETTLE_MS);
     Duration::from_millis(ms)
@@ -42,7 +43,8 @@ pub fn swap_and_launch<T>(filename: &str, launch: impl FnOnce() -> T) -> T {
     // among the launchers.
     let lock_dir =
         std::env::var_os("XDG_RUNTIME_DIR").map_or_else(|| apps_dir.clone(), PathBuf::from);
-    swap_in(&apps_dir, &lock_dir, filename, swap_settle(), launch)
+    let settle = swap_settle(std::env::var(ENV_SWAP_SETTLE_MS).ok().as_deref());
+    swap_in(&apps_dir, &lock_dir, filename, settle, launch)
 }
 
 fn swap_in<T>(
@@ -114,9 +116,6 @@ fn try_lock(path: &PathBuf) -> Option<fs::File> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::sync::Mutex;
-
-    static ENV_GUARD: Mutex<()> = Mutex::new(());
 
     #[test]
     fn original_desktop_name_strips_big_webapp_suffix() {
@@ -194,31 +193,10 @@ mod tests {
     }
 
     #[test]
-    fn swap_settle_falls_back_to_default_when_env_missing() {
-        let _guard = ENV_GUARD
-            .lock()
-            .unwrap_or_else(|poisoned| poisoned.into_inner());
-        std::env::remove_var(ENV_SWAP_SETTLE_MS);
-        assert_eq!(swap_settle(), Duration::from_millis(DEFAULT_SWAP_SETTLE_MS));
-    }
-
-    #[test]
-    fn swap_settle_honours_env_override() {
-        let _guard = ENV_GUARD
-            .lock()
-            .unwrap_or_else(|poisoned| poisoned.into_inner());
-        std::env::set_var(ENV_SWAP_SETTLE_MS, "1234");
-        assert_eq!(swap_settle(), Duration::from_millis(1234));
-        std::env::remove_var(ENV_SWAP_SETTLE_MS);
-    }
-
-    #[test]
-    fn swap_settle_ignores_non_numeric_env() {
-        let _guard = ENV_GUARD
-            .lock()
-            .unwrap_or_else(|poisoned| poisoned.into_inner());
-        std::env::set_var(ENV_SWAP_SETTLE_MS, "not-a-number");
-        assert_eq!(swap_settle(), Duration::from_millis(DEFAULT_SWAP_SETTLE_MS));
-        std::env::remove_var(ENV_SWAP_SETTLE_MS);
+    fn swap_settle_override_parsed() {
+        let default = Duration::from_millis(DEFAULT_SWAP_SETTLE_MS);
+        assert_eq!(swap_settle(None), default);
+        assert_eq!(swap_settle(Some("1234")), Duration::from_millis(1234));
+        assert_eq!(swap_settle(Some("not-a-number")), default);
     }
 }

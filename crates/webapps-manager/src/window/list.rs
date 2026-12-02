@@ -12,7 +12,7 @@ use gtk4 as gtk;
 use libadwaita as adw;
 
 use relm4::ComponentController;
-use webapps_core::models::{AppMode, BrowserId, WebApp, WebAppCollection};
+use webapps_core::models::{AppMode, BrowserCollection, BrowserId, WebApp, WebAppCollection};
 use webapps_core::templates::default_registry;
 
 use crate::platform::dialogs;
@@ -64,11 +64,21 @@ pub(super) fn populate_list(context: &WindowContext) {
     });
 }
 
+/// A new webapp opens in the default browser; with no external browser
+/// installed, the internal browser is the one left.
+fn assign_default_browser(app: &mut WebApp, browsers: &BrowserCollection) {
+    match browsers.default_browser() {
+        Some(browser) => app.browser = browser.browser_id.clone(),
+        None => {
+            app.browser = BrowserId::VIEWER.to_string();
+            app.app_mode = AppMode::App;
+        }
+    }
+}
+
 pub(super) fn open_add_dialog(context: &WindowContext) {
     let mut new_app = WebApp::default();
-    if let Some(default_browser) = context.browsers.borrow().default_browser() {
-        new_app.browser = default_browser.browser_id.clone();
-    }
+    assign_default_browser(&mut new_app, &context.browsers.borrow());
 
     let after_save = context.clone();
     webapp_dialog::show(
@@ -95,9 +105,7 @@ pub(super) fn open_template_gallery(context: &WindowContext) {
         if let Some(tpl) = default_registry().get(&template_id) {
             new_app.apply_template(tpl);
         }
-        if let Some(default_browser) = context.browsers.borrow().default_browser() {
-            new_app.browser = default_browser.browser_id.clone();
-        }
+        assign_default_browser(&mut new_app, &context.browsers.borrow());
 
         let after_save = context.clone();
         webapp_dialog::show(
@@ -218,4 +226,30 @@ pub(super) fn handle_delete(context: WindowContext, app: &WebApp) {
         }
     });
     dialog.present(Some(&*context.window));
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use webapps_core::models::Browser;
+
+    #[test]
+    fn no_external_browser_uses_viewer() {
+        let mut app = WebApp::default();
+        assign_default_browser(&mut app, &BrowserCollection::default());
+        assert!(app.browser_id().is_viewer());
+        assert_eq!(app.app_mode, AppMode::App);
+
+        let browsers = BrowserCollection {
+            browsers: vec![Browser {
+                browser_id: "brave".into(),
+                is_default: false,
+            }],
+            default_id: None,
+        };
+        let mut app = WebApp::default();
+        assign_default_browser(&mut app, &browsers);
+        assert_eq!(app.browser, "brave");
+        assert_eq!(app.app_mode, AppMode::Browser);
+    }
 }

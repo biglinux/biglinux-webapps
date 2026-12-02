@@ -241,14 +241,18 @@ fn failed_migration_restores_desktops_and_remains_retryable() {
     fs::create_dir(&second).unwrap();
     assert_eq!(webapps_manager::service::regenerate_app_mode_desktops(), 0);
     assert_eq!(fs::read(&first).unwrap(), b"original desktop bytes");
-    assert!(!config::data_dir()
-        .join(".desktop-wmclass-aligned-v4")
-        .exists());
+    assert!(
+        !config::data_dir()
+            .join(".desktop-wmclass-aligned-v4")
+            .exists()
+    );
     fs::remove_dir(&second).unwrap();
     assert_eq!(webapps_manager::service::regenerate_app_mode_desktops(), 2);
-    assert!(config::data_dir()
-        .join(".desktop-wmclass-aligned-v4")
-        .is_file());
+    assert!(
+        config::data_dir()
+            .join(".desktop-wmclass-aligned-v4")
+            .is_file()
+    );
     assert_eq!(webapps_manager::service::regenerate_app_mode_desktops(), 0);
 }
 
@@ -336,24 +340,30 @@ fn desktop_launch_preserves_profile_spaces_and_literal_url_percentages() {
         .replace("big-webapps-exec", &launcher.to_string_lossy());
     let desktop = root.join("argument-test.desktop");
     fs::write(&desktop, entry).unwrap();
-    assert!(std::process::Command::new("gio")
-        .arg("launch")
-        .arg(&desktop)
-        .status()
-        .unwrap()
-        .success());
+    assert!(
+        std::process::Command::new("gio")
+            .arg("launch")
+            .arg(&desktop)
+            .status()
+            .unwrap()
+            .success()
+    );
     let deadline = std::time::Instant::now() + std::time::Duration::from_secs(3);
     while !captured.exists() {
         assert!(std::time::Instant::now() < deadline, "Launcher did not run");
         std::thread::sleep(std::time::Duration::from_millis(5));
     }
     let arguments = fs::read_to_string(captured).unwrap();
-    assert!(arguments
-        .lines()
-        .any(|arg| arg == "--profile-directory=Work Profile"));
-    assert!(arguments
-        .lines()
-        .any(|arg| arg == "--app=https://example.com/a%20b?q=%25"));
+    assert!(
+        arguments
+            .lines()
+            .any(|arg| arg == "--profile-directory=Work Profile")
+    );
+    assert!(
+        arguments
+            .lines()
+            .any(|arg| arg == "--app=https://example.com/a%20b?q=%25")
+    );
 }
 
 #[test]
@@ -450,4 +460,49 @@ fn export_survives_missing_icon() {
         webapps_manager::service::import_webapps(&archive).unwrap(),
         (1, 0)
     );
+}
+
+/// Guards: persisted format: launchers written while templates declared file
+/// types offered "Open with" for files the webapp then dropped.
+#[test]
+#[serial]
+fn regenerated_launchers_drop_file_types() {
+    let _sandbox = XdgSandbox::new();
+    let registry = config::data_dir().join("webapps.json");
+    fs::create_dir_all(registry.parent().unwrap()).unwrap();
+    fs::write(
+        &registry,
+        serde_json::to_vec(&serde_json::json!([
+            {
+                "browser": "brave", "app_name": "Sheets", "app_mode": "browser",
+                "app_file": "brave-sheets.google.com__-Default.desktop",
+                "app_url": "https://sheets.google.com/", "mime_types": "text/csv;"
+            },
+            {
+                "browser": BrowserId::VIEWER, "app_name": "Docs", "app_mode": "app",
+                "app_file": "biglinux-webapp-docsgooglecom.desktop",
+                "app_url": "https://docs.google.com/", "mime_types": "text/plain;",
+                "url_schemes": "mailto;"
+            }
+        ]))
+        .unwrap(),
+    )
+    .unwrap();
+
+    assert_eq!(
+        webapps_manager::service::regenerate_browser_mode_desktops(),
+        1
+    );
+    assert_eq!(webapps_manager::service::regenerate_app_mode_desktops(), 1);
+
+    for app in webapps_manager::service::try_load_webapps()
+        .unwrap()
+        .webapps
+    {
+        let launcher = fs::read_to_string(config::applications_dir().join(&app.app_file)).unwrap();
+        assert!(!launcher.contains("MimeType="), "{launcher}");
+        assert!(!launcher.contains("%f"), "{launcher}");
+    }
+    let saved = fs::read_to_string(&registry).unwrap();
+    assert!(!saved.contains("mime_types"), "{saved}");
 }

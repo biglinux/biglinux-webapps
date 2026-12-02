@@ -221,14 +221,20 @@ mod tests {
         assert!(!lines.iter().any(|line| line == &"X-Evil=1"));
         assert!(!lines.iter().any(|line| line == &"Y-Evil=1"));
         assert!(!lines.iter().any(|line| line == &"Z-Evil=1"));
-        assert!(lines
-            .iter()
-            .any(|line| line.starts_with("Name=MusicX-Evil=1")));
-        assert!(lines
-            .iter()
-            .any(|line| line.starts_with("Comment=HelloY-Evil=1")));
-        assert!(lines
-            .iter()
-            .any(|line| line.starts_with("Keywords=music;Z-Evil=1")));
+        assert!(
+            lines
+                .iter()
+                .any(|line| line.starts_with("Name=MusicX-Evil=1"))
+        );
+        assert!(
+            lines
+                .iter()
+                .any(|line| line.starts_with("Comment=HelloY-Evil=1"))
+        );
+        assert!(
+            lines
+                .iter()
+                .any(|line| line.starts_with("Keywords=music;Z-Evil=1"))
+        );
     }
 }

@@ -1,4 +1,4 @@
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
 use webapps_core::config;
 
@@ -21,6 +21,12 @@ const SIZE_FALLBACK: &[u32] = &[64, 48, 128, 32, 256, 512, 24, 22, 16];
 ///      `google-chrome`, then `google`, so themes that only carry the
 ///      shorter name still resolve.
 pub fn resolve_icon_path(icon: &str) -> String {
+    let user_icons = dirs::data_dir().map(|dir| dir.join("icons"));
+    resolve_icon_path_in(icon, user_icons.as_deref())
+}
+
+/// `user_icons` is `$XDG_DATA_HOME/icons`, absent when no home is known.
+fn resolve_icon_path_in(icon: &str, user_icons: Option<&Path>) -> String {
     if icon.is_empty() {
         return "webapp-manager-generic".into();
     }
@@ -30,7 +36,7 @@ pub fn resolve_icon_path(icon: &str) -> String {
     }
 
     for candidate in name_fallback_chain(icon) {
-        if let Some(hit) = lookup_icon(&candidate) {
+        if let Some(hit) = lookup_icon(&candidate, user_icons) {
             return hit;
         }
     }
@@ -55,34 +61,35 @@ fn name_fallback_chain(icon: &str) -> Vec<String> {
         .collect()
 }
 
-fn lookup_icon(name: &str) -> Option<String> {
-    let user_icons = dirs::data_dir()
-        .unwrap_or_else(|| PathBuf::from("/tmp"))
-        .join("icons");
-    let sys_icons = PathBuf::from("/usr/share/icons");
+fn lookup_icon(name: &str, user_icons: Option<&Path>) -> Option<String> {
+    // User icons come before system ones at every step.
+    let roots: Vec<&Path> = user_icons
+        .into_iter()
+        .chain([Path::new("/usr/share/icons")])
+        .collect();
 
     // Drop-in: `~/.local/share/icons/<name>.<ext>` (no theme hierarchy).
-    if let Some(hit) = first_existing(&user_icons, name, &["svg", "png", "xpm"]) {
+    if let Some(user_icons) = user_icons
+        && let Some(hit) = first_existing(user_icons, name, &["svg", "png", "xpm"])
+    {
         return Some(hit);
     }
 
-    // Scalable apps (user then system) — SVGs render cleanly at any target size.
-    let scalable = "hicolor/scalable/apps";
-    if let Some(hit) = first_existing(&user_icons.join(scalable), name, &["svg", "png"]) {
-        return Some(hit);
-    }
-    if let Some(hit) = first_existing(&sys_icons.join(scalable), name, &["svg", "png"]) {
-        return Some(hit);
-    }
-
-    // Sized apps — walk `SIZE_FALLBACK`, trying user before system at each size.
-    for size in SIZE_FALLBACK {
-        let subdir = format!("hicolor/{size}x{size}/apps");
-        if let Some(hit) = first_existing(&user_icons.join(&subdir), name, &["png", "svg"]) {
+    // Scalable apps: SVGs render cleanly at any target size.
+    for root in &roots {
+        if let Some(hit) =
+            first_existing(&root.join("hicolor/scalable/apps"), name, &["svg", "png"])
+        {
             return Some(hit);
         }
-        if let Some(hit) = first_existing(&sys_icons.join(&subdir), name, &["png", "svg"]) {
-            return Some(hit);
+    }
+
+    for size in SIZE_FALLBACK {
+        let subdir = format!("hicolor/{size}x{size}/apps");
+        for root in &roots {
+            if let Some(hit) = first_existing(&root.join(&subdir), name, &["png", "svg"]) {
+                return Some(hit);
+            }
         }
     }
 
@@ -107,13 +114,12 @@ fn first_existing(dir: &Path, name: &str, exts: &[&str]) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use serial_test::serial;
     use std::fs;
     use tempfile::TempDir;
 
     // Tests use synthetic names prefixed with `zzz-nonexistent-` so they can't
     // collide with anything actually installed under `/usr/share/icons` or the
-    // package icons dir. `#[serial]` guards the `XDG_DATA_HOME` mutation.
+    // package icons dir.
 
     #[test]
     fn empty_input_returns_generic() {
@@ -130,7 +136,6 @@ mod tests {
     }
 
     #[test]
-    #[serial]
     fn resolves_sized_icon_via_hicolor_fallback() {
         let tmp = TempDir::new().unwrap();
         let sized_dir = tmp.path().join("icons/hicolor/64x64/apps");
@@ -138,15 +143,13 @@ mod tests {
         let icon = sized_dir.join("zzz-nonexistent-webapp.png");
         fs::write(&icon, b"").unwrap();
 
-        std::env::set_var("XDG_DATA_HOME", tmp.path());
-        let result = resolve_icon_path("zzz-nonexistent-webapp");
-        std::env::remove_var("XDG_DATA_HOME");
+        let result =
+            resolve_icon_path_in("zzz-nonexistent-webapp", Some(&tmp.path().join("icons")));
 
         assert_eq!(result, icon.to_string_lossy());
     }
 
     #[test]
-    #[serial]
     fn progressively_strips_suffix_until_match() {
         let tmp = TempDir::new().unwrap();
         let scalable = tmp.path().join("icons/hicolor/scalable/apps");
@@ -155,20 +158,19 @@ mod tests {
         let icon = scalable.join("zzz-nonexistent-chrome.svg");
         fs::write(&icon, b"").unwrap();
 
-        std::env::set_var("XDG_DATA_HOME", tmp.path());
-        let result = resolve_icon_path("zzz-nonexistent-chrome-stable");
-        std::env::remove_var("XDG_DATA_HOME");
+        let result = resolve_icon_path_in(
+            "zzz-nonexistent-chrome-stable",
+            Some(&tmp.path().join("icons")),
+        );
 
         assert_eq!(result, icon.to_string_lossy());
     }
 
     #[test]
-    #[serial]
     fn unresolved_name_falls_through_unchanged() {
         let tmp = TempDir::new().unwrap();
-        std::env::set_var("XDG_DATA_HOME", tmp.path());
-        let result = resolve_icon_path("zzz-nonexistent-icon-xyz");
-        std::env::remove_var("XDG_DATA_HOME");
+        let result =
+            resolve_icon_path_in("zzz-nonexistent-icon-xyz", Some(&tmp.path().join("icons")));
 
         assert_eq!(result, "zzz-nonexistent-icon-xyz");
     }

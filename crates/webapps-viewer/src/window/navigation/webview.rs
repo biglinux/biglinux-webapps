@@ -190,7 +190,7 @@ fn is_same_origin(current: &str, target: &str) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::{handoff_for, is_same_origin, Handoff};
+    use super::{Handoff, handoff_for, is_same_origin};
 
     #[test]
     fn same_host_and_scheme_is_same_origin() {
