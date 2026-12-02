@@ -5,4 +5,5 @@ disallowed-methods = [
     { path = "gtk4::FileDialog::new", reason = "ask for files with big_gtk_kit::file_dialog::present, which prefers the portal" },
     { path = "gtk4::FileDialog::builder", reason = "ask for files with big_gtk_kit::file_dialog::present, which prefers the portal" },
     { path = "libadwaita::AlertDialog::builder", reason = "ask with big_gtk_kit::alert::Alert, which reuses closed dialogs and frees the callback after it answers" },
+    { path = "libadwaita::AlertDialog::new", reason = "ask with big_gtk_kit::alert::Alert, which reuses closed dialogs and frees the callback after it answers" },
 ]
