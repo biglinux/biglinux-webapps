@@ -41,14 +41,16 @@ pub(super) fn handle_download(window: &adw::ApplicationWindow, download: &webkit
             return true;
         };
         let download = download.clone();
-        file_dialog::present(
-            Some(window.upcast_ref()),
-            FileRequest::save_file(suggested).titled(gettext("Save File")),
-            move |answer| match file_dialog::local_path(answer) {
+        let mut request = FileRequest::save_file(suggested).titled(gettext("Save File"));
+        if let Some(downloads) = glib::user_special_dir(glib::UserDirectory::Downloads) {
+            request = request.starting_in(downloads);
+        }
+        file_dialog::present(Some(window.upcast_ref()), request, move |answer| {
+            match file_dialog::local_path(answer) {
                 Some(path) => download.set_destination(&path.to_string_lossy()),
                 None => download.cancel(),
-            },
-        );
+            }
+        });
         true
     });
 }
