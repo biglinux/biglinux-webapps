@@ -1,8 +1,8 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
-use crate::platform::file_dialogs::FilePicker;
 use adw::prelude::*;
+use big_gtk_kit::file_dialog::{self, FileRequest};
 use gettextrs::gettext;
 use gtk4 as gtk;
 use libadwaita as adw;
@@ -226,19 +226,23 @@ pub(crate) fn setup_icon_picker(widgets: &DialogWidgets, webapp_cell: Rc<RefCell
         };
         let icon_preview = icon_preview.clone();
         let webapp_cell = webapp_cell.clone();
-        // FileDialog needs a top-level GtkWindow; AdwDialog is not one, so
+        // The file dialog needs a top-level GtkWindow; AdwDialog is not one, so
         // walk up to the ApplicationWindow via the widget tree root.
         let toplevel = webapp_dialog.root().and_downcast::<gtk::Window>();
-        FilePicker::new(gettext("Select Icon"))
-            .mime_filter(
-                &gettext("Images"),
+        let request = FileRequest::open_file()
+            .titled(gettext("Select Icon"))
+            .offering_content(
+                gettext("Images"),
                 &["image/png", "image/svg+xml", "image/x-icon"],
-            )
-            .open_optional(toplevel.as_ref(), move |path| {
-                let path_string = path.to_string_lossy().to_string();
-                icon_preview.set_from_file(Some(&path));
-                webapp_cell.borrow_mut().app_icon = path_string.clone();
-                webapp_cell.borrow_mut().app_icon_url = path_string;
-            });
+            );
+        file_dialog::present(toplevel.as_ref(), request, move |answer| {
+            let Some(path) = file_dialog::local_path(answer) else {
+                return;
+            };
+            let path_string = path.to_string_lossy().to_string();
+            icon_preview.set_from_file(Some(&path));
+            webapp_cell.borrow_mut().app_icon = path_string.clone();
+            webapp_cell.borrow_mut().app_icon_url = path_string;
+        });
     });
 }
