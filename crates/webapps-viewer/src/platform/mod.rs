@@ -1,4 +1,3 @@
 pub mod desktop;
 pub mod dialogs;
 pub mod info_row;
-pub mod tooltip;

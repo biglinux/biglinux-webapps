@@ -2,4 +2,3 @@ pub mod desktop;
 pub mod dialogs;
 pub mod info_row;
 pub mod status_page;
-pub mod tooltip;

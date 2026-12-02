@@ -1,5 +1,5 @@
-use crate::platform::tooltip;
 use adw::prelude::*;
+use big_gtk_kit::tooltip;
 use gettextrs::gettext;
 use gtk4 as gtk;
 use libadwaita as adw;
@@ -33,21 +33,16 @@ pub(super) fn build_content(
 
     let search_btn = gtk::ToggleButton::new();
     search_btn.set_icon_name("system-search-symbolic");
-    tooltip::set(&search_btn, &gettext("Search WebApps"));
-    search_btn.update_property(&[gtk::accessible::Property::Label(&gettext("Search WebApps"))]);
+    tooltip::name_control(&search_btn, &gettext("Search WebApps"));
     header.pack_start(&search_btn);
 
     let add_btn = gtk::Button::with_label(&gettext("Add"));
-    tooltip::set(&add_btn, &gettext("Add WebApp"));
-    add_btn.update_property(&[gtk::accessible::Property::Label(&gettext("Add WebApp"))]);
+    tooltip::name_control(&add_btn, &gettext("Add WebApp"));
     add_btn.add_css_class("suggested-action");
     header.pack_start(&add_btn);
 
     let templates_btn = gtk::Button::from_icon_name("view-grid-symbolic");
-    tooltip::set(&templates_btn, &gettext("Choose from templates"));
-    templates_btn.update_property(&[gtk::accessible::Property::Label(&gettext(
-        "Choose from templates",
-    ))]);
+    tooltip::name_control(&templates_btn, &gettext("Choose from templates"));
     if TEMPLATES_FEATURE_ENABLED {
         header.pack_start(&templates_btn);
     }
