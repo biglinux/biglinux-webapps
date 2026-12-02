@@ -200,6 +200,7 @@ fn confirm_and_delete(context: &WindowContext, to_delete: Vec<WebApp>, parent: a
     .replace("{count}", &count.to_string());
 
     let confirm = dialogs::confirm_dialog(
+        &*context.window,
         &heading,
         &body,
         &gettext("Cancel"),
@@ -209,13 +210,13 @@ fn confirm_and_delete(context: &WindowContext, to_delete: Vec<WebApp>, parent: a
     );
 
     let context_cb = context.clone();
-    confirm.connect_response(None, move |_, response| {
+    confirm.choose(move |response| {
         if response != "delete" {
             return;
         }
         let apps = to_delete.clone();
         let context_done = context_cb.clone();
-        let parent_close = parent.clone();
+        let parent_close = parent;
         ui_async::run_with_result(
             move || {
                 let mut succeeded = 0usize;
@@ -261,7 +262,6 @@ fn confirm_and_delete(context: &WindowContext, to_delete: Vec<WebApp>, parent: a
             },
         );
     });
-    confirm.present(Some(&*context.window));
 }
 
 fn glib_markup_escape(value: &str) -> String {

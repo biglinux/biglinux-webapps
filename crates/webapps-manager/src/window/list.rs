@@ -171,6 +171,7 @@ pub(super) fn handle_browser_change(context: WindowContext, app: &WebApp) {
 
 pub(super) fn handle_delete(context: WindowContext, app: &WebApp) {
     let dialog = dialogs::confirm_dialog(
+        &*context.window,
         &gettext("Remove WebApp?"),
         &format!("{}\n{}", app.app_name, app.app_url),
         &gettext("Cancel"),
@@ -193,27 +194,24 @@ pub(super) fn handle_delete(context: WindowContext, app: &WebApp) {
     }
 
     let app = app.clone();
-    let after_delete = context.clone();
-    dialog.connect_response(None, move |_, response| {
+    dialog.choose(move |response| {
         if response == "delete" {
             let should_delete_profile = *delete_profile.borrow();
             let app_for_worker = app.clone();
-            let after_delete = after_delete.clone();
             ui_async::run_with_result(
                 move || service::delete_webapp(&app_for_worker, should_delete_profile),
                 move |result| match result {
                     Ok(()) => {
-                        refresh_and_render(&after_delete);
-                        after_delete.show_toast(&gettext("WebApp removed"));
+                        refresh_and_render(&context);
+                        context.show_toast(&gettext("WebApp removed"));
                     }
                     Err(err) => {
-                        after_delete.show_toast(&format!("{}: {err}", gettext("Remove failed")));
+                        context.show_toast(&format!("{}: {err}", gettext("Remove failed")));
                     }
                 },
             );
         }
     });
-    dialog.present(Some(&*context.window));
 }
 
 #[cfg(test)]

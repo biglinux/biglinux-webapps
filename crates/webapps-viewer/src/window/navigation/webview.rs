@@ -131,22 +131,23 @@ pub(crate) fn hand_off(webview: &webkit::WebView, uri: &str, chosen: bool) {
         Handoff::Open => launch(webview, uri),
         Handoff::Ask => {
             let dialog = crate::platform::dialogs::confirm_dialog_with_cancel_id(
+                webview,
                 &gettextrs::gettext("Open in Another Application?"),
                 uri,
                 "cancel",
                 &gettextrs::gettext("Cancel"),
                 "open",
                 &gettextrs::gettext("Open"),
-                false,
             );
             let webview_ref = webview.downgrade();
             let uri = uri.to_string();
-            dialog.connect_response(Some("open"), move |_, _| {
-                if let Some(webview) = webview_ref.upgrade() {
+            dialog.choose(move |response| {
+                if response == "open"
+                    && let Some(webview) = webview_ref.upgrade()
+                {
                     launch(&webview, &uri);
                 }
             });
-            dialog.present(Some(webview));
         }
         Handoff::Refuse => log::warn!("Refusing to open {uri} outside the webapp"),
     }
