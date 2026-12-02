@@ -1,12 +1,10 @@
-use std::{cell::Cell, rc::Rc, sync::Once, time::Duration};
+use std::{cell::Cell, rc::Rc, time::Duration};
 
 use glib::clone;
 use gtk4 as gtk;
 use gtk4::prelude::*;
 use webkit6 as webkit;
 use webkit6::prelude::*;
-
-use crate::platform::theme;
 
 const CONTENT_REVEAL_DELAY_MS: u64 = 250;
 
@@ -22,10 +20,8 @@ const CSS: &str = r#"
 }
 "#;
 
-static CSS_LOADED: Once = Once::new();
-
 pub(super) fn build_loading_overlay(webview: &webkit::WebView) -> gtk::Overlay {
-    theme::load_app_css_once(CSS, &CSS_LOADED);
+    big_gtk_kit::css::install(CSS, gtk::STYLE_PROVIDER_PRIORITY_APPLICATION);
 
     let overlay = gtk::Overlay::new();
     overlay.set_child(Some(webview));

@@ -1,1 +1,5 @@
 allow-unwrap-in-tests = true
+
+disallowed-methods = [
+    { path = "gtk4::style_context_add_provider_for_display", reason = "install app CSS with big_gtk_kit::css::install, which adds a sheet once per display" },
+]

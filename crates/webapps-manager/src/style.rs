@@ -1,5 +1,3 @@
-use crate::platform::theme;
-
 const CSS: &str = r#"
 /* App icon in list rows — soft rounded corners for a polished look */
 .webapp-icon {
@@ -50,5 +48,5 @@ const CSS: &str = r#"
 "#;
 
 pub fn install_manager_css() {
-    theme::load_app_css(CSS);
+    big_gtk_kit::css::install(CSS, gtk4::STYLE_PROVIDER_PRIORITY_APPLICATION);
 }
