@@ -22,7 +22,7 @@ pub(super) enum PermissionDecision {
     Allow,
     /// Always deny — request is unsafe in a webapp context.
     Deny,
-    /// Prompt the user once, then persist their choice under this key.
+    /// Prompt the user; a deny is remembered under this key and never asked again.
     Prompt(&'static str),
     CameraAndMicrophone,
 }
@@ -55,7 +55,7 @@ pub(super) fn classify_request(request: &webkit::PermissionRequest) -> Permissio
         return PermissionDecision::Allow;
     }
     if request.is::<webkit::MediaKeySystemPermissionRequest>() {
-        // EME / DRM (Netflix, Spotify) — webapps with `requires_drm` opt-in to this.
+        // EME / DRM (Netflix, Spotify): allowed for every webapp.
         return PermissionDecision::Allow;
     }
     if request.is::<webkit::DeviceInfoPermissionRequest>() {
@@ -78,11 +78,17 @@ fn media_decision(audio: bool, video: bool) -> PermissionDecision {
     }
 }
 
-pub(super) fn load_permissions(path: &Path) -> HashMap<String, bool> {
-    std::fs::read_to_string(path)
-        .ok()
-        .and_then(|s| serde_json::from_str(&s).ok())
-        .unwrap_or_default()
+/// The remembered decisions; a missing file holds none.
+///
+/// # Errors
+/// Fails when the file cannot be read or parsed, so a damaged file is never
+/// replaced by a save that would drop its decisions.
+pub(super) fn load_permissions(path: &Path) -> std::io::Result<HashMap<String, bool>> {
+    match std::fs::read_to_string(path) {
+        Ok(text) => serde_json::from_str(&text).map_err(std::io::Error::other),
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(HashMap::new()),
+        Err(error) => Err(error),
+    }
 }
 
 pub(super) fn save_permissions(path: &Path, perms: &HashMap<String, bool>) {
@@ -93,7 +99,9 @@ pub(super) fn save_permissions(path: &Path, perms: &HashMap<String, bool>) {
     }
 }
 
-pub(super) fn prompt_permission<F: FnOnce(bool) + 'static>(
+/// Shows the prompt and reports `Some(true)` for Allow, `Some(false)` for Deny
+/// and `None` when the dialog was dismissed without an answer.
+pub(super) fn prompt_permission<F: FnOnce(Option<bool>) + 'static>(
     window: &adw::ApplicationWindow,
     perm_key: &str,
     on_result: F,
@@ -134,11 +142,16 @@ pub(super) fn prompt_permission<F: FnOnce(bool) + 'static>(
         false,
     );
     dialog.set_response_appearance("deny", adw::ResponseAppearance::Destructive);
+    dialog.set_close_response("dismiss");
 
     let on_result = std::cell::RefCell::new(Some(on_result));
     dialog.connect_response(None, move |_dlg, response| {
         if let Some(callback) = on_result.borrow_mut().take() {
-            callback(response == "allow");
+            callback(match response {
+                "allow" => Some(true),
+                "deny" => Some(false),
+                _ => None,
+            });
         }
     });
 
@@ -164,7 +177,15 @@ mod tests {
     #[test]
     fn load_permissions_missing_file_returns_empty_map() {
         let path = temp_permissions_path("missing");
-        assert!(load_permissions(&path).is_empty());
+        assert!(load_permissions(&path).unwrap().is_empty());
+    }
+
+    #[test]
+    fn damaged_permissions_file_refused() {
+        let path = temp_permissions_path("damaged");
+        std::fs::write(&path, b"{\"https://a.example|camera\": fal").unwrap();
+        assert!(load_permissions(&path).is_err());
+        let _ = std::fs::remove_file(path);
     }
 
     #[test]
@@ -193,7 +214,7 @@ mod tests {
 
         save_permissions(&path, &perms);
 
-        assert_eq!(load_permissions(&path), perms);
+        assert_eq!(load_permissions(&path).unwrap(), perms);
         let _ = std::fs::remove_file(path);
     }
 }

@@ -6,14 +6,13 @@
 //! temporarily replaces the browser's generic desktop file with the
 //! webapp-specific file so the compositor picks up the correct icon.
 //!
-//! A POSIX advisory lock (`flock`) prevents races when multiple webapp
-//! instances start at the same time. The OS releases the lock automatically
-//! if the process exits unexpectedly, so no stale locks are possible.
+//! An advisory lock on `<name>.desktop.lock` serializes concurrent launches:
+//! only its holder restores a backup left by a crash, swaps and restores. The
+//! kernel drops the lock when the process exits.
 
 use std::{
     fs,
-    os::unix::io::{AsRawFd, IntoRawFd},
-    path::Path,
+    path::{Path, PathBuf},
     thread,
     time::Duration,
 };
@@ -34,42 +33,46 @@ fn swap_settle() -> Duration {
 
 /// Perform the desktop-file icon swap, call `launch`, then restore.
 ///
-/// Falls back to calling `launch` without swapping when the lock is held
-/// by another instance of `big-webapps-exec`.
-pub fn swap_and_launch<F: FnOnce()>(filename: &str, launch: F) {
-    let home = std::env::var("HOME").unwrap_or_default();
-    let apps_dir = format!("{home}/.local/share/applications");
+/// Launches without swapping when another `big-webapps-exec` holds the lock or
+/// there is no original desktop file to stand in for.
+pub fn swap_and_launch<T>(filename: &str, launch: impl FnOnce() -> T) -> T {
+    swap_in(
+        &webapps_core::config::applications_dir(),
+        filename,
+        swap_settle(),
+        launch,
+    )
+}
 
-    let full_path = format!("{apps_dir}/{filename}");
+fn swap_in<T>(apps_dir: &Path, filename: &str, settle: Duration, launch: impl FnOnce() -> T) -> T {
+    let full_path = apps_dir.join(filename);
     let orig_name = original_desktop_name(filename);
-    let orig_path = format!("{apps_dir}/{orig_name}");
-    let bkp_stem = orig_path.strip_suffix(".desktop").unwrap_or(&orig_path);
-    let bkp_path = format!("{bkp_stem}-bkp.desktop");
-    let lock_path = format!("{orig_path}.lock");
+    let orig_path = apps_dir.join(&orig_name);
+    let bkp_path = apps_dir.join(format!(
+        "{}-bkp.desktop",
+        orig_name.trim_end_matches(".desktop")
+    ));
+    let lock_path = apps_dir.join(format!("{orig_name}.lock"));
 
-    // Restore backup left behind by a crashed previous instance
-    if Path::new(&bkp_path).exists() {
+    let Some(_lock) = try_lock(&lock_path) else {
+        return launch();
+    };
+    // A backup only exists when a previous holder crashed mid-swap.
+    if bkp_path.exists() {
         let _ = fs::rename(&bkp_path, &orig_path);
     }
-
-    match try_lock(&lock_path) {
-        Some(fd) => {
-            // Swap: replace generic desktop file with webapp-specific content
-            let _ = fs::rename(&orig_path, &bkp_path);
-            let _ = fs::copy(&full_path, &orig_path);
-            thread::sleep(swap_settle());
-
-            launch();
-
-            thread::sleep(swap_settle());
-            let _ = fs::rename(&bkp_path, &orig_path);
-            release_lock(fd, &lock_path);
-        }
-        None => {
-            // Another instance holds the lock — launch without icon swap
-            launch();
-        }
+    if orig_path == full_path || !orig_path.is_file() || fs::rename(&orig_path, &bkp_path).is_err()
+    {
+        return launch();
     }
+    let _ = fs::copy(&full_path, &orig_path);
+    thread::sleep(settle);
+
+    let launched = launch();
+
+    thread::sleep(settle);
+    let _ = fs::rename(&bkp_path, &orig_path);
+    launched
 }
 
 // ---------------------------------------------------------------------------
@@ -89,43 +92,18 @@ fn original_desktop_name(filename: &str) -> String {
     filename.to_string()
 }
 
-/// Try to acquire an exclusive advisory lock on `path` (non-blocking).
-///
-/// Returns the raw fd on success so the caller can release the lock later.
-/// Returns `None` if the lock is held by another process (`EWOULDBLOCK`).
-fn try_lock(path: &str) -> Option<i32> {
+/// The open lock file while this process holds its exclusive lock; `None` when
+/// another process holds it or the file cannot be opened. The file is never
+/// removed, so every launcher locks the same inode.
+fn try_lock(path: &PathBuf) -> Option<fs::File> {
     let file = fs::OpenOptions::new()
         .write(true)
         .create(true)
-        .truncate(true)
+        .truncate(false)
         .open(path)
         .ok()?;
-
-    let fd = file.as_raw_fd();
-    // SAFETY: fd is valid and open; flock is async-signal-safe
-    let ret = unsafe { libc::flock(fd, libc::LOCK_EX | libc::LOCK_NB) };
-
-    if ret == 0 {
-        // Take ownership of the fd so File's Drop won't close it (which would
-        // release the lock prematurely). IntoRawFd consumes self without
-        // running Drop, the canonical alternative to mem::forget here.
-        Some(file.into_raw_fd())
-    } else {
-        // File is dropped → fd is closed → no leak. The lock is released as a
-        // side-effect of the close, which is the desired behaviour on failure.
-        None
-    }
-}
-
-/// Release the advisory lock, close the fd, and remove the lock file.
-fn release_lock(fd: i32, path: &str) {
-    // SAFETY: fd ownership was transferred via File::into_raw_fd in try_lock,
-    // so closing it here is the unique close of that file descriptor.
-    unsafe {
-        libc::flock(fd, libc::LOCK_UN);
-        libc::close(fd);
-    }
-    let _ = fs::remove_file(path);
+    file.try_lock().ok()?;
+    Some(file)
 }
 
 #[cfg(test)]
@@ -155,6 +133,58 @@ mod tests {
             original_desktop_name("Gmail-BigWebAppish.desktop"),
             "Gmail-BigWebAppish.desktop"
         );
+    }
+
+    fn launch_in(apps_dir: &Path, filename: &str) -> Vec<String> {
+        swap_in(apps_dir, filename, Duration::ZERO, || ());
+        let mut names: Vec<String> = fs::read_dir(apps_dir)
+            .unwrap()
+            .map(|entry| entry.unwrap().file_name().to_string_lossy().into_owned())
+            .filter(|name| !name.ends_with(".lock"))
+            .collect();
+        names.sort();
+        names
+    }
+
+    #[test]
+    fn swap_without_original_leaves_no_copy() {
+        let apps = tempfile::tempdir().unwrap();
+        fs::write(apps.path().join("Gmail-BigWebApp1.desktop"), "webapp").unwrap();
+        assert_eq!(
+            launch_in(apps.path(), "Gmail-BigWebApp1.desktop"),
+            ["Gmail-BigWebApp1.desktop"]
+        );
+    }
+
+    #[test]
+    fn swap_restores_original_and_crash_backup() {
+        let apps = tempfile::tempdir().unwrap();
+        fs::write(apps.path().join("Gmail-BigWebApp1.desktop"), "webapp").unwrap();
+        fs::write(apps.path().join("Gmail-bkp.desktop"), "original").unwrap();
+        fs::write(apps.path().join("Gmail.desktop"), "webapp").unwrap();
+        assert_eq!(
+            launch_in(apps.path(), "Gmail-BigWebApp1.desktop"),
+            ["Gmail-BigWebApp1.desktop", "Gmail.desktop"]
+        );
+        assert_eq!(
+            fs::read_to_string(apps.path().join("Gmail.desktop")).unwrap(),
+            "original"
+        );
+    }
+
+    #[test]
+    fn swap_skipped_while_another_launch_holds_lock() {
+        let apps = tempfile::tempdir().unwrap();
+        fs::write(apps.path().join("Gmail-BigWebApp1.desktop"), "webapp").unwrap();
+        fs::write(apps.path().join("Gmail.desktop"), "original").unwrap();
+        let _held = try_lock(&apps.path().join("Gmail.desktop.lock")).unwrap();
+        let seen = swap_in(
+            apps.path(),
+            "Gmail-BigWebApp1.desktop",
+            Duration::ZERO,
+            || fs::read_to_string(apps.path().join("Gmail.desktop")).unwrap(),
+        );
+        assert_eq!(seen, "original");
     }
 
     #[test]

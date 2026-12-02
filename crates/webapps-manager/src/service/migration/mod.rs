@@ -19,8 +19,10 @@ use super::{save_webapps, webapps_json_path};
 /// v1 aligned `StartupWMClass` with the viewer's host-only GTK application ID.
 /// v2 moved viewer IDs to host+path. v3 keeps existing viewer identities stable
 /// and only uses path-aware IDs for newly created entries, so WebKit cookies do
-/// not move just because the URL derivation changed.
-const WMCLASS_MIGRATION_MARKER: &str = ".desktop-wmclass-aligned-v3";
+/// not move just because the URL derivation changed. v4 rewrites
+/// `StartupWMClass` for ids starting with a digit, which GLib refuses as an
+/// application id element.
+const WMCLASS_MIGRATION_MARKER: &str = ".desktop-wmclass-aligned-v4";
 
 /// Marker for the browser-mode realignment migration.
 ///
@@ -130,17 +132,20 @@ fn migrate_once(
             } else if updated.desktop_file_name().is_none() {
                 updated.app_file = desktop::viewer_desktop_filename(&updated.app_url);
             }
-            if updated.app_file != app.app_file {
-                anyhow::ensure!(
-                    !transaction
-                        .collection
-                        .webapps
-                        .iter()
-                        .any(|other| other.app_file == updated.app_file)
-                        && !config::applications_dir().join(&updated.app_file).exists(),
-                    "Desktop migration collision: {}",
+            if updated.app_file != app.app_file
+                && (transaction
+                    .collection
+                    .webapps
+                    .iter()
+                    .any(|other| other.app_file == updated.app_file)
+                    || config::applications_dir().join(&updated.app_file).exists())
+            {
+                log::warn!(
+                    "Keeping {} as is: {} is already taken",
+                    app.app_file,
                     updated.app_file
                 );
+                continue;
             }
             if icons {
                 if let Some(destination) = desktop::icon_destination(&updated) {

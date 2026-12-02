@@ -8,6 +8,8 @@ static LINK_REL: LazyLock<Selector> =
     LazyLock::new(|| Selector::parse("link[rel]").expect("static selector"));
 static META_OG_IMAGE: LazyLock<Selector> =
     LazyLock::new(|| Selector::parse("meta[property='og:image']").expect("static selector"));
+pub(super) static BASE_HREF: LazyLock<Selector> =
+    LazyLock::new(|| Selector::parse("base[href]").expect("static selector"));
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum IconSource {

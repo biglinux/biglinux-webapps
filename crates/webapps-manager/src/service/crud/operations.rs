@@ -9,6 +9,9 @@ use webapps_core::{
     models::{AppMode, WebApp},
 };
 
+/// # Errors
+/// Fails when the webapp is invalid, its desktop file name is taken, or a write fails;
+/// the transaction then rolls back.
 pub fn create_webapp(webapp: &WebApp) -> Result<()> {
     let mut app = prepare_webapp(webapp, true)?;
     let mut transaction = RegistryTransaction::begin()?;
@@ -20,6 +23,9 @@ pub fn create_webapp(webapp: &WebApp) -> Result<()> {
     Ok(())
 }
 
+/// # Errors
+/// Fails when the webapp is invalid or no longer saved, its new desktop file name is
+/// taken, or a write fails; the transaction then rolls back.
 pub fn update_webapp(webapp: &WebApp) -> Result<()> {
     let mut app = prepare_webapp(webapp, false)?;
     let mut transaction = RegistryTransaction::begin()?;
@@ -34,6 +40,7 @@ pub fn update_webapp(webapp: &WebApp) -> Result<()> {
     install(&mut transaction, &mut app)?;
     if app.app_file != previous.app_file {
         transaction.remove(&desktop::desktop_file_path(&previous))?;
+        keep_default_profile(&mut transaction, &previous, &app)?;
     }
     transaction.collection.remove_by_file(&previous.app_file);
     transaction.collection.add(app);
@@ -43,6 +50,9 @@ pub fn update_webapp(webapp: &WebApp) -> Result<()> {
     Ok(())
 }
 
+/// # Errors
+/// Fails when the webapp is no longer saved or invalid, or a removal fails; the
+/// transaction then rolls back.
 pub fn delete_webapp(webapp: &WebApp, delete_profile: bool) -> Result<()> {
     let mut transaction = RegistryTransaction::begin()?;
     let app = transaction
@@ -61,6 +71,9 @@ pub fn delete_webapp(webapp: &WebApp, delete_profile: bool) -> Result<()> {
     Ok(())
 }
 
+/// # Errors
+/// Fails when a saved webapp is invalid or a removal fails; the transaction then rolls
+/// back.
 pub fn delete_all_webapps() -> Result<()> {
     let mut transaction = RegistryTransaction::begin()?;
     let apps = transaction.collection.webapps.clone();
@@ -136,6 +149,30 @@ pub(super) fn install(transaction: &mut RegistryTransaction, app: &mut WebApp) -
     transaction.write(
         &desktop::desktop_file_path(app),
         desktop::generate_desktop_entry(app).as_bytes(),
+    )
+}
+
+/// Default and Browser profiles live under the launcher's name (big-webapps-exec
+/// keys them by the `.desktop` stem), so a renamed launcher takes its profile
+/// along; a different browser cannot read it and starts fresh.
+fn keep_default_profile(
+    transaction: &mut RegistryTransaction,
+    previous: &WebApp,
+    app: &WebApp,
+) -> Result<()> {
+    if app.app_mode != AppMode::Browser
+        || previous.app_mode != AppMode::Browser
+        || app.browser != previous.browser
+        || app.has_custom_profile()
+        || previous.has_custom_profile()
+    {
+        return Ok(());
+    }
+    let browser_dir = webapps_core::config::profiles_dir().join(app.browser_id().as_str());
+    let stem = |webapp: &WebApp| webapp.app_file.trim_end_matches(".desktop").to_string();
+    transaction.rename_unclaimed(
+        &browser_dir.join(stem(previous)),
+        &browser_dir.join(stem(app)),
     )
 }
 

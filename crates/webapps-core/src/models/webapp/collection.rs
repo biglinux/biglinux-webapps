@@ -8,14 +8,6 @@ pub struct WebAppCollection {
 }
 
 impl WebAppCollection {
-    pub fn load_from_json(json_data: &[serde_json::Value]) -> Self {
-        let webapps = json_data
-            .iter()
-            .filter_map(|value| serde_json::from_value(value.clone()).ok())
-            .collect();
-        Self { webapps }
-    }
-
     pub fn filter_by_text(&self, query: &str) -> Vec<&WebApp> {
         if query.is_empty() {
             return self.webapps.iter().collect();

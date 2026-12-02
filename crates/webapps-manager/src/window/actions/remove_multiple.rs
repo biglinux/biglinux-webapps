@@ -10,7 +10,7 @@ use webapps_core::models::WebApp;
 
 use crate::platform::info_row::{InfoRow, InfoRowSpec};
 use crate::platform::{desktop, dialogs};
-use crate::{geometry, service, ui_async, webapp_row};
+use crate::{service, ui_async, webapp_row};
 
 use super::super::context::WindowContext;
 use super::super::list;
@@ -32,8 +32,9 @@ fn open_dialog(context: &WindowContext) {
 
     let dialog = adw::Dialog::builder()
         .title(gettext("Remove WebApps"))
+        .content_width(480)
+        .content_height(560)
         .build();
-    geometry::bind_adw_dialog(&dialog, "remove-multiple-dialog.json", 480, 560);
 
     let toolbar = adw::ToolbarView::new();
     toolbar.add_top_bar(&adw::HeaderBar::new());
@@ -108,10 +109,8 @@ fn open_dialog(context: &WindowContext) {
     }
 
     {
-        let select_all_ref = select_all.clone();
-        let selected = selected.clone();
         for (_, check) in selected.borrow().iter() {
-            let select_all_ref = select_all_ref.clone();
+            let select_all_ref = select_all.clone();
             let selected = selected.clone();
             check.connect_toggled(move |_| {
                 let all_on = selected.borrow().iter().all(|(_, c)| c.is_active());
@@ -148,7 +147,6 @@ fn open_dialog(context: &WindowContext) {
 
     {
         let d = dialog.clone();
-        let selected = selected.clone();
         let context = context.clone();
         remove_btn.connect_clicked(move |_| {
             let to_delete: Vec<WebApp> = selected

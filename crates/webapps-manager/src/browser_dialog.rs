@@ -36,8 +36,9 @@ pub fn show(
 ) {
     let dialog = adw::Dialog::builder()
         .title(gettext("Select Browser"))
+        .content_width(400)
+        .content_height(520)
         .build();
-    crate::geometry::bind_adw_dialog(&dialog, "browser-dialog.json", 400, 520);
 
     let selected_id: Rc<RefCell<String>> = Rc::new(RefCell::new(current_id.to_string()));
     let auto_hide: Rc<RefCell<bool>> = Rc::new(RefCell::new(current_auto_hide));
@@ -159,15 +160,13 @@ pub fn show(
     }
     {
         let d = dialog.clone();
-        let sel = selected_id.clone();
-        let auto_hide = auto_hide.clone();
         let on_selected_cell: OnceCallback = Rc::new(RefCell::new(Some(Box::new(on_selected))));
         ok_btn.connect_clicked(move |_| {
             let Some(cb) = on_selected_cell.borrow_mut().take() else {
                 return;
             };
             let selection = BrowserSelection {
-                browser_id: sel.borrow().clone(),
+                browser_id: selected_id.borrow().clone(),
                 auto_hide_headerbar: *auto_hide.borrow(),
             };
             cb(selection);

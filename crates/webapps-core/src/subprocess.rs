@@ -21,10 +21,18 @@ impl SubprocessSpec {
         SubprocessSpecBuilder::default()
     }
 
+    /// Runs the command to completion and collects its output.
+    ///
+    /// # Errors
+    /// Fails when the program cannot be started.
     pub fn run(&self) -> io::Result<Output> {
         self.command().output()
     }
 
+    /// Starts the command with null standard streams and does not wait for it.
+    ///
+    /// # Errors
+    /// Fails when the program cannot be started.
     pub fn spawn_detached(&self) -> io::Result<()> {
         self.command()
             .stdin(Stdio::null())

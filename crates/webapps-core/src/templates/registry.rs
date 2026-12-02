@@ -88,10 +88,6 @@ impl TemplateRegistry {
         self.templates.get(id)
     }
 
-    pub fn get_all(&self) -> Vec<&WebAppTemplate> {
-        self.templates.values().collect()
-    }
-
     pub fn get_by_category(&self, category: &str) -> Vec<&WebAppTemplate> {
         self.by_category
             .get(category)
@@ -372,7 +368,7 @@ mod tests {
     #[test]
     fn default_registry_has_templates() {
         let reg = build_default_registry();
-        assert!(reg.get_all().len() > 30);
+        assert!(reg.search("").len() > 30);
         assert!(!reg.categories().is_empty());
     }
 

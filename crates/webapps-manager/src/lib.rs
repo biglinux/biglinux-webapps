@@ -13,6 +13,8 @@ pub mod relm4_window;
 pub mod service;
 pub mod style;
 pub mod template_gallery;
+#[cfg(test)]
+mod test_server;
 pub mod ui_async;
 pub mod webapp_dialog;
 pub mod webapp_row;

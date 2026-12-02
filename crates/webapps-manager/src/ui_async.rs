@@ -1,18 +1,14 @@
-//! Helper to run a blocking job on a worker thread and resume the UI thread
-//! with its result, *without* polling. Built on top of
-//! [`glib::MainContext::spawn_local`] + a one-shot `glib::Sender` channel so
-//! the main loop only wakes when the worker actually has data.
+//! Run a blocking job on a worker thread and resume on the UI thread with its
+//! result, without polling: the main loop wakes only when the worker sends.
 
-use std::cell::RefCell;
-use std::rc::Rc;
 use std::thread;
 
 use gtk4::glib;
 
 /// Run `job` on a background thread and invoke `on_result` on the UI thread
-/// with the value the job returned. `on_result` always fires exactly once,
-/// even if the worker thread is killed before sending — in that case the
-/// callback receives `None`.
+/// with its value. When the worker dies without a value (a panic), `on_result`
+/// never runs and a warning is logged; a caller that must leave a loading state
+/// either way uses [`run_with_result_or_default`].
 pub fn run_with_result<R, Job, OnResult>(job: Job, on_result: OnResult)
 where
     R: Send + 'static,
@@ -44,11 +40,7 @@ where
         let _ = sender.send_blocking(value);
     });
 
-    let on_result = Rc::new(RefCell::new(Some(on_result)));
     glib::MainContext::default().spawn_local(async move {
-        let value = receiver.recv().await.ok();
-        if let Some(callback) = on_result.borrow_mut().take() {
-            callback(value);
-        }
+        on_result(receiver.recv().await.ok());
     });
 }

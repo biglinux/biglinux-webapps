@@ -131,7 +131,7 @@ impl Component for ManagerWindow {
             state,
             browsers,
             window: Rc::new(window.clone()),
-            toast: Rc::new(root.clone()),
+            toast: Rc::new(root),
             list: Rc::new(list_controller),
             reload_generation: Rc::new(Cell::new(0)),
         };
@@ -209,7 +209,6 @@ impl Component for ManagerWindow {
                 .connect_clicked(move |_| sender.input(ManagerInput::AddRequested));
         }
         {
-            let sender = sender.clone();
             controls
                 .templates_btn
                 .connect_clicked(move |_| sender.input(ManagerInput::TemplatesRequested));

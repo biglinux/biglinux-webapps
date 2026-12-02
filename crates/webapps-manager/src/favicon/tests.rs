@@ -165,3 +165,40 @@ fn best_side_ignores_banners_so_probing_still_runs() {
     );
     assert_eq!(best_side(&[banner]), 0);
 }
+
+/// Guards: security refusal: detection fetches only http and https pages.
+#[test]
+fn non_web_scheme_refused() {
+    for url in [
+        "file:///etc/passwd",
+        "ftp://example.com/",
+        "data:text/html,x",
+    ] {
+        assert!(super::normalize_http_url(url).is_err(), "{url}");
+    }
+    assert_eq!(
+        super::normalize_http_url("example.com").unwrap(),
+        "https://example.com"
+    );
+}
+
+/// Guards: hostile input: a body the server labels as a page never reaches the
+/// image decoders, whatever its bytes.
+#[test]
+fn non_image_content_type_refused() {
+    let pixbuf = gdk_pixbuf::Pixbuf::new(gdk_pixbuf::Colorspace::Rgb, true, 8, 64, 64).unwrap();
+    let png = pixbuf.save_to_bufferv("png", &[]).unwrap();
+    let cache = tempfile::tempdir().unwrap();
+    let fetch = |content_type| {
+        let url = crate::test_server::serve(crate::test_server::ok_response(content_type, &png));
+        super::download::download_icon(
+            &url,
+            cache.path(),
+            0,
+            super::html::IconSource::Icon,
+            std::time::Duration::from_secs(5),
+        )
+    };
+    assert!(fetch("text/html").is_err());
+    assert!(fetch("image/png").is_ok());
+}

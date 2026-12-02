@@ -1,60 +1,51 @@
-//! Window geometry: persistence of size/position across sessions.
-use std::path::PathBuf;
+//! Window geometry: persistence of size across sessions.
+use std::path::Path;
 
 use adw::prelude::*;
 use libadwaita as adw;
+use webapps_core::window_geometry::WindowGeometry;
 
-/// Load window geometry from JSON config. Silently uses defaults on missing/invalid file.
-pub(super) fn load_geometry(window: &adw::ApplicationWindow, config_path: &PathBuf) {
-    let data = match std::fs::read_to_string(config_path) {
-        Ok(d) => d,
-        Err(_) => return, // no config yet → use defaults
+const DEFAULT_WIDTH: i32 = 1024;
+const DEFAULT_HEIGHT: i32 = 720;
+const MIN_SAVED: i32 = 200;
+
+/// Size `window` from the saved geometry; the window keeps its defaults when none
+/// is usable.
+pub(super) fn load_geometry(window: &adw::ApplicationWindow, config_path: &Path) {
+    let Some(saved) = WindowGeometry::load(config_path) else {
+        return;
     };
-    match serde_json::from_str::<serde_json::Value>(&data) {
-        Ok(geo) => {
-            let w = geo.get("width").and_then(|v| v.as_i64()).unwrap_or(1024) as i32;
-            let h = geo.get("height").and_then(|v| v.as_i64()).unwrap_or(720) as i32;
-            window.set_default_size(w, h);
-
-            if geo
-                .get("maximized")
-                .and_then(|v| v.as_bool())
-                .unwrap_or(false)
-            {
-                window.maximize();
-            }
-        }
-        Err(e) => log::warn!("Geometry parse fail: {e}"),
+    window.set_default_size(saved.width, saved.height);
+    if saved.maximized {
+        window.maximize();
     }
 }
 
-/// Save window geometry to JSON config. Skips while in fullscreen.
-pub(super) fn save_geometry(window: &adw::ApplicationWindow, config_path: &PathBuf) {
+/// Save the window geometry. Skips while in fullscreen.
+pub(super) fn save_geometry(window: &adw::ApplicationWindow, config_path: &Path) {
     if window.is_fullscreen() {
         return;
     }
-
-    // use actual allocation → default_size() only returns initial set value
-    let (w, h) = if window.is_maximized() {
-        // when maximized, fall back to default_size (last unmaximized value)
-        let (dw, dh) = window.default_size();
+    // The allocation of a maximized window is the monitor's; default_size()
+    // keeps the last unmaximized size.
+    let (width, height) = if window.is_maximized() {
+        let (width, height) = window.default_size();
         (
-            if dw > 0 { dw } else { 1024 },
-            if dh > 0 { dh } else { 720 },
+            if width > 0 { width } else { DEFAULT_WIDTH },
+            if height > 0 { height } else { DEFAULT_HEIGHT },
         )
     } else {
-        (window.width().max(200), window.height().max(200))
+        (
+            window.width().max(MIN_SAVED),
+            window.height().max(MIN_SAVED),
+        )
     };
-    let geo = serde_json::json!({
-        "width": w,
-        "height": h,
-        "maximized": window.is_maximized(),
-    });
-
-    if let Some(parent) = config_path.parent() {
-        std::fs::create_dir_all(parent).ok();
-    }
-    if let Err(e) = std::fs::write(config_path, geo.to_string()) {
-        log::error!("Failed to save geometry: {e}");
+    let geometry = WindowGeometry {
+        width,
+        height,
+        maximized: window.is_maximized(),
+    };
+    if let Err(error) = geometry.save(config_path) {
+        log::error!("Failed to save geometry: {error:#}");
     }
 }

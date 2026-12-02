@@ -25,8 +25,11 @@ pub(super) struct ViewerSession {
 pub(super) fn build_viewer_session(app_id: &str) -> ViewerSession {
     let data_dir = config::data_dir().join(app_id);
     let cache_dir = config::cache_dir().join(app_id);
-    std::fs::create_dir_all(&data_dir).ok();
-    std::fs::create_dir_all(&cache_dir).ok();
+    for dir in [&data_dir, &cache_dir] {
+        if let Err(e) = std::fs::create_dir_all(dir) {
+            log::error!("Failed to create {}: {e}", dir.display());
+        }
+    }
 
     let mut network_pressure = memory_pressure_settings(NETWORK_PROCESS_MEMORY_LIMIT_MB);
     webkit::NetworkSession::set_memory_pressure_settings(&mut network_pressure);

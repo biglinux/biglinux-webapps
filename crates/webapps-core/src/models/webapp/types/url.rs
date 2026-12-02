@@ -21,6 +21,8 @@ impl std::error::Error for UrlValidationError {}
 pub struct WebAppUrl(String);
 
 impl WebAppUrl {
+    /// # Errors
+    /// Returns the [`UrlValidationError`] that names why `raw` is refused.
     pub fn parse(raw: &str) -> Result<Self, UrlValidationError> {
         let trimmed = raw.trim();
         if trimmed.is_empty() {

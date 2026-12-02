@@ -55,6 +55,11 @@ pub struct SiteInfo {
     pub cache: Option<tempfile::TempDir>,
 }
 
+/// Fetches the page title and its icon candidates, ranked, within a 20 s budget.
+///
+/// # Errors
+/// Fails when the URL is not http(s), the page request fails or answers outside 2xx,
+/// or the icon cache cannot be created.
 pub fn fetch_site_info(url: &str) -> Result<SiteInfo> {
     let normalized_url = normalize_http_url(url)?;
     let deadline = std::time::Instant::now() + Duration::from_secs(20);
@@ -75,7 +80,7 @@ pub fn fetch_site_info(url: &str) -> Result<SiteInfo> {
     let document = scraper::Html::parse_document(html_text.as_ref());
 
     let base_url = document
-        .select(&scraper::Selector::parse("base[href]").expect("static selector"))
+        .select(&html::BASE_HREF)
         .next()
         .and_then(|element| element.value().attr("href"))
         .and_then(|href| parsed.join(href).ok())

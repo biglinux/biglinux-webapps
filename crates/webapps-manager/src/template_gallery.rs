@@ -29,8 +29,9 @@ pub fn show(parent: &impl IsA<gtk::Widget>, on_selected: impl FnOnce(String) + '
 
     let dialog = adw::Dialog::builder()
         .title(gettext("Choose a Template"))
+        .content_width(600)
+        .content_height(500)
         .build();
-    crate::geometry::bind_adw_dialog(&dialog, "template-gallery.json", 600, 500);
 
     let toolbar = adw::ToolbarView::new();
     let header = adw::HeaderBar::new();
@@ -60,16 +61,15 @@ pub fn show(parent: &impl IsA<gtk::Widget>, on_selected: impl FnOnce(String) + '
     populate_all(&main_box, registry, &callback, &dialog);
 
     {
-        let mb = main_box.clone();
         let cb = callback.clone();
         let d = dialog.clone();
         search_entry.connect_search_changed(move |entry| {
             let query = entry.text().to_string();
-            clear_box(&mb);
+            clear_box(&main_box);
             if query.is_empty() {
-                populate_all(&mb, registry, &cb, &d);
+                populate_all(&main_box, registry, &cb, &d);
             } else {
-                populate_search(&mb, registry, &query, &cb, &d);
+                populate_search(&main_box, registry, &query, &cb, &d);
             }
         });
     }

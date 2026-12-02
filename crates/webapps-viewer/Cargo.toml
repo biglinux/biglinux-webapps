@@ -32,3 +32,6 @@ relm4 = { version = "0.11", features = ["libadwaita"] }
 
 [dev-dependencies]
 tempfile.workspace = true
+
+[lints]
+workspace = true

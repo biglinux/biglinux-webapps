@@ -62,21 +62,6 @@ pub struct BrowserCollection {
 }
 
 impl BrowserCollection {
-    pub fn load_from_json(json_data: &[serde_json::Value]) -> Self {
-        let browsers: Vec<Browser> = json_data
-            .iter()
-            .filter_map(|v| serde_json::from_value(v.clone()).ok())
-            .collect();
-        let default_id = browsers
-            .iter()
-            .find(|b| b.is_default)
-            .map(|b| b.browser_id.clone());
-        Self {
-            browsers,
-            default_id,
-        }
-    }
-
     pub fn set_default(&mut self, browser_id: &str) {
         self.default_id = Some(browser_id.to_string());
         for b in &mut self.browsers {

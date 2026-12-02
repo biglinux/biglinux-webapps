@@ -51,6 +51,8 @@ impl AppCategory {
         }
     }
 
+    /// # Errors
+    /// Fails when the category is empty or holds `;`, the desktop-file list separator.
     pub fn validate(&self) -> Result<()> {
         let value = self.as_str();
         if value.is_empty() {
@@ -125,6 +127,8 @@ impl CategoryList {
         }
     }
 
+    /// # Errors
+    /// Fails on the first category that [`AppCategory::validate`] refuses.
     pub fn validate(&self) -> Result<()> {
         for category in &self.categories {
             category.validate()?;

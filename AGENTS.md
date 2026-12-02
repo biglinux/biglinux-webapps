@@ -80,12 +80,10 @@ biglinux-webapps/        Data tree shipped by every packager
     biglinux-webapps/    browsers.toml
     biglinux/webapps/    bundled browser icons + viewer profile seed
     desktop-directories/ big-webapps.directory, google-apps.directory
-  usr/lib/systemd/user/  biglinux-webapps.service
-  usr/bin/               biglinux-webapps-systemd (session init helper)
   etc/xdg/menus/         KDE/GNOME menu integration
 
-packaging/               One subfolder per distribution channel
-  arch/                  PKGBUILD + biglinux-webapps.install
+pkgbuild/                Arch PKGBUILD + biglinux-webapps.install
+packaging/
   flatpak/               br.com.biglinux.webapps.yml + generate-cargo-sources.sh
 
 flake.nix                Nix flake: package, devShell, apps.default
@@ -109,11 +107,11 @@ scripts/
   new top-level dirs without extending the exclude list.
 
 ### Flatpak (`packaging/flatpak/br.com.biglinux.webapps.yml`)
-- Runtime: `org.gnome.Platform//48` (current Flathub-recommended branch;
-  each GNOME branch supported for ~1 year — bump in lockstep with upstream)
-  plus `org.freedesktop.Sdk.Extension.rust-stable//24.08` for the Rust
-  toolchain. The extension branch must match the Freedesktop base of the
-  GNOME runtime (verify with `flatpak info -m org.gnome.Sdk//<ver>`).
+- Runtime: `org.gnome.Platform//50`, which ships the GTK 4.22 and
+  libadwaita 1.9 the manifests require; bump it in lockstep with the
+  `v4_*`/`v1_*` features in `Cargo.toml`. The Rust toolchain comes from
+  `org.freedesktop.Sdk.Extension.rust-stable` on the SDK's own Freedesktop
+  branch (`flatpak info -m org.gnome.Sdk//<ver>`).
 - Local test: `flatpak-builder --user --install --force-clean build-dir
   packaging/flatpak/br.com.biglinux.webapps.yml`.
 - Flathub submission checklist:
@@ -150,9 +148,9 @@ That wraps:
 cargo fmt --check
 cargo clippy --workspace --all-targets --all-features -- -D warnings
 cargo test --workspace
-shellcheck biglinux-webapps/usr/bin/biglinux-webapps-systemd pkgbuild/PKGBUILD
-shfmt -d   biglinux-webapps/usr/bin/biglinux-webapps-systemd pkgbuild/PKGBUILD
-bash -n    biglinux-webapps/usr/bin/biglinux-webapps-systemd pkgbuild/PKGBUILD
+shellcheck pkgbuild/PKGBUILD
+shfmt -d   pkgbuild/PKGBUILD
+bash -n    pkgbuild/PKGBUILD
 ```
 
 Warnings are failures. If the script is missing a tool, install it; do not
@@ -217,8 +215,9 @@ summary instead of claiming UI success.
   contracts — do not break them casually.
 
 ### Geometry persistence (`geometry`)
-- Window and per-dialog sizes are persisted to JSON under the user cache
-  dir. Binding helpers: `load_geometry`, `save_geometry`, `bind_adw_dialog`.
+- The manager and viewer window sizes are persisted to JSON under the user
+  config dir through `webapps_core::window_geometry`. Dialogs are not
+  persisted: an `AdwDialog` cannot be resized and reports its parent's size.
 
 ### Wayland icon swap (`webapps-exec::wayland`)
 - Chromium-family browsers don't let us set WM_CLASS. Workaround: swap

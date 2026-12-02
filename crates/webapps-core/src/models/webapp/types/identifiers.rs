@@ -21,8 +21,23 @@ impl BrowserId {
         self.0 == Self::VIEWER
     }
 
+    /// The id becomes a path component under the profiles dir and an argument in
+    /// the launcher's `Exec=` line, where KDE hands a line holding `;`, `|` or a
+    /// space to `/bin/sh`.
+    ///
+    /// # Errors
+    /// Fails unless the id is empty, or a single path component of ASCII letters,
+    /// digits, `.`, `_` and `-`.
     pub fn validate(&self) -> Result<()> {
-        validate_optional_single_path_component(&self.0, "browser id")
+        validate_optional_single_path_component(&self.0, "browser id")?;
+        if !self
+            .0
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '-'))
+        {
+            bail!("browser id may hold only ASCII letters, digits, '.', '_' and '-'");
+        }
+        Ok(())
     }
 }
 
@@ -44,6 +59,8 @@ impl DesktopFileName {
         &self.0
     }
 
+    /// # Errors
+    /// Fails unless the name is a single path component ending in `.desktop`.
     pub fn validate(&self) -> Result<()> {
         validate_single_path_component(&self.0, "desktop filename")?;
         if !self.0.ends_with(".desktop") {
@@ -81,6 +98,8 @@ impl ProfileKind {
         matches!(self, Self::Custom(_))
     }
 
+    /// # Errors
+    /// Fails when a custom profile name is not a single path component.
     pub fn validate(&self) -> Result<()> {
         match self {
             Self::Default | Self::Browser => Ok(()),

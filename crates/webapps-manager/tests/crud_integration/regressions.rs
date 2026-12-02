@@ -44,7 +44,7 @@ fn editing_legacy_flatpak_entries_keeps_launchers_and_profiles() {
             b"existing session"
         );
         let desktop = fs::read_to_string(config::applications_dir().join(filename)).unwrap();
-        assert!(desktop.contains(&format!(" {id} ")));
+        assert!(desktop.contains(&format!(" \"{id}\" ")));
     }
 }
 
@@ -242,12 +242,12 @@ fn failed_migration_restores_desktops_and_remains_retryable() {
     assert_eq!(webapps_manager::service::regenerate_app_mode_desktops(), 0);
     assert_eq!(fs::read(&first).unwrap(), b"original desktop bytes");
     assert!(!config::data_dir()
-        .join(".desktop-wmclass-aligned-v3")
+        .join(".desktop-wmclass-aligned-v4")
         .exists());
     fs::remove_dir(&second).unwrap();
     assert_eq!(webapps_manager::service::regenerate_app_mode_desktops(), 2);
     assert!(config::data_dir()
-        .join(".desktop-wmclass-aligned-v3")
+        .join(".desktop-wmclass-aligned-v4")
         .is_file());
     assert_eq!(webapps_manager::service::regenerate_app_mode_desktops(), 0);
 }
@@ -354,4 +354,98 @@ fn desktop_launch_preserves_profile_spaces_and_literal_url_percentages() {
     assert!(arguments
         .lines()
         .any(|arg| arg == "--app=https://example.com/a%20b?q=%25"));
+}
+
+#[test]
+#[serial]
+fn deleting_icons_host_keeps_icon_store() {
+    let _sandbox = XdgSandbox::new();
+    let icon_source = config::data_dir().join("source.png");
+    fs::create_dir_all(config::data_dir()).unwrap();
+    fs::write(&icon_source, b"\x89PNG\r\n").unwrap();
+    let mut kept = make_app("Kept", "https://example.com/kept");
+    kept.app_icon = icon_source.to_string_lossy().into_owned();
+    webapps_manager::service::create_webapp(&kept).unwrap();
+    let favicon_cache = config::cache_dir().join("favicons");
+    fs::create_dir_all(&favicon_cache).unwrap();
+
+    webapps_manager::service::create_webapp(&make_app("Icons", "http://icons/")).unwrap();
+    let doomed = webapps_manager::service::load_webapps()
+        .webapps
+        .into_iter()
+        .find(|app| app.app_name == "Icons")
+        .unwrap();
+    webapps_manager::service::delete_webapp(&doomed, false).unwrap();
+
+    let saved = webapps_manager::service::load_webapps();
+    assert!(std::path::Path::new(&saved.webapps[0].app_icon).is_file());
+    assert!(favicon_cache.is_dir());
+}
+
+/// Guards: security refusal: an imported browser id never reaches Exec= as shell syntax.
+#[test]
+#[serial]
+fn shell_syntax_browser_id_refused() {
+    let _sandbox = XdgSandbox::new();
+    let mut app = make_browser_app("Injected", "https://example.com/");
+    app.browser = "brave;touch pwned;".into();
+    app.app_file.clear();
+    assert!(webapps_manager::service::create_webapp(&app).is_err());
+    assert!(webapps_manager::service::load_webapps().webapps.is_empty());
+    let launchers = fs::read_dir(config::applications_dir())
+        .map(|entries| entries.count())
+        .unwrap_or(0);
+    assert_eq!(launchers, 0);
+}
+
+#[test]
+#[serial]
+fn url_edit_keeps_default_profile() {
+    let _sandbox = XdgSandbox::new();
+    // Closed local ports: the redirect lookup fails fast and keeps the URL.
+    let mut app = make_browser_app("Chat", "http://127.0.0.1:9/chat");
+    app.app_file.clear();
+    webapps_manager::service::create_webapp(&app).unwrap();
+    let saved = webapps_manager::service::load_webapps().webapps.remove(0);
+    let profile = |file: &str| {
+        config::profiles_dir()
+            .join("brave")
+            .join(file.trim_end_matches(".desktop"))
+    };
+    fs::create_dir_all(profile(&saved.app_file)).unwrap();
+    fs::write(profile(&saved.app_file).join("Cookies"), b"session").unwrap();
+
+    let mut edited = saved.clone();
+    edited.app_url = "http://127.0.0.1:9/chat/v2".into();
+    webapps_manager::service::update_webapp(&edited).unwrap();
+
+    let renamed = webapps_manager::service::load_webapps().webapps.remove(0);
+    assert_ne!(renamed.app_file, saved.app_file);
+    assert_eq!(
+        fs::read(profile(&renamed.app_file).join("Cookies")).unwrap(),
+        b"session"
+    );
+    assert!(!profile(&saved.app_file).exists());
+}
+
+#[test]
+#[serial]
+fn export_survives_missing_icon() {
+    let _sandbox = XdgSandbox::new();
+    let source = config::data_dir().join("source.png");
+    fs::create_dir_all(config::data_dir()).unwrap();
+    fs::write(&source, b"icon").unwrap();
+    let mut app = make_app("Lost", "https://example.com/lost");
+    app.app_icon = source.to_string_lossy().into_owned();
+    webapps_manager::service::create_webapp(&app).unwrap();
+    let saved = webapps_manager::service::load_webapps().webapps.remove(0);
+    fs::remove_file(&saved.app_icon).unwrap();
+
+    let archive = config::cache_dir().join("backup.zip");
+    webapps_manager::service::export_webapps(&archive).unwrap();
+    webapps_manager::service::delete_all_webapps().unwrap();
+    assert_eq!(
+        webapps_manager::service::import_webapps(&archive).unwrap(),
+        (1, 0)
+    );
 }

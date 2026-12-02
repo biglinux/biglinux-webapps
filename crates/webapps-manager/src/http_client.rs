@@ -38,6 +38,8 @@ impl RequestHeaders {
     }
 }
 
+/// # Errors
+/// Fails when the request cannot be sent or the body exceeds `max_bytes`.
 pub fn http_get_bytes_capped(
     url: &str,
     headers: &RequestHeaders,
@@ -53,6 +55,8 @@ pub fn http_get_bytes_capped(
     read_capped(response, max_bytes)
 }
 
+/// # Errors
+/// Fails when a header is invalid or the request cannot be sent.
 pub fn http_get_stream_with_extra_headers(
     url: &str,
     headers: &RequestHeaders,
@@ -121,4 +125,26 @@ fn read_capped(mut response: Response, max_bytes: u64) -> Result<ByteResponse> {
         content_type,
         bytes,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::test_server::{ok_response, serve};
+
+    /// Guards: hostile input: the only bound on page, manifest and icon bodies.
+    #[test]
+    fn body_over_cap_refused() {
+        let url = serve(ok_response("text/plain", &[b'x'; 101]));
+        let fetch = |max| {
+            http_get_bytes_capped(
+                &url,
+                &RequestHeaders::browser(),
+                max,
+                Duration::from_secs(5),
+            )
+        };
+        assert!(fetch(100).is_err());
+        assert_eq!(fetch(101).unwrap().bytes.len(), 101);
+    }
 }
