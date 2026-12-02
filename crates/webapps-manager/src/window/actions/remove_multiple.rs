@@ -209,13 +209,12 @@ fn confirm_and_delete(context: &WindowContext, to_delete: Vec<WebApp>, parent: a
         true,
     );
 
-    let context_cb = context.clone();
+    let context_done = context.clone();
     confirm.choose(move |response| {
         if response != "delete" {
             return;
         }
-        let apps = to_delete.clone();
-        let context_done = context_cb.clone();
+        let apps = to_delete;
         let parent_close = parent;
         ui_async::run_with_result(
             move || {

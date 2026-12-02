@@ -24,7 +24,7 @@ pub(super) fn install_shortcuts(
             move || add_btn.emit_clicked()
         ),
     );
-    // Add stays off until a browser is detected; the action follows it, so the
+    // Add stays off until browser detection finishes; the action follows it, so the
     // empty list's Add button and Ctrl+N are off too.
     add_btn
         .bind_property("sensitive", &add_action, "enabled")
