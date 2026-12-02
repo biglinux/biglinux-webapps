@@ -369,13 +369,15 @@ fn deleting_icons_host_keeps_icon_store() {
     let favicon_cache = config::cache_dir().join("favicons");
     fs::create_dir_all(&favicon_cache).unwrap();
 
-    webapps_manager::service::create_webapp(&make_app("Icons", "http://icons/")).unwrap();
-    let doomed = webapps_manager::service::load_webapps()
-        .webapps
-        .into_iter()
-        .find(|app| app.app_name == "Icons")
-        .unwrap();
-    webapps_manager::service::delete_webapp(&doomed, false).unwrap();
+    for (name, url) in [("Icons", "http://icons/"), ("Favicons", "http://favicons/")] {
+        webapps_manager::service::create_webapp(&make_app(name, url)).unwrap();
+        let doomed = webapps_manager::service::load_webapps()
+            .webapps
+            .into_iter()
+            .find(|app| app.app_name == name)
+            .unwrap();
+        webapps_manager::service::delete_webapp(&doomed, false).unwrap();
+    }
 
     let saved = webapps_manager::service::load_webapps();
     assert!(std::path::Path::new(&saved.webapps[0].app_icon).is_file());

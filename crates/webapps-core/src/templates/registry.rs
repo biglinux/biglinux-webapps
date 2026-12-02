@@ -103,25 +103,11 @@ impl TemplateRegistry {
 
     /// Find the template whose domain best describes `url`.
     ///
-    /// Matching is on the parsed **host**, not on the URL string, and the most
-    /// specific domain wins. The previous implementation did
-    /// `url.contains(template_domain)` over `HashMap::values()`, which was wrong
-    /// twice over:
-    ///
-    ///  * **Substring false positives.** `"https://www.netflix.com"` contains
-    ///    `"x.com"` (inside "netfli**x.com**"), so the DRM-free Twitter/X
-    ///    template matched Netflix.
-    ///  * **Non-deterministic order.** `music.youtube.com` matches both the
-    ///    `youtube-music` domain and the plain `youtube.com` one, and
-    ///    `HashMap` iteration order varies per process, so `find` returned
-    ///    either one at random.
-    ///
-    /// Together those made [`Self::requires_drm`] flaky: the internal-browser
-    /// block for DRM sites fired on some launches and not others, letting the
-    /// user create a WebKit-backed Netflix webapp that plays no video. Ranking by
-    /// domain length makes `music.youtube.com` beat `youtube.com`, and the
-    /// `template_id` tiebreak keeps the outcome stable across processes for the
-    /// four templates that legitimately share `office.com`.
+    /// Matching is on the parsed **host**, never a substring of the URL
+    /// (`netflix.com` contains `x.com`), and the longest matching domain wins,
+    /// with `template_id` breaking ties, so `music.youtube.com` beats
+    /// `youtube.com` in every process. [`Self::requires_drm`] relies on this to
+    /// keep DRM sites out of the internal browser.
     pub fn match_url(&self, url: &str) -> Option<&WebAppTemplate> {
         let host = host_of(url)?;
         self.templates
@@ -152,7 +138,7 @@ impl TemplateRegistry {
             .collect()
     }
 
-    /// Check if a webapp needs DRM — match by template_id or URL domain.
+    /// Check if a webapp needs DRM; match by template_id or URL domain.
     ///
     /// When the host matches no template exactly, fall back to comparing
     /// registrable domains against the DRM-requiring templates only. Several DRM
@@ -204,7 +190,7 @@ fn host_matches_domain(host: &str, domain: &str) -> bool {
     host == domain || host.ends_with(&format!(".{domain}"))
 }
 
-/// Last two labels of a host — an approximation of the registrable domain.
+/// Last two labels of a host; an approximation of the registrable domain.
 ///
 /// Not a Public Suffix List lookup, so a multi-label suffix like `co.uk` would
 /// collapse to `co.uk`. That is acceptable because this is only consulted to
@@ -221,7 +207,7 @@ fn registrable_domain(host: &str) -> Option<String> {
 /// Build registry with all bundled templates.
 ///
 /// Cheap callers (UI handlers fired on every dialog open) should use
-/// [`default_registry`] instead — this function rebuilds the registry from
+/// [`default_registry`] instead; this function rebuilds the registry from
 /// scratch each call and the templates are immutable.
 pub fn build_default_registry() -> TemplateRegistry {
     let mut reg = TemplateRegistry::default();
@@ -420,8 +406,7 @@ mod tests {
 
     #[test]
     fn match_url_does_not_substring_match_across_domains() {
-        // Regression pin: `"https://www.netflix.com".contains("x.com")` is true,
-        // so the DRM-free X template used to match Netflix.
+        // `"https://www.netflix.com".contains("x.com")` is true.
         let mut reg = TemplateRegistry::default();
         reg.register(sample_template("twitter", "X", "https://x.com", "Social"));
         reg.register(drm_template("netflix", "https://www.netflix.com"));

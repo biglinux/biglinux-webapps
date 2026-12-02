@@ -184,9 +184,10 @@ pub(super) fn handle_delete(context: WindowContext, app: &WebApp) {
     );
 
     let delete_profile = Rc::new(RefCell::new(false));
-    let has_profile = app.has_custom_profile();
-    let owns_profile = !service::profile_shared(app);
-    if has_profile && owns_profile {
+    // Only a browser-mode webapp keeps a named profile it can leave behind; an
+    // app-mode webapp's viewer data always goes with it.
+    let has_profile = app.app_mode == AppMode::Browser && app.has_custom_profile();
+    if has_profile && !service::profile_shared(app) {
         let check = gtk::CheckButton::with_label(&gettext("Also delete configuration folder"));
         let delete_profile_ref = delete_profile.clone();
         check.connect_toggled(move |button| {

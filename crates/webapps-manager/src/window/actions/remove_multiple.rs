@@ -2,7 +2,7 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use adw::prelude::*;
-use gettextrs::gettext;
+use gettextrs::{gettext, ngettext};
 use gtk4 as gtk;
 use libadwaita as adw;
 
@@ -96,9 +96,14 @@ fn open_dialog(context: &WindowContext) {
         selected.borrow_mut().push((app.clone(), check));
     }
 
+    // The checks, Select all and `selected` refer to each other; one strong
+    // direction only, or the closed dialog is never freed.
     {
-        let selected = selected.clone();
+        let selected = Rc::downgrade(&selected);
         select_all.connect_toggled(move |button| {
+            let Some(selected) = selected.upgrade() else {
+                return;
+            };
             let active = button.is_active();
             for (_, check) in selected.borrow().iter() {
                 if check.is_active() != active {
@@ -110,9 +115,14 @@ fn open_dialog(context: &WindowContext) {
 
     {
         for (_, check) in selected.borrow().iter() {
-            let select_all_ref = select_all.clone();
-            let selected = selected.clone();
+            let select_all_ref = select_all.downgrade();
+            let selected = Rc::downgrade(&selected);
             check.connect_toggled(move |_| {
+                let (Some(select_all_ref), Some(selected)) =
+                    (select_all_ref.upgrade(), selected.upgrade())
+                else {
+                    return;
+                };
                 let all_on = selected.borrow().iter().all(|(_, c)| c.is_active());
                 let any_on = selected.borrow().iter().any(|(_, c)| c.is_active());
                 select_all_ref.set_inconsistent(any_on && !all_on);
@@ -139,16 +149,21 @@ fn open_dialog(context: &WindowContext) {
     remove_btn.add_css_class("destructive-action");
 
     {
-        let d = dialog.clone();
+        let d = dialog.downgrade();
         cancel_btn.connect_clicked(move |_| {
-            d.close();
+            if let Some(d) = d.upgrade() {
+                d.close();
+            }
         });
     }
 
     {
-        let d = dialog.clone();
+        let d = dialog.downgrade();
         let context = context.clone();
         remove_btn.connect_clicked(move |_| {
+            let Some(d) = d.upgrade() else {
+                return;
+            };
             let to_delete: Vec<WebApp> = selected
                 .borrow()
                 .iter()
@@ -161,7 +176,7 @@ fn open_dialog(context: &WindowContext) {
                 return;
             }
 
-            confirm_and_delete(&context, to_delete, d.clone());
+            confirm_and_delete(&context, to_delete, d);
         });
     }
 
@@ -177,10 +192,12 @@ fn open_dialog(context: &WindowContext) {
 fn confirm_and_delete(context: &WindowContext, to_delete: Vec<WebApp>, parent: adw::Dialog) {
     let count = to_delete.len();
     let heading = gettext("Remove Selected WebApps?");
-    let body_template = gettext(
+    let body = ngettext(
+        "This will remove {count} WebApp and its desktop entry. This cannot be undone.",
         "This will remove {count} WebApps and their desktop entries. This cannot be undone.",
-    );
-    let body = body_template.replace("{count}", &count.to_string());
+        u32::try_from(count).unwrap_or(u32::MAX),
+    )
+    .replace("{count}", &count.to_string());
 
     let confirm = dialogs::confirm_dialog(
         &heading,
@@ -217,11 +234,27 @@ fn confirm_and_delete(context: &WindowContext, to_delete: Vec<WebApp>, parent: a
             move |(succeeded, failed)| {
                 list::refresh_and_render(&context_done);
                 let message = if failed == 0 {
-                    gettext("{count} WebApps removed").replace("{count}", &succeeded.to_string())
+                    ngettext(
+                        "{count} WebApp removed",
+                        "{count} WebApps removed",
+                        u32::try_from(succeeded).unwrap_or(u32::MAX),
+                    )
+                    .replace("{count}", &succeeded.to_string())
                 } else {
-                    gettext("{ok} removed, {fail} failed")
-                        .replace("{ok}", &succeeded.to_string())
-                        .replace("{fail}", &failed.to_string())
+                    let plural = |count: usize| u32::try_from(count).unwrap_or(u32::MAX);
+                    let removed = ngettext(
+                        "{count} WebApp removed",
+                        "{count} WebApps removed",
+                        plural(succeeded),
+                    )
+                    .replace("{count}", &succeeded.to_string());
+                    let failed_text = ngettext(
+                        "{count} could not be removed",
+                        "{count} could not be removed",
+                        plural(failed),
+                    )
+                    .replace("{count}", &failed.to_string());
+                    format!("{removed}. {failed_text}.")
                 };
                 context_done.show_toast(&message);
                 parent_close.close();

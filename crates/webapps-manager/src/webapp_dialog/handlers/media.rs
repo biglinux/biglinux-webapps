@@ -13,10 +13,12 @@ use super::super::tasks;
 use super::super::ui::DialogWidgets;
 
 pub(crate) fn setup_detection_handler(widgets: &DialogWidgets, webapp_cell: Rc<RefCell<WebApp>>) {
-    let name_row = widgets.name_row.clone();
-    let favicon_flow = widgets.favicon_flow.clone();
-    let icon_preview = widgets.icon_preview.clone();
-    let spinner_box = widgets.spinner_box.clone();
+    // Handlers hold sibling widgets weakly: two rows whose handlers hold each
+    // other would never be freed.
+    let name_row = widgets.name_row.downgrade();
+    let favicon_flow = widgets.favicon_flow.downgrade();
+    let icon_preview = widgets.icon_preview.downgrade();
+    let spinner_box = widgets.spinner_box.downgrade();
     let caches = Rc::new(RefCell::new(Vec::new()));
     let closed_caches = caches.clone();
     widgets
@@ -27,22 +29,40 @@ pub(crate) fn setup_detection_handler(widgets: &DialogWidgets, webapp_cell: Rc<R
     widgets
         .dialog
         .connect_closed(move |_| closed.set(closed.get().wrapping_add(1)));
-    let save_on_change = widgets.save_button.clone();
-    let save_button = widgets.save_button.clone();
+    let save_on_change = widgets.save_button.downgrade();
+    let save_button = widgets.save_button.downgrade();
     let changed = generation.clone();
     let spinner_on_change = spinner_box.clone();
     widgets.url_row.connect_changed(move |_| {
         changed.set(changed.get().wrapping_add(1));
-        spinner_on_change.set_visible(false);
-        save_on_change.set_sensitive(true);
+        if let (Some(spinner), Some(save)) = (spinner_on_change.upgrade(), save_on_change.upgrade())
+        {
+            spinner.set_visible(false);
+            save.set_sensitive(true);
+        }
     });
     widgets.detect_button.connect_clicked(move |_| {
+        let (
+            Some(name_row),
+            Some(favicon_flow),
+            Some(icon_preview),
+            Some(spinner_box),
+            Some(save_button),
+        ) = (
+            name_row.upgrade(),
+            favicon_flow.upgrade(),
+            icon_preview.upgrade(),
+            spinner_box.upgrade(),
+            save_button.upgrade(),
+        )
+        else {
+            return;
+        };
         let url = webapp_cell.borrow().app_url.clone();
         if url.is_empty() {
             return;
         }
 
-        let save_button = save_button.clone();
         save_button.set_sensitive(false);
         let caches = caches.clone();
         let request = generation.get().wrapping_add(1);
@@ -55,20 +75,23 @@ pub(crate) fn setup_detection_handler(widgets: &DialogWidgets, webapp_cell: Rc<R
         }
         favicon_flow.set_visible(false);
         spinner_box.set_visible(true);
-        let name_row = name_row.clone();
-        let favicon_flow = favicon_flow.clone();
-        let icon_preview = icon_preview.clone();
-        let spinner_box = spinner_box.clone();
         let webapp_cell = webapp_cell.clone();
         tasks::detect_site_info(url, move |info| {
             if generation.get() != request {
                 return;
             }
+            spinner_box.set_visible(false);
+            save_button.set_sensitive(true);
+            let Some(info) = info else {
+                show_detection_message(
+                    &favicon_flow,
+                    &gettext("Could not reach the site to detect its name and icon."),
+                );
+                return;
+            };
             if let Some(cache) = info.cache {
                 caches.borrow_mut().push(cache);
             }
-            spinner_box.set_visible(false);
-            save_button.set_sensitive(true);
             if original_name.is_empty()
                 && webapp_cell.borrow().app_name.is_empty()
                 && !info.title.is_empty()
@@ -117,15 +140,20 @@ pub(crate) fn setup_detection_handler(widgets: &DialogWidgets, webapp_cell: Rc<R
                     webapp_cell.borrow_mut().app_icon_url = path;
                 }
             } else {
-                let label = gtk::Label::new(Some(&gettext(
-                    "No icon with sufficient quality found (minimum 64 × 64 px).",
-                )));
-                label.set_wrap(true);
-                favicon_flow.append(&label);
-                favicon_flow.set_visible(true);
+                show_detection_message(
+                    &favicon_flow,
+                    &gettext("No icon with sufficient quality found (minimum 64 × 64 px)."),
+                );
             }
         });
     });
+}
+
+fn show_detection_message(favicon_flow: &gtk::FlowBox, message: &str) {
+    let label = gtk::Label::new(Some(message));
+    label.set_wrap(true);
+    favicon_flow.append(&label);
+    favicon_flow.set_visible(true);
 }
 
 pub(crate) fn setup_favicon_picker(widgets: &DialogWidgets, webapp_cell: Rc<RefCell<WebApp>>) {
@@ -146,8 +174,11 @@ pub(crate) fn setup_favicon_picker(widgets: &DialogWidgets, webapp_cell: Rc<RefC
 
 pub(crate) fn setup_icon_picker(widgets: &DialogWidgets, webapp_cell: Rc<RefCell<WebApp>>) {
     let icon_preview = widgets.icon_preview.clone();
-    let webapp_dialog = widgets.dialog.clone();
+    let webapp_dialog = widgets.dialog.downgrade();
     widgets.icon_button.connect_clicked(move |_| {
+        let Some(webapp_dialog) = webapp_dialog.upgrade() else {
+            return;
+        };
         let icon_preview = icon_preview.clone();
         let webapp_cell = webapp_cell.clone();
         // FileDialog needs a top-level GtkWindow; AdwDialog is not one, so

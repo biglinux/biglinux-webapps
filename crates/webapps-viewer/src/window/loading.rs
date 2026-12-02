@@ -45,11 +45,20 @@ pub(super) fn build_loading_overlay(webview: &webkit::WebView) -> gtk::Overlay {
     spinner.set_valign(gtk::Align::Center);
     spinner.start();
 
+    // Later navigations keep the page on screen; this bar shows they progress.
+    let progress = gtk::ProgressBar::new();
+    progress.add_css_class("osd");
+    progress.set_valign(gtk::Align::Start);
+    progress.set_can_target(false);
+    progress.set_visible(false);
+
     overlay.add_overlay(&veil);
     overlay.add_overlay(&spinner);
+    overlay.add_overlay(&progress);
 
     let generation = Rc::new(Cell::new(0_u64));
     connect_loading_state(webview, &veil, &spinner, &generation);
+    connect_navigation_progress(webview, &progress);
     sync_initial_state(webview, &veil, &spinner, &generation);
 
     overlay
@@ -61,6 +70,9 @@ fn connect_loading_state(
     spinner: &gtk::Spinner,
     generation: &Rc<Cell<u64>>,
 ) {
+    // The veil covers only the first load, before any page is on screen; a
+    // later navigation keeps the current page visible, as a browser does.
+    let first_page_shown = Rc::new(Cell::new(false));
     webview.connect_load_changed(clone!(
         #[weak]
         veil,
@@ -69,10 +81,15 @@ fn connect_loading_state(
         #[strong]
         generation,
         move |_, event| match event {
-            webkit::LoadEvent::Started | webkit::LoadEvent::Redirected => {
+            webkit::LoadEvent::Started | webkit::LoadEvent::Redirected
+                if !first_page_shown.get() =>
+            {
                 show_loading(&veil, &spinner, &generation);
             }
-            webkit::LoadEvent::Committed => schedule_hide(&veil, &spinner, &generation),
+            webkit::LoadEvent::Committed => {
+                first_page_shown.set(true);
+                schedule_hide(&veil, &spinner, &generation);
+            }
             webkit::LoadEvent::Finished => {
                 hide_loading(&veil, &spinner);
             }
@@ -107,6 +124,26 @@ fn connect_loading_state(
             if wv.estimated_load_progress() >= 0.35 {
                 schedule_hide(&veil, &spinner, &generation);
             }
+        }
+    ));
+}
+
+fn connect_navigation_progress(webview: &webkit::WebView, progress: &gtk::ProgressBar) {
+    webview.connect_estimated_load_progress_notify(clone!(
+        #[weak]
+        progress,
+        move |webview| {
+            let fraction = webview.estimated_load_progress();
+            progress.set_fraction(fraction);
+            progress.set_visible(webview.is_loading() && fraction < 1.0);
+        }
+    ));
+    webview.connect_is_loading_notify(clone!(
+        #[weak]
+        progress,
+        move |webview| {
+            progress.set_fraction(webview.estimated_load_progress());
+            progress.set_visible(webview.is_loading());
         }
     ));
 }

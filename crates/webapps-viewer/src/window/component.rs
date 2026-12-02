@@ -75,7 +75,9 @@ impl Component for ViewerWindow {
         let viewer_session = session::build_viewer_session(&app_id);
         let chrome = chrome::build_chrome(&root, &name, &url, &viewer_session.webview);
 
-        if !icon.is_empty() {
+        // GTK takes only a theme name here; a file icon comes from the
+        // launcher's Icon= through the application id.
+        if !icon.is_empty() && !icon.contains('/') {
             gtk::Window::set_default_icon_name(&icon);
         }
 
@@ -128,7 +130,12 @@ impl Component for ViewerWindow {
             }
         ));
 
-        navigation::setup_fullscreen_reveal(&root, &is_fullscreen, auto_hide_headerbar);
+        navigation::setup_fullscreen_reveal(
+            &root,
+            &is_fullscreen,
+            auto_hide_headerbar,
+            &chrome.url_bar,
+        );
         if auto_hide_headerbar {
             root.set_reveal_top_bars(false);
         }

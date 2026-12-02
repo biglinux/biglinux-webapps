@@ -120,6 +120,16 @@ fn remember_deny(path: &Path, scoped: String) {
 mod tests {
     use super::*;
     #[test]
+    fn deny_keeps_damaged_file() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("permissions.json");
+        let damaged = b"{\"https://a.example|camera\": fal";
+        std::fs::write(&path, damaged).unwrap();
+        remember_deny(&path, "https://a.example|microphone".into());
+        assert_eq!(std::fs::read(&path).unwrap(), damaged);
+    }
+
+    #[test]
     fn answer_applies_to_prompted_page_only() {
         let page = "https://a.example/call";
         assert_eq!(settle(Some(true), page, Some(page)), Settlement::Allow);

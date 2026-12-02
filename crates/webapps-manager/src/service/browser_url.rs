@@ -6,7 +6,7 @@
 //! currently showing, not the one passed to `--app`. Sites like Spotify
 //! redirect `https://open.spotify.com/` to `https://open.spotify.com/intl-pt/`
 //! based on `Accept-Language`, so the launched window's app_id picks up
-//! `_intl-pt_` and stops matching our `.desktop` basename — GNOME Shell then
+//! `_intl-pt_` and stops matching our `.desktop` basename; GNOME Shell then
 //! falls back to the host browser's icon. We pre-follow the redirect here
 //! using the same locale Brave will use so the stored `app_url` already
 //! reflects the post-redirect destination.
@@ -21,7 +21,7 @@ static RESOLVED_URLS: OnceLock<Mutex<HashMap<String, String>>> = OnceLock::new()
 
 /// Resolve `url` to its post-redirect destination using the system locale's
 /// `Accept-Language`. Returns the original `url` on any error (network down,
-/// timeout, server refusing the request) — callers must tolerate that.
+/// timeout, server refusing the request); callers must tolerate that.
 pub fn resolve_browser_url(url: &str) -> String {
     if !is_redirectable_url(url) {
         return url.to_string();
@@ -52,7 +52,7 @@ fn resolve_browser_url_uncached(url: &str, accept_language: &str) -> String {
         Duration::from_secs(5),
     ) {
         Ok(response) => {
-            let resolved = same_origin_redirect(url, &response.final_url);
+            let resolved = same_site_redirect(url, &response.final_url);
             if resolved != url {
                 log::info!("Resolved {url} → {resolved}");
             }
@@ -65,15 +65,29 @@ fn resolve_browser_url_uncached(url: &str, accept_language: &str) -> String {
     }
 }
 
-/// The redirect target when it stays on `url`'s origin (a locale path such as
-/// Spotify's `/intl-pt/`), else `url`. A session-less request is sent to a login
+/// The redirect target when it stays on `url`'s site: the same host up to a
+/// leading `www.`, reached over the same scheme or upgraded from http to https
+/// (a locale path such as Spotify's `/intl-pt/`, or `youtube.com` to
+/// `www.youtube.com`); else `url`. A session-less request is sent to a login
 /// page on another host (every Google app lands on `accounts.google.com`), and
 /// the browser leaves it once signed in, so that target names no launcher.
-fn same_origin_redirect(url: &str, final_url: &str) -> String {
-    let origin = |raw: &str| url::Url::parse(raw).ok().map(|parsed| parsed.origin());
-    match (origin(url), origin(final_url)) {
-        (Some(requested), Some(reached)) if requested == reached => final_url.to_string(),
-        _ => url.to_string(),
+fn same_site_redirect(url: &str, final_url: &str) -> String {
+    let (Ok(requested), Ok(reached)) = (url::Url::parse(url), url::Url::parse(final_url)) else {
+        return url.to_string();
+    };
+    let site = |parsed: &url::Url| {
+        parsed
+            .host_str()
+            .map(|host| host.trim_start_matches("www.").to_ascii_lowercase())
+    };
+    let scheme_kept = requested.scheme() == reached.scheme()
+        || (requested.scheme() == "http" && reached.scheme() == "https");
+    let port_kept = requested.port() == reached.port();
+    if scheme_kept && port_kept && site(&requested).is_some() && site(&requested) == site(&reached)
+    {
+        final_url.to_string()
+    } else {
+        url.to_string()
     }
 }
 
@@ -106,7 +120,7 @@ fn store_resolved_url(cache_key: String, url: String) {
 
 /// Convert a POSIX `LANG` value (e.g. `pt_BR.UTF-8`) into an `Accept-Language`
 /// header value that mirrors what Chromium sends. An empty string means "no
-/// override" — callers should skip setting the header in that case.
+/// override"; callers should skip setting the header in that case.
 fn derive_accept_language(lang: &str) -> String {
     let base = lang.split('.').next().unwrap_or("").replace('_', "-");
     if base.is_empty() || base.eq_ignore_ascii_case("C") || base.eq_ignore_ascii_case("POSIX") {
@@ -127,7 +141,7 @@ fn derive_accept_language(lang: &str) -> String {
 /// flows: a captured Google OAuth URL such as
 /// `https://accounts.google.com/v3/signin/identifier?continue=…` carries
 /// hundreds of query characters that wrap a row over several lines and break
-/// its layout — the bloat lives entirely in the query, so dropping it yields a
+/// its layout; the bloat lives entirely in the query, so dropping it yields a
 /// stable `accounts.google.com/v3/signin/identifier`. Falls back to the raw
 /// string when the URL has no parseable host. Display-only: the stored launch
 /// URL keeps its full form.
@@ -208,12 +222,18 @@ mod tests {
     #[test]
     fn redirect_kept_only_within_origin() {
         assert_eq!(
-            same_origin_redirect(
+            same_site_redirect(
                 "https://open.spotify.com/",
                 "https://open.spotify.com/intl-pt/"
             ),
             "https://open.spotify.com/intl-pt/"
         );
+        for (requested, reached) in [
+            ("https://youtube.com/", "https://www.youtube.com/"),
+            ("http://example.com/", "https://example.com/"),
+        ] {
+            assert_eq!(same_site_redirect(requested, reached), reached);
+        }
         for login in [
             "https://accounts.google.com/v3/signin/identifier?continue=https://calendar.google.com/calendar/u/0/r",
             "http://calendar.google.com/",
@@ -221,7 +241,7 @@ mod tests {
             "not a url",
         ] {
             assert_eq!(
-                same_origin_redirect("https://calendar.google.com/", login),
+                same_site_redirect("https://calendar.google.com/", login),
                 "https://calendar.google.com/",
                 "{login}"
             );

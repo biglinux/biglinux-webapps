@@ -2,6 +2,7 @@ use glib::clone;
 use gtk4 as gtk;
 use gtk4::gio;
 use libadwaita as adw;
+use libadwaita::prelude::*;
 use webkit6 as webkit;
 use webkit6::prelude::*;
 
@@ -87,28 +88,89 @@ pub(crate) fn connect_new_window_requests(webview: &webkit::WebView) {
         let current = wv.uri().map(|g| g.to_string()).unwrap_or_default();
         if is_same_origin(&current, &uri) {
             wv.load_uri(&uri);
-        } else if is_external_handoff(&uri) {
-            // Cross-origin window.open() / target=_blank goes to the system browser,
-            // so other sites never run inside the webapp's session.
-            if let Err(err) =
-                gio::AppInfo::launch_default_for_uri(&uri, gio::AppLaunchContext::NONE)
-            {
-                log::warn!(
-                    "Failed to open {uri} in default handler: {err}; falling back to internal load"
-                );
-                wv.load_uri(&uri);
-            }
         } else {
-            log::warn!("Refusing to open {uri}: pages may only hand off web and mail links");
+            hand_off(wv, &uri, false);
         }
         None
     });
 }
 
-/// Schemes a page may hand to the desktop's default handler. Any other scheme
-/// would let web content start an arbitrary registered handler without a prompt.
-fn is_external_handoff(uri: &str) -> bool {
-    url::Url::parse(uri).is_ok_and(|url| matches!(url.scheme(), "http" | "https" | "mailto"))
+#[derive(Debug, PartialEq, Eq)]
+enum Handoff {
+    /// Web and mail links go to the system browser or mail client.
+    Open,
+    /// Another app's scheme (tel:, zoommtg:, spotify:) opens only after the
+    /// person confirms, since the page chose it.
+    Ask,
+    /// Local files and script or inline documents never leave the webapp.
+    Refuse,
+}
+
+fn handoff_for(uri: &str) -> Handoff {
+    let Ok(url) = url::Url::parse(uri) else {
+        return Handoff::Refuse;
+    };
+    match url.scheme() {
+        "http" | "https" | "mailto" => Handoff::Open,
+        "file" | "javascript" | "data" | "blob" | "about" | "filesystem" | "view-source" => {
+            Handoff::Refuse
+        }
+        _ => Handoff::Ask,
+    }
+}
+
+/// Opens `uri` outside the webapp: a link a page opened in a new window, or one
+/// the person chose from the context menu (`chosen`), where a local file of a
+/// `file://` webapp may open too after confirmation.
+pub(crate) fn hand_off(webview: &webkit::WebView, uri: &str, chosen: bool) {
+    let handoff = match handoff_for(uri) {
+        Handoff::Refuse if chosen && uri.starts_with("file:") => Handoff::Ask,
+        handoff => handoff,
+    };
+    match handoff {
+        Handoff::Open => launch(webview, uri),
+        Handoff::Ask => {
+            let dialog = crate::platform::dialogs::confirm_dialog_with_cancel_id(
+                &gettextrs::gettext("Open in Another Application?"),
+                uri,
+                "cancel",
+                &gettextrs::gettext("Cancel"),
+                "open",
+                &gettextrs::gettext("Open"),
+                false,
+            );
+            let webview_ref = webview.downgrade();
+            let uri = uri.to_string();
+            dialog.connect_response(Some("open"), move |_, _| {
+                if let Some(webview) = webview_ref.upgrade() {
+                    launch(&webview, &uri);
+                }
+            });
+            dialog.present(Some(webview));
+        }
+        Handoff::Refuse => log::warn!("Refusing to open {uri} outside the webapp"),
+    }
+}
+
+fn launch(webview: &webkit::WebView, uri: &str) {
+    let window = webview.root().and_downcast::<gtk::Window>();
+    let web_link = matches!(handoff_for(uri), Handoff::Open);
+    let webview_ref = webview.downgrade();
+    let target = uri.to_string();
+    gtk::UriLauncher::new(uri).launch(window.as_ref(), None::<&gio::Cancellable>, move |result| {
+        let Err(err) = result else {
+            return;
+        };
+        // A chooser the person closed is an answer, not a missing browser.
+        if err.matches(gtk::DialogError::Dismissed) || err.matches(gio::IOErrorEnum::Cancelled) {
+            return;
+        }
+        log::warn!("Failed to open {target} in its default handler: {err}");
+        // With no system browser, a web link still opens here.
+        if let Some(webview) = webview_ref.upgrade().filter(|_| web_link) {
+            webview.load_uri(&target);
+        }
+    });
 }
 
 fn is_same_origin(current: &str, target: &str) -> bool {
@@ -128,7 +190,7 @@ fn is_same_origin(current: &str, target: &str) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::{is_external_handoff, is_same_origin};
+    use super::{handoff_for, is_same_origin, Handoff};
 
     #[test]
     fn same_host_and_scheme_is_same_origin() {
@@ -163,22 +225,29 @@ mod tests {
     }
 
     #[test]
-    fn handoff_limited_to_web_and_mail() {
+    fn handoff_by_scheme() {
         for uri in [
             "https://other.example/",
             "http://other.example/",
             "mailto:a@b.example",
         ] {
-            assert!(is_external_handoff(uri), "{uri}");
+            assert_eq!(handoff_for(uri), Handoff::Open, "{uri}");
+        }
+        for uri in [
+            "tel:+5511999999999",
+            "zoommtg://zoom.us/join",
+            "ssh://host.example",
+        ] {
+            assert_eq!(handoff_for(uri), Handoff::Ask, "{uri}");
         }
         for uri in [
             "file:///home/user/run.sh",
-            "ssh://host.example",
-            "steam://run/1",
             "javascript:alert(1)",
+            "data:text/html,x",
+            "blob:https://a.example/1",
             "not a uri",
         ] {
-            assert!(!is_external_handoff(uri), "{uri}");
+            assert_eq!(handoff_for(uri), Handoff::Refuse, "{uri}");
         }
     }
 

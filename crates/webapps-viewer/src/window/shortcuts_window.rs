@@ -26,9 +26,9 @@ pub(super) fn present(parent: &adw::ApplicationWindow) {
         &gettext("View"),
         &[
             (gettext("Toggle fullscreen"), "F11"),
-            (gettext("Zoom in"), "Ctrl++"),
-            (gettext("Zoom out"), "Ctrl+-"),
-            (gettext("Reset zoom"), "Ctrl+0"),
+            (gettext("Zoom In"), "Ctrl++"),
+            (gettext("Zoom Out"), "Ctrl+-"),
+            (gettext("Reset Zoom"), "Ctrl+0"),
         ],
     );
 

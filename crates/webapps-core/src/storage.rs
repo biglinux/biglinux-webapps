@@ -36,5 +36,14 @@ fn replace(path: &Path, bytes: &[u8], sync: bool) -> Result<()> {
     staged
         .persist(path)
         .with_context(|| format!("Replace {}", path.display()))?;
+    // The rename lives in the directory; without this a power loss can bring
+    // the old file back. The file is already replaced, so a directory that
+    // refuses the sync (some FUSE and network homes) is only reported: an error
+    // here would roll back a transaction whose registry already changed.
+    if sync {
+        if let Err(error) = fs::File::open(parent).and_then(|dir| dir.sync_all()) {
+            log::warn!("Cannot sync {}: {error}", parent.display());
+        }
+    }
     Ok(())
 }

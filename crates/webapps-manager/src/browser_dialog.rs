@@ -21,8 +21,8 @@ type OnceCallback = Rc<RefCell<Option<Box<dyn FnOnce(BrowserSelection)>>>>;
 ///
 /// The callback fires at most once even if the user double-clicks "OK"
 /// before the modal closes. When `allow_viewer` is false, the Internal
-/// Browser (Built-in Viewer) option is omitted — used for DRM-required
-/// templates where only external browsers can play the content.
+/// Browser is shown disabled with the reason (the site needs DRM). OK stays
+/// insensitive until a browser is selected.
 ///
 /// `current_auto_hide` seeds the Auto-hide switch that is only visible
 /// while Internal Browser is selected.
@@ -60,7 +60,7 @@ pub fn show(
 
     let check_group: Rc<RefCell<Vec<gtk::CheckButton>>> = Rc::new(RefCell::new(Vec::new()));
 
-    // Viewer options group — only holds the auto-hide switch. Visibility
+    // Viewer options group; only holds the auto-hide switch. Visibility
     // tracks the currently selected browser.
     let viewer_options = adw::PreferencesGroup::new();
     viewer_options.set_margin_top(12);
@@ -151,15 +151,28 @@ pub fn show(
     let cancel_btn = gtk::Button::with_label(&gettext("Cancel"));
     let ok_btn = gtk::Button::with_label(&gettext("OK"));
     ok_btn.add_css_class("suggested-action");
+    // No radio is active when the saved browser is not installed or is the
+    // viewer on a DRM site; OK would then return the id unchanged.
+    ok_btn.set_sensitive(check_group.borrow().iter().any(gtk::CheckButton::is_active));
+    for check in check_group.borrow().iter() {
+        let ok = ok_btn.downgrade();
+        check.connect_toggled(move |check| {
+            if let Some(ok) = ok.upgrade().filter(|_| check.is_active()) {
+                ok.set_sensitive(true);
+            }
+        });
+    }
 
     {
-        let d = dialog.clone();
+        let d = dialog.downgrade();
         cancel_btn.connect_clicked(move |_| {
-            d.close();
+            if let Some(d) = d.upgrade() {
+                d.close();
+            }
         });
     }
     {
-        let d = dialog.clone();
+        let d = dialog.downgrade();
         let on_selected_cell: OnceCallback = Rc::new(RefCell::new(Some(Box::new(on_selected))));
         ok_btn.connect_clicked(move |_| {
             let Some(cb) = on_selected_cell.borrow_mut().take() else {
@@ -170,7 +183,9 @@ pub fn show(
                 auto_hide_headerbar: *auto_hide.borrow(),
             };
             cb(selection);
-            let _ = d.close();
+            if let Some(d) = d.upgrade() {
+                d.close();
+            }
         });
     }
     dialog.set_default_widget(Some(&ok_btn));
@@ -188,7 +203,7 @@ pub fn show(
 ///
 /// `enabled` is false for DRM sites: the row is shown but rendered insensitive
 /// with an explanatory subtitle (the WebKit viewer ships no Widevine, so DRM
-/// content cannot play there). Showing it disabled — rather than omitting it —
+/// content cannot play there). Showing it disabled, rather than omitting it,
 /// tells the user the option exists and why it is unavailable.
 fn append_viewer_row(
     listbox: &gtk::ListBox,

@@ -56,7 +56,13 @@ fn main() -> glib::ExitCode {
     let app_id = cli.app_id.clone();
     let auto_hide_headerbar = cli.auto_hide_headerbar;
 
+    // A second launch reaches this process; a second window would open a second
+    // WebKit session on the same cookie jar, so the open window is raised.
     app.connect_activate(move |app| {
+        if let Some(window) = app.active_window() {
+            window.present();
+            return;
+        }
         let win = window::build(app, &url, &name, &icon, &app_id, auto_hide_headerbar);
         win.present();
     });
@@ -73,7 +79,15 @@ fn init_logger() {
 mod tests {
     #[test]
     fn application_ids_pass_glib_validation() {
-        for app_id in ["gmailcom_0a", "9gagcom_0a", "192_168_0_1", "a.b c", ""] {
+        let long = "a".repeat(400);
+        for app_id in [
+            "gmailcom_0a",
+            "9gagcom_0a",
+            "192_168_0_1",
+            "a.b c",
+            "",
+            &long,
+        ] {
             let id = webapps_core::desktop::viewer_application_id(app_id);
             assert!(gio::Application::id_is_valid(&id), "{id}");
         }

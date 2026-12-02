@@ -28,7 +28,7 @@ const WMCLASS_MIGRATION_MARKER: &str = ".desktop-wmclass-aligned-v4";
 ///
 /// Pre-fix browser-mode `.desktop` entries set `StartupWMClass` to a value
 /// (`<browser-prefix>-<url>-Default`) that did not match what Chromium
-/// reports — and `big-webapps-exec` never forwarded `--class` to the browser,
+/// reports; and `big-webapps-exec` never forwarded `--class` to the browser,
 /// so the launched window's WM_CLASS came from the URL alone. The mismatch
 /// caused taskbars to group webapp windows under the host browser's own
 /// `.desktop` entry. This marker records that the one-shot regeneration with
@@ -47,7 +47,7 @@ const ICON_PERSIST_MIGRATION_MARKER: &str = ".desktop-icon-persisted-v1";
 /// Marker for the Browser-mode `.desktop` filename realignment.
 ///
 /// Chromium-family browsers ignore `--class` when picking the xdg-shell
-/// `app_id` on Wayland — they synthesize one from the binary name, host,
+/// `app_id` on Wayland; they synthesize one from the binary name, host,
 /// path, and profile dir (e.g. `brave-open.spotify.com__intl-pt_-Default`).
 /// GNOME Shell's primary window→.desktop lookup matches that `app_id`
 /// against the `.desktop` basename, so pre-fix entries (whose filenames used
@@ -87,7 +87,7 @@ pub fn regenerate_browser_mode_desktops() -> usize {
 }
 
 /// One-shot rename of every Browser-mode `.desktop` so its basename matches
-/// the Wayland `app_id` Chromium synthesizes at launch — without this, GNOME
+/// the Wayland `app_id` Chromium synthesizes at launch; without this, GNOME
 /// Shell can't map the running window to the entry and falls back to the
 /// generic host-browser icon. Returns the number of entries actually renamed.
 pub fn migrate_browser_desktop_filenames() -> usize {
@@ -161,6 +161,7 @@ fn migrate_once(
             )?;
             if app.app_file != updated.app_file && !app.app_file.is_empty() {
                 transaction.remove(&config::applications_dir().join(&app.app_file))?;
+                super::crud::keep_default_profile(&mut transaction, app, &updated)?;
             }
             if mode == Some(AppMode::App) {
                 migrate_viewer_storage(&updated, &snapshot, &mut transaction)?;

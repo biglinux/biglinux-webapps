@@ -168,3 +168,26 @@ fn migration_skips_only_colliding_launcher() {
         0
     );
 }
+
+#[test]
+#[serial]
+fn migration_moves_default_profile() {
+    let _sandbox = XdgSandbox::new();
+    let mut app = make_browser_app("Chat", "http://127.0.0.1:9/app");
+    app.app_file = "a-BigWebApp1.desktop".into();
+    write_registry(&[app]);
+    let old_profile = config::profiles_dir().join("brave/a-BigWebApp1");
+    fs::create_dir_all(&old_profile).unwrap();
+    fs::write(old_profile.join("Cookies"), b"session").unwrap();
+
+    assert_eq!(
+        webapps_manager::service::migrate_browser_desktop_filenames(),
+        1
+    );
+    let renamed = webapps_manager::service::load_webapps().webapps.remove(0);
+    let new_profile = config::profiles_dir()
+        .join("brave")
+        .join(renamed.app_file.trim_end_matches(".desktop"));
+    assert_eq!(fs::read(new_profile.join("Cookies")).unwrap(), b"session");
+    assert!(!old_profile.exists());
+}

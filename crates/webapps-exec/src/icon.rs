@@ -4,7 +4,7 @@
 //! value usable by `XAPP_FORCE_GTKWINDOW_ICON` (Firefox-family launches).
 //! For absolute paths we pass the path through unchanged so XApp picks it up
 //! verbatim; for theme names we pass the name through. The `.desktop` is no
-//! longer rewritten at launch time — the manager owns icon persistence and
+//! longer rewritten at launch time; the manager owns icon persistence and
 //! writes a stable absolute path at save time.
 
 use std::fs;

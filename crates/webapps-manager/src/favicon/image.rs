@@ -1,15 +1,9 @@
 //! Header-level image inspection for downloaded icon candidates.
 //!
-//! Icon *ranking* used to trust the `sizes=""` attribute in the page HTML and
-//! the `sizes` field in `manifest.json`. Both are author-supplied hints and
-//! routinely wrong or absent: a `<link rel="icon">` with no `sizes` scored 0 and
-//! lost to a declared `32x32`, even when the unlabelled asset was a 512 px PNG.
-//! The result was a blurry launcher icon whenever the honest high-res asset
-//! happened to be the undeclared one.
-//!
-//! So we measure instead of trust: every candidate is decoded far enough to read
-//! its real pixel dimensions, and ranking runs on that. Parsing the handful of
-//! container headers by hand keeps this dependency-free — pulling in `image`
+//! Ranking uses each candidate's real pixel dimensions, read from its container
+//! header, never the page's `sizes` hint: that hint is often wrong or absent (an
+//! undeclared 512 px PNG would lose to a declared `32x32`). Parsing the handful of
+//! container headers by hand keeps this dependency-free; pulling in `image`
 //! would add megabytes to a binary with a 7 MB budget for a job that needs
 //! roughly twenty bytes from each file.
 
@@ -28,7 +22,7 @@ pub(super) enum ImageFormat {
 impl ImageFormat {
     /// File extension to store the asset under. Matching the real container
     /// matters because `desktop::persist_icon` derives the persisted icon's
-    /// extension from the cached filename — a JPEG saved as `.png` would be
+    /// extension from the cached filename; a JPEG saved as `.png` would be
     /// copied to `Icon=/…/webapp-foo.png`, leaving a lie in the `.desktop`.
     pub(super) fn extension(self) -> &'static str {
         match self {
@@ -74,7 +68,7 @@ pub(super) fn detect_format(bytes: &[u8]) -> ImageFormat {
 
 /// An ICO/CUR header is `00 00 <01|02> 00 <count:u16>` with a non-zero count.
 /// The magic is weak (four of the six bytes are zero), so the count and the
-/// directory length are checked too — otherwise arbitrary binary blobs starting
+/// directory length are checked too; otherwise arbitrary binary blobs starting
 /// with zeros would be handed to the ICO frame extractor.
 fn is_ico(bytes: &[u8]) -> bool {
     if bytes.len() < 22 || bytes[0] != 0 || bytes[1] != 0 || bytes[3] != 0 {
@@ -107,7 +101,7 @@ pub(super) struct Dimensions {
 ///
 /// Aspect ratio is what separates an app icon from an `og:image` share card.
 /// Ranking on pixel count alone made a 1200×630 Open Graph banner beat a
-/// 512×512 app icon on Discord and Slack — technically the bigger image,
+/// 512×512 app icon on Discord and Slack; technically the bigger image,
 /// visually a wide screenshot squeezed into a launcher tile. Slightly
 /// non-square logos (a 1.2:1 wordmark) are still legitimate icons, so the gate
 /// is loose rather than exact.
@@ -181,7 +175,7 @@ fn svg_dimensions(bytes: &[u8]) -> Dimensions {
 }
 
 /// Width-to-height ratio from the root `<svg>`'s `width`/`height`, falling back
-/// to the `viewBox`. Units (`px`, `pt`, `%`) are ignored — only the ratio
+/// to the `viewBox`. Units (`px`, `pt`, `%`) are ignored; only the ratio
 /// matters, and mixed units on the two axes are vanishingly rare.
 fn svg_aspect_ratio(head: &str) -> Option<f32> {
     let leading_number = |value: &str| -> Option<f32> {
@@ -283,7 +277,7 @@ fn jpeg_dimensions(bytes: &[u8]) -> Option<Dimensions> {
             continue;
         }
         let length = u16::from_be_bytes([*bytes.get(cursor)?, *bytes.get(cursor + 1)?]) as usize;
-        // SOF0/1/2/3, 5/6/7, 9/10/11, 13/14/15 — every marker in 0xC0..=0xCF
+        // SOF0/1/2/3, 5/6/7, 9/10/11, 13/14/15; every marker in 0xC0..=0xCF
         // except DHT (0xC4), JPG (0xC8) and DAC (0xCC).
         let is_sof =
             (0xc0..=0xcf).contains(&marker) && marker != 0xc4 && marker != 0xc8 && marker != 0xcc;
@@ -462,7 +456,7 @@ mod tests {
 
     #[test]
     fn svg_reports_vector_resolution_even_when_declared_tiny() {
-        // A 16x16 declaration is a rendering hint, not a resolution limit — the
+        // A 16x16 declaration is a rendering hint, not a resolution limit; the
         // path data scales losslessly, so this must not lose to a 32 px PNG.
         let tiny = br#"<svg width="16" height="16" viewBox="0 0 16 16"/>"#;
         assert_eq!(measure_side(tiny, ImageFormat::Svg), Some(VECTOR_SIDE));
@@ -531,7 +525,7 @@ mod tests {
 
     #[test]
     fn largest_ico_frame_picks_biggest_not_first() {
-        // Directory order is 16, 48, 32 — the 48 px frame must win even though
+        // Directory order is 16, 48, 32; the 48 px frame must win even though
         // it is neither the first nor the last entry.
         let bytes = ico_with_sides(&[16, 48, 32]);
         assert_eq!(detect_format(&bytes), ImageFormat::Ico);

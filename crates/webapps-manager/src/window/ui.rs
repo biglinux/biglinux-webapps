@@ -19,7 +19,7 @@ pub(super) struct WindowControls {
 
 /// Populate `toast_overlay` (the component `Root`) with the manager chrome and
 /// mount the Relm4 list widget inside the scrolled clamp. The window itself is
-/// created by the launcher ([`super::build`]) and owns this content — keeping
+/// created by the launcher ([`super::build`]) and owns this content; keeping
 /// the chrome window-agnostic (ADR-D14 mountable content).
 ///
 /// `list_widget` is the root widget of the Relm4 `WebAppListController`.
@@ -63,6 +63,8 @@ pub(super) fn build_content(
     let search_bar = gtk::SearchBar::new();
     let search_entry = gtk::SearchEntry::new();
     search_entry.set_hexpand(true);
+    search_entry.set_placeholder_text(Some(&gettext("Search WebApps")));
+    search_entry.update_property(&[gtk::accessible::Property::Label(&gettext("Search WebApps"))]);
     search_bar.set_child(Some(&search_entry));
     search_bar.connect_entry(&search_entry);
     search_btn
@@ -81,14 +83,6 @@ pub(super) fn build_content(
     clamp.set_child(Some(list_widget));
     scroll.set_child(Some(&clamp));
     main_box.append(&scroll);
-
-    let status_label = gtk::Label::new(None);
-    status_label.set_visible(false);
-    status_label.set_accessible_role(gtk::AccessibleRole::Status);
-    status_label.add_css_class("dim-label");
-    status_label.add_css_class("caption");
-    status_label.set_margin_bottom(6);
-    main_box.append(&status_label);
 
     toast_overlay.set_child(Some(&main_box));
 

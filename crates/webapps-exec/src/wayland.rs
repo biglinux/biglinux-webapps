@@ -6,7 +6,8 @@
 //! temporarily replaces the browser's generic desktop file with the
 //! webapp-specific file so the compositor picks up the correct icon.
 //!
-//! An advisory lock on `<name>.desktop.lock` serializes concurrent launches:
+//! An advisory lock on `big-webapps-<name>.desktop.lock` in the runtime dir
+//! serializes concurrent launches:
 //! only its holder restores a backup left by a crash, swaps and restores. The
 //! kernel drops the lock when the process exits.
 
@@ -36,15 +37,21 @@ fn swap_settle() -> Duration {
 /// Launches without swapping when another `big-webapps-exec` holds the lock or
 /// there is no original desktop file to stand in for.
 pub fn swap_and_launch<T>(filename: &str, launch: impl FnOnce() -> T) -> T {
-    swap_in(
-        &webapps_core::config::applications_dir(),
-        filename,
-        swap_settle(),
-        launch,
-    )
+    let apps_dir = webapps_core::config::applications_dir();
+    // Locks go to the runtime dir, which the session empties, so none stays
+    // among the launchers.
+    let lock_dir =
+        std::env::var_os("XDG_RUNTIME_DIR").map_or_else(|| apps_dir.clone(), PathBuf::from);
+    swap_in(&apps_dir, &lock_dir, filename, swap_settle(), launch)
 }
 
-fn swap_in<T>(apps_dir: &Path, filename: &str, settle: Duration, launch: impl FnOnce() -> T) -> T {
+fn swap_in<T>(
+    apps_dir: &Path,
+    lock_dir: &Path,
+    filename: &str,
+    settle: Duration,
+    launch: impl FnOnce() -> T,
+) -> T {
     let full_path = apps_dir.join(filename);
     let orig_name = original_desktop_name(filename);
     let orig_path = apps_dir.join(&orig_name);
@@ -52,7 +59,7 @@ fn swap_in<T>(apps_dir: &Path, filename: &str, settle: Duration, launch: impl Fn
         "{}-bkp.desktop",
         orig_name.trim_end_matches(".desktop")
     ));
-    let lock_path = apps_dir.join(format!("{orig_name}.lock"));
+    let lock_path = lock_dir.join(format!("big-webapps-{orig_name}.lock"));
 
     let Some(_lock) = try_lock(&lock_path) else {
         return launch();
@@ -75,9 +82,7 @@ fn swap_in<T>(apps_dir: &Path, filename: &str, settle: Duration, launch: impl Fn
     launched
 }
 
-// ---------------------------------------------------------------------------
 // Helpers
-// ---------------------------------------------------------------------------
 
 /// Derive the "original" desktop file name by stripping the `-BigWebApp<N>` suffix.
 ///
@@ -136,7 +141,7 @@ mod tests {
     }
 
     fn launch_in(apps_dir: &Path, filename: &str) -> Vec<String> {
-        swap_in(apps_dir, filename, Duration::ZERO, || ());
+        swap_in(apps_dir, apps_dir, filename, Duration::ZERO, || ());
         let mut names: Vec<String> = fs::read_dir(apps_dir)
             .unwrap()
             .map(|entry| entry.unwrap().file_name().to_string_lossy().into_owned())
@@ -177,8 +182,9 @@ mod tests {
         let apps = tempfile::tempdir().unwrap();
         fs::write(apps.path().join("Gmail-BigWebApp1.desktop"), "webapp").unwrap();
         fs::write(apps.path().join("Gmail.desktop"), "original").unwrap();
-        let _held = try_lock(&apps.path().join("Gmail.desktop.lock")).unwrap();
+        let _held = try_lock(&apps.path().join("big-webapps-Gmail.desktop.lock")).unwrap();
         let seen = swap_in(
+            apps.path(),
             apps.path(),
             "Gmail-BigWebApp1.desktop",
             Duration::ZERO,

@@ -11,9 +11,7 @@ use webapps_core::{browsers::BrowserDef, config};
 
 use crate::{wayland, Args};
 
-// ---------------------------------------------------------------------------
 // Public entry points
-// ---------------------------------------------------------------------------
 
 /// Launch a Firefox-like browser through `exec()`; returns only on failure.
 ///
@@ -125,9 +123,7 @@ pub fn grant_flatpak_access(browser_id: &str, app_id: &str) {
     }
 }
 
-// ---------------------------------------------------------------------------
 // Helpers
-// ---------------------------------------------------------------------------
 
 /// Create a per-webapp Firefox profile with the webapp appearance CSS/JS.
 ///
@@ -167,7 +163,7 @@ fn copy_profile_file(src: &Path, dst: &Path) {
 /// name. If `def` does not resolve a known program (registered
 /// `flatpak_app_id` for Flatpak, or an existing `native_paths` entry
 /// for native), the function returns `None`. The caller must reject
-/// the launch — passing `browser_id` to `Command::new` would let a
+/// the launch; passing `browser_id` to `Command::new` would let a
 /// malicious or stale registry entry control the executed binary.
 fn base_spec(def: Option<&BrowserDef>, is_flatpak: bool) -> Option<(String, Vec<String>)> {
     if is_flatpak {

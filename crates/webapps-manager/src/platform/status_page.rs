@@ -46,6 +46,8 @@ pub fn build_empty_state(spec: &EmptyStateSpec) -> (adw::StatusPage, Option<gtk:
     let button = spec.action_label.as_ref().map(|label| {
         let button = gtk::Button::with_label(label);
         button.add_css_class("suggested-action");
+        button.add_css_class("pill");
+        button.set_halign(gtk::Align::Center);
         if let Some(action_name) = &spec.action_name {
             button.set_action_name(Some(action_name));
         }

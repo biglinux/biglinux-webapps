@@ -54,8 +54,6 @@ pub enum WebAppListOutput {
     BrowserRequested(WebApp),
     /// Row "delete" pressed.
     DeleteRequested(WebApp),
-    /// Empty-state CTA pressed.
-    AddRequested,
 }
 
 /// List controller model.
@@ -63,6 +61,7 @@ pub struct WebAppListController {
     sections: FactoryVecDeque<WebAppSectionFactory>,
     previous: Vec<WebAppSection>,
     empty_page: adw::StatusPage,
+    no_results_page: adw::StatusPage,
     status_label: gtk::Label,
 }
 
@@ -98,18 +97,15 @@ impl SimpleComponent for WebAppListController {
                 WebAppSectionOutput::DeleteRequested(app) => WebAppListOutput::DeleteRequested(app),
             });
 
-        let spec = empty::build_spec();
-        let (empty_page, empty_button) = empty::build_page(&spec);
-        if let Some(btn) = empty_button {
-            let out = sender.output_sender().clone();
-            btn.connect_clicked(move |_| {
-                let _ = out.send(WebAppListOutput::AddRequested);
-            });
-        }
+        // The button runs win.add-webapp, the same action as the header's Add.
+        let (empty_page, _) = empty::build_page(&empty::build_spec());
         empty_page.set_visible(false);
         root.append(&empty_page);
+        let (no_results_page, _) = empty::build_page(&empty::no_results_spec());
+        no_results_page.set_visible(false);
+        root.append(&no_results_page);
 
-        // Status label ("{N} results") — shown only while filtering.
+        // Status label ("{N} results"); shown only while filtering.
         let status_label = gtk::Label::new(None);
         status_label.set_visible(false);
         status_label.set_accessible_role(gtk::AccessibleRole::Status);
@@ -122,6 +118,7 @@ impl SimpleComponent for WebAppListController {
             sections,
             previous: Vec::new(),
             empty_page,
+            no_results_page,
             status_label,
         };
 
@@ -171,11 +168,13 @@ impl SimpleComponent for WebAppListController {
                 drop(guard);
 
                 let is_empty = sections.is_empty();
-                self.empty_page.set_visible(is_empty);
+                self.empty_page.set_visible(is_empty && !has_filter);
+                self.no_results_page.set_visible(is_empty && has_filter);
 
-                if has_filter {
-                    let label =
-                        gettextrs::gettext("{} results").replace("{}", &result_count.to_string());
+                if has_filter && !is_empty {
+                    let count = u32::try_from(result_count).unwrap_or(u32::MAX);
+                    let label = gettextrs::ngettext("{} result", "{} results", count)
+                        .replace("{}", &result_count.to_string());
                     self.status_label.set_label(&label);
                     self.status_label.set_visible(true);
                 } else {

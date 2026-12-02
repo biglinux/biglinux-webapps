@@ -65,8 +65,15 @@ pub(super) fn build_viewer_session(app_id: &str) -> ViewerSession {
         .web_context(&web_context)
         .network_session(&session)
         .build();
+    // Dark until the first page commits, so the window does not flash white;
+    // then the canvas a page without a background expects, as in a browser.
     let background = gdk::RGBA::new(0.012, 0.014, 0.030, 1.0);
     webview.set_background_color(&background);
+    webview.connect_load_changed(|webview, event| {
+        if event == webkit::LoadEvent::Committed {
+            webview.set_background_color(&gdk::RGBA::WHITE);
+        }
+    });
     settings::configure_settings(&webview);
     // Order matters: the persisted decision is applied before the webview can
     // issue a request, so a profile already known to need the native UA never
