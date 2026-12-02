@@ -21,15 +21,15 @@ use super::{save_webapps, webapps_json_path};
 /// and only uses path-aware IDs for newly created entries, so WebKit cookies do
 /// not move just because the URL derivation changed. v4 rewrites
 /// `StartupWMClass` for ids starting with a digit, which GLib refuses as an
-/// application id element, and drops the `MimeType` and `%f` file arguments,
-/// which no launcher reads.
-const WMCLASS_MIGRATION_MARKER: &str = ".desktop-wmclass-aligned-v4";
+/// application id element. v5 drops the `MimeType` and `%f` file arguments,
+/// which the viewer no longer accepts.
+const WMCLASS_MIGRATION_MARKER: &str = ".desktop-wmclass-aligned-v5";
 
 /// Marker for the browser-mode realignment migration.
 ///
 /// Pre-fix browser-mode `.desktop` entries set `StartupWMClass` to a value
 /// (`<browser-prefix>-<url>-Default`) that did not match what Chromium
-/// reports; and `big-webapps-exec` never forwarded `--class` to the browser,
+/// reports, and `big-webapps-exec` never forwarded `--class` to the browser,
 /// so the launched window's WM_CLASS came from the URL alone. The mismatch
 /// caused taskbars to group webapp windows under the host browser's own
 /// `.desktop` entry. This marker records that the one-shot regeneration with

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-webapps\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/biglinux-webapps/issues\n"
-"POT-Creation-Date: 2026-11-28 09:15+0000\n"
+"POT-Creation-Date: 2026-12-02 17:54+0000\n"
 "PO-Revision-Date: 2026-10-03 09:25+0000\n"
 "Last-Translator: Codex (AI-assisted translation review)\n"
 "Language-Team: ko\n"
@@ -41,11 +41,11 @@ msgstr ""
 #
 #: crates/webapps-manager/src/browser_dialog.rs:151
 #: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:38
-#: crates/webapps-manager/src/window/actions/remove_all.rs:25
+#: crates/webapps-manager/src/window/actions/remove_all.rs:24
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:147
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:205
-#: crates/webapps-manager/src/window/list.rs:180
-#: crates/webapps-viewer/src/window/navigation/webview.rs:137
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:206
+#: crates/webapps-manager/src/window/list.rs:177
+#: crates/webapps-viewer/src/window/navigation/webview.rs:144
 msgid "Cancel"
 msgstr "취소"
 
@@ -82,8 +82,7 @@ msgstr ""
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/browser_dialog.py, line: 50
 #: crates/webapps-manager/src/browser_dialog.rs:222
-#: crates/webapps-manager/src/webapp_dialog/handlers/fields.rs:216
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:67
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:81
 msgid "Internal Browser"
 msgstr "내장 브라우저"
 
@@ -106,29 +105,25 @@ msgstr "어떤 웹사이트든 데스크톱 앱으로 바꾸세요. 시작하려
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 109
 #: crates/webapps-manager/src/relm4_window/empty.rs:18
-#: crates/webapps-manager/src/window/ui.rs:41
-#: crates/webapps-manager/src/window/ui.rs:42
+#: crates/webapps-manager/src/window/component.rs:98
+#: crates/webapps-manager/src/window/ui.rs:40
 msgid "Add WebApp"
 msgstr "웹앱 추가"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
 #: crates/webapps-manager/src/relm4_window/empty.rs:24
-#, fuzzy
-#| msgid "No WebApps yet"
 msgid "No WebApps Match"
-msgstr "아직 웹앱이 없습니다"
+msgstr "일치하는 웹앱 없음"
 
 #: crates/webapps-manager/src/relm4_window/empty.rs:25
 msgid "Try a different name or address."
-msgstr ""
+msgstr "다른 이름이나 주소를 시도해 보세요."
 
 #: crates/webapps-manager/src/relm4_window/list.rs:176
-#, fuzzy
-#| msgid "{} results"
 msgid "{} result"
 msgid_plural "{} results"
-msgstr[0] "{}개 결과"
+msgstr[0] "결과 {}개"
 
 #: crates/webapps-manager/src/relm4_window/row.rs:118
 msgid "Change browser"
@@ -141,8 +136,8 @@ msgstr "편집"
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 353
 #: crates/webapps-manager/src/relm4_window/row.rs:140
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:207
-#: crates/webapps-manager/src/window/list.rs:182
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:208
+#: crates/webapps-manager/src/window/list.rs:179
 msgid "Remove"
 msgstr "제거"
 
@@ -155,57 +150,55 @@ msgstr "웹앱 관리자"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/template_gallery.py, line: 50
-#: crates/webapps-manager/src/template_gallery.rs:31
+#: crates/webapps-manager/src/template_gallery.rs:30
 msgid "Choose a Template"
 msgstr "템플릿 선택"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/template_gallery.py, line: 56
-#: crates/webapps-manager/src/template_gallery.rs:39
+#: crates/webapps-manager/src/template_gallery.rs:38
 msgid "Search templates..."
 msgstr "템플릿 검색..."
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/template_gallery.py, line: 63
-#: crates/webapps-manager/src/template_gallery.rs:42
+#: crates/webapps-manager/src/template_gallery.rs:41
 msgid "Search templates"
 msgstr "템플릿 검색"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/template_gallery.py, line: 96
-#: crates/webapps-manager/src/template_gallery.rs:109
+#: crates/webapps-manager/src/template_gallery.rs:108
 msgid "No templates found"
 msgstr "템플릿을 찾을 수 없습니다."
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/template_gallery.py, line: 94
-#: crates/webapps-manager/src/template_gallery.rs:117
+#: crates/webapps-manager/src/template_gallery.rs:116
 msgid "Search Results"
 msgstr "검색 결과"
 
-#: crates/webapps-manager/src/template_gallery.rs:189
+#: crates/webapps-manager/src/template_gallery.rs:188
 msgid "Requires external browser (DRM)"
 msgstr "외부 브라우저 필요 (DRM)"
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:77
 msgid "Enter a name"
-msgstr ""
+msgstr "이름을 입력하세요"
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:79
 msgid "Enter a valid web address"
-msgstr ""
+msgstr "올바른 웹 주소를 입력하세요"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 264
 #: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:84
-#, fuzzy
-#| msgid "Profile Name"
 msgid "Enter a profile name"
-msgstr "프로필 이름"
+msgstr "프로필 이름을 입력하세요"
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:86
 msgid "A profile name cannot be . or .. or contain /"
-msgstr ""
+msgstr "프로필 이름은 . 또는 ..일 수 없으며 /를 포함할 수 없습니다"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 446
@@ -213,27 +206,27 @@ msgstr ""
 msgid "Failed to save webapp"
 msgstr "웹앱 저장에 실패했습니다"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:88
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:132
 msgid "Could not reach the site to detect its name and icon."
-msgstr ""
+msgstr "사이트에 연결할 수 없어 이름과 아이콘을 감지하지 못했습니다."
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:114
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:159
 msgid "Icon candidate {n}"
 msgstr "아이콘 후보 {n}"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:121
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:166
 msgid "Recommended icon"
 msgstr "권장 아이콘"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:145
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:190
 msgid "No icon with sufficient quality found (minimum 64 × 64 px)."
 msgstr "충분한 품질의 아이콘을 찾을 수 없습니다(최소 64 × 64px)."
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:187
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:233
 msgid "Select Icon"
 msgstr "아이콘 선택"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:189
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:235
 msgid "Images"
 msgstr "이미지"
 
@@ -252,7 +245,7 @@ msgstr "애플리케이션 아이콘"
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 240
 #: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs:27
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:33
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:38
 msgid "Select"
 msgstr "선택"
 
@@ -268,21 +261,25 @@ msgstr "카테고리"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 226
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:25
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:26
 msgid "Browser"
 msgstr "브라우저"
 
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:79
+msgid "Internal Browser, which cannot play this site's protected media"
+msgstr "이 사이트의 보호된 미디어를 재생할 수 없는 내장 브라우저"
+
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:77
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:92
 msgid "Use named profile"
 msgstr "이름이 지정된 프로필 사용"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:79
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:94
 msgid ""
 "By default, each webapp is isolated. A name shares sessions with webapps "
 "using the same browser and profile."
@@ -292,25 +289,25 @@ msgstr ""
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 264
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:88
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:103
 msgid "Profile Name"
 msgstr "프로필 이름"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 152
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs:17
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs:16
 msgid "URL"
 msgstr "URL"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 156
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs:20
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs:19
 msgid "Detect"
 msgstr "감지"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 157
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs:23
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs:20
 msgid "Detect name and icon from website"
 msgstr "웹사이트에서 이름과 아이콘 감지"
 
@@ -318,7 +315,7 @@ msgstr "웹사이트에서 이름과 아이콘 감지"
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 166
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 480
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs:29
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs:25
 msgid "Name"
 msgstr "이름"
 
@@ -413,53 +410,51 @@ msgstr "다시 표시하지 않기"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 63
-#: crates/webapps-manager/src/window/actions/import_export.rs:15
-#: crates/webapps-manager/src/window/ui.rs:99
+#: crates/webapps-manager/src/window/actions/import_export.rs:17
+#: crates/webapps-manager/src/window/ui.rs:94
 msgid "Import WebApps"
 msgstr "웹앱 가져오기"
 
-#: crates/webapps-manager/src/window/actions/import_export.rs:16
+#: crates/webapps-manager/src/window/actions/import_export.rs:18
 msgid "ZIP files"
 msgstr "ZIP 파일"
 
-#: crates/webapps-manager/src/window/actions/import_export.rs:27
+#: crates/webapps-manager/src/window/actions/import_export.rs:32
 msgid "Import failed"
 msgstr "가져오기 실패"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 62
-#: crates/webapps-manager/src/window/actions/import_export.rs:40
-#: crates/webapps-manager/src/window/ui.rs:100
+#: crates/webapps-manager/src/window/actions/import_export.rs:46
+#: crates/webapps-manager/src/window/ui.rs:95
 msgid "Export WebApps"
 msgstr "웹앱 내보내기"
 
-#: crates/webapps-manager/src/window/actions/import_export.rs:51
+#: crates/webapps-manager/src/window/actions/import_export.rs:59
 msgid "Export failed"
 msgstr "내보내기 실패"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 63
-#: crates/webapps-manager/src/window/actions/import_export.rs:62
-#, fuzzy
-#| msgid "Import WebApps"
+#: crates/webapps-manager/src/window/actions/import_export.rs:70
 msgid "Imported {count} WebApp."
 msgid_plural "Imported {count} WebApps."
-msgstr[0] "웹앱 가져오기"
+msgstr[0] "웹앱 {count}개를 가져왔습니다."
 
-#: crates/webapps-manager/src/window/actions/import_export.rs:71
+#: crates/webapps-manager/src/window/actions/import_export.rs:79
 msgid "Skipped {count} duplicate."
 msgid_plural "Skipped {count} duplicates."
-msgstr[0] ""
+msgstr[0] "중복 항목 {count}개를 건너뛰었습니다."
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
-#: crates/webapps-manager/src/window/actions/import_export.rs:81
+#: crates/webapps-manager/src/window/actions/import_export.rs:89
 msgid "No WebApps"
 msgstr "웹앱 없음"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 166
-#: crates/webapps-manager/src/window/actions/import_export.rs:83
+#: crates/webapps-manager/src/window/actions/import_export.rs:91
 msgid "WebApps exported successfully"
 msgstr "웹앱을 성공적으로 내보냈습니다."
 
@@ -467,28 +462,28 @@ msgstr "웹앱을 성공적으로 내보냈습니다."
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 69
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 390
-#: crates/webapps-manager/src/window/actions/remove_all.rs:23
-#: crates/webapps-manager/src/window/ui.rs:115
+#: crates/webapps-manager/src/window/actions/remove_all.rs:22
+#: crates/webapps-manager/src/window/ui.rs:110
 msgid "Remove All WebApps"
 msgstr "모든 웹앱 제거"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 346
-#: crates/webapps-manager/src/window/actions/remove_all.rs:24
+#: crates/webapps-manager/src/window/actions/remove_all.rs:23
 msgid ""
 "Are you sure you want to remove all your WebApps? This action cannot be "
 "undone."
 msgstr "모든 웹앱을 제거하시겠습니까? 이 작업은 되돌릴 수 없습니다."
 
-#: crates/webapps-manager/src/window/actions/remove_all.rs:27
+#: crates/webapps-manager/src/window/actions/remove_all.rs:26
 msgid "Continue"
 msgstr "계속"
 
-#: crates/webapps-manager/src/window/actions/remove_all.rs:44
+#: crates/webapps-manager/src/window/actions/remove_all.rs:43
 msgid "Final Confirmation"
 msgstr "최종 확인"
 
-#: crates/webapps-manager/src/window/actions/remove_all.rs:45
+#: crates/webapps-manager/src/window/actions/remove_all.rs:44
 msgid "Are you ABSOLUTELY sure you want to remove ALL your WebApps?"
 msgstr "정말로 모든 웹앱을 제거하시겠습니까?"
 
@@ -498,25 +493,25 @@ msgstr "정말로 모든 웹앱을 제거하시겠습니까?"
 #
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
-#: crates/webapps-manager/src/window/actions/remove_all.rs:46
+#: crates/webapps-manager/src/window/actions/remove_all.rs:45
 msgid "No, Cancel"
 msgstr "아니요, 취소"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 353
-#: crates/webapps-manager/src/window/actions/remove_all.rs:48
+#: crates/webapps-manager/src/window/actions/remove_all.rs:47
 msgid "Yes, Remove All"
 msgstr "예, 모두 제거"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 444
-#: crates/webapps-manager/src/window/actions/remove_all.rs:68
+#: crates/webapps-manager/src/window/actions/remove_all.rs:66
 msgid "All WebApps have been removed"
 msgstr "모든 웹앱이 제거되었습니다."
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 446
-#: crates/webapps-manager/src/window/actions/remove_all.rs:73
+#: crates/webapps-manager/src/window/actions/remove_all.rs:71
 msgid "Failed to remove all WebApps"
 msgstr "모든 웹앱을 제거하지 못했습니다."
 
@@ -572,60 +567,51 @@ msgid "Remove Selected WebApps?"
 msgstr "선택한 웹앱을 제거하시겠습니까?"
 
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:196
-#, fuzzy
-#| msgid ""
-#| "This will remove {count} WebApps and their desktop entries. This cannot "
-#| "be undone."
 msgid ""
 "This will remove {count} WebApp and its desktop entry. This cannot be undone."
 msgid_plural ""
 "This will remove {count} WebApps and their desktop entries. This cannot be "
 "undone."
 msgstr[0] ""
-"이 작업은 웹앱 {count}개와 해당 앱 메뉴 항목을 제거합니다. 이 작업은 되돌릴 "
-"수 없습니다."
+"웹앱 {count}개와 해당 앱 메뉴 항목을 제거합니다. 이 작업은 되돌릴 수 없습니"
+"다."
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 444
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:238
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:246
-#, fuzzy
-#| msgid "{count} WebApps removed"
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:239
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:247
 msgid "{count} WebApp removed"
 msgid_plural "{count} WebApps removed"
 msgstr[0] "웹앱 {count}개 제거됨"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 444
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:252
-#, fuzzy
-#| msgid "{count} WebApps removed"
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs:253
 msgid "{count} could not be removed"
 msgid_plural "{count} could not be removed"
-msgstr[0] "웹앱 {count}개 제거됨"
+msgstr[0] "{count}개를 제거하지 못했습니다"
 
-#: crates/webapps-manager/src/window/component.rs:88
+#: crates/webapps-manager/src/window/component.rs:89
 msgid "Detecting installed browsers…"
 msgstr "설치된 브라우저를 감지하는 중…"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 214
-#: crates/webapps-manager/src/window/list.rs:82
-#: crates/webapps-manager/src/window/list.rs:111
+#: crates/webapps-manager/src/window/list.rs:94
 msgid "WebApp created successfully"
 msgstr "웹앱이 성공적으로 생성되었습니다."
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 257
-#: crates/webapps-manager/src/window/list.rs:129
+#: crates/webapps-manager/src/window/list.rs:125
 msgid "WebApp updated successfully"
 msgstr "웹앱이 성공적으로 업데이트되었습니다."
 
-#: crates/webapps-manager/src/window/list.rs:164
+#: crates/webapps-manager/src/window/list.rs:160
 msgid "Browser changed"
 msgstr "브라우저가 변경되었습니다"
 
-#: crates/webapps-manager/src/window/list.rs:168
+#: crates/webapps-manager/src/window/list.rs:164
 msgid "Browser change failed"
 msgstr "브라우저 변경 실패"
 
@@ -633,7 +619,7 @@ msgstr "브라우저 변경 실패"
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 69
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 390
-#: crates/webapps-manager/src/window/list.rs:178
+#: crates/webapps-manager/src/window/list.rs:175
 msgid "Remove WebApp?"
 msgstr "웹앱을 제거하시겠습니까?"
 
@@ -643,19 +629,19 @@ msgstr "웹앱을 제거하시겠습니까?"
 #
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
-#: crates/webapps-manager/src/window/list.rs:191
+#: crates/webapps-manager/src/window/list.rs:188
 msgid "Also delete configuration folder"
 msgstr "설정 폴더도 삭제"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 444
-#: crates/webapps-manager/src/window/list.rs:211
+#: crates/webapps-manager/src/window/list.rs:206
 msgid "WebApp removed"
 msgstr "웹앱이 제거되었습니다"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 353
-#: crates/webapps-manager/src/window/list.rs:214
+#: crates/webapps-manager/src/window/list.rs:209
 msgid "Remove failed"
 msgstr "제거 실패"
 
@@ -680,8 +666,8 @@ msgstr "이 대화 상자 표시"
 
 #: crates/webapps-manager/src/window/shortcuts_window.rs:25
 #: crates/webapps-manager/src/window/shortcuts_window.rs:31
-#: crates/webapps-manager/src/window/ui.rs:119
-#: crates/webapps-viewer/src/window/chrome.rs:101
+#: crates/webapps-manager/src/window/ui.rs:114
+#: crates/webapps-viewer/src/window/chrome.rs:100
 #: crates/webapps-viewer/src/window/shortcuts_window.rs:44
 #: crates/webapps-viewer/src/window/shortcuts_window.rs:52
 msgid "Keyboard Shortcuts"
@@ -690,40 +676,38 @@ msgstr "키보드 단축키"
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 51
 #: crates/webapps-manager/src/window/ui.rs:36
-#: crates/webapps-manager/src/window/ui.rs:37
-#: crates/webapps-manager/src/window/ui.rs:66
-#: crates/webapps-manager/src/window/ui.rs:67
+#: crates/webapps-manager/src/window/ui.rs:61
+#: crates/webapps-manager/src/window/ui.rs:62
 msgid "Search WebApps"
 msgstr "웹앱 검색"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 72
-#: crates/webapps-manager/src/window/ui.rs:40
+#: crates/webapps-manager/src/window/ui.rs:39
 msgid "Add"
 msgstr "추가"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 167
-#: crates/webapps-manager/src/window/ui.rs:47
-#: crates/webapps-manager/src/window/ui.rs:49
+#: crates/webapps-manager/src/window/ui.rs:45
 msgid "Choose from templates"
 msgstr "템플릿에서 선택"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 79
-#: crates/webapps-manager/src/window/ui.rs:58
+#: crates/webapps-manager/src/window/ui.rs:53
 msgid "Main Menu"
 msgstr "메인 메뉴"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 66
-#: crates/webapps-manager/src/window/ui.rs:102
+#: crates/webapps-manager/src/window/ui.rs:97
 msgid "Browse Applications Folder"
 msgstr "응용 프로그램 폴더 탐색"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 67
-#: crates/webapps-manager/src/window/ui.rs:106
+#: crates/webapps-manager/src/window/ui.rs:101
 msgid "Browse Profiles Folder"
 msgstr "프로필 폴더 탐색"
 
@@ -731,13 +715,13 @@ msgstr "프로필 폴더 탐색"
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 69
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 390
-#: crates/webapps-manager/src/window/ui.rs:112
+#: crates/webapps-manager/src/window/ui.rs:107
 msgid "Remove WebApps in Bulk"
 msgstr "웹앱 일괄 제거"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 70
-#: crates/webapps-manager/src/window/ui.rs:120
+#: crates/webapps-manager/src/window/ui.rs:115
 msgid "About"
 msgstr "정보"
 
@@ -766,27 +750,26 @@ msgstr "URL 입력…"
 msgid "Address"
 msgstr "주소"
 
-#: crates/webapps-viewer/src/window/chrome.rs:93
+#: crates/webapps-viewer/src/window/chrome.rs:92
 #: crates/webapps-viewer/src/window/shortcuts_window.rs:29
 msgid "Zoom In"
 msgstr "확대"
 
-#: crates/webapps-viewer/src/window/chrome.rs:94
+#: crates/webapps-viewer/src/window/chrome.rs:93
 #: crates/webapps-viewer/src/window/shortcuts_window.rs:30
 msgid "Zoom Out"
 msgstr "축소"
 
-#: crates/webapps-viewer/src/window/chrome.rs:95
+#: crates/webapps-viewer/src/window/chrome.rs:94
 #: crates/webapps-viewer/src/window/shortcuts_window.rs:31
 msgid "Reset Zoom"
 msgstr "확대/축소 초기화"
 
-#: crates/webapps-viewer/src/window/chrome.rs:97
+#: crates/webapps-viewer/src/window/chrome.rs:96
 msgid "Developer Tools"
 msgstr "개발자 도구"
 
-#: crates/webapps-viewer/src/window/chrome.rs:108
-#: crates/webapps-viewer/src/window/chrome.rs:109
+#: crates/webapps-viewer/src/window/chrome.rs:107
 msgid "Menu"
 msgstr "메뉴"
 
@@ -794,21 +777,21 @@ msgstr "메뉴"
 msgid "Open Link in Browser"
 msgstr "브라우저에서 링크 열기"
 
-#: crates/webapps-viewer/src/window/downloads/mod.rs:29
+#: crates/webapps-viewer/src/window/downloads/mod.rs:28
 msgid "Download Complete"
 msgstr "다운로드 완료"
 
-#: crates/webapps-viewer/src/window/downloads/mod.rs:45
+#: crates/webapps-viewer/src/window/downloads/mod.rs:44
 msgid "Save File"
 msgstr "파일 저장"
 
-#: crates/webapps-viewer/src/window/navigation/webview.rs:134
+#: crates/webapps-viewer/src/window/navigation/webview.rs:141
 msgid "Open in Another Application?"
-msgstr ""
+msgstr "다른 애플리케이션에서 여시겠습니까?"
 
-#: crates/webapps-viewer/src/window/navigation/webview.rs:139
+#: crates/webapps-viewer/src/window/navigation/webview.rs:146
 msgid "Open"
-msgstr ""
+msgstr "열기"
 
 #: crates/webapps-viewer/src/window/permissions/mod.rs:111
 msgid "Camera Access"
@@ -850,11 +833,11 @@ msgstr "권한 요청"
 msgid "This webapp is requesting a special permission. Allow?"
 msgstr "이 웹앱이 특별한 권한을 요청하고 있습니다. 허용하시겠습니까?"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:137
+#: crates/webapps-viewer/src/window/permissions/mod.rs:138
 msgid "Deny"
 msgstr "거부"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:139
+#: crates/webapps-viewer/src/window/permissions/mod.rs:140
 msgid "Allow"
 msgstr "허용"
 
@@ -897,52 +880,48 @@ msgstr "창 닫기"
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
 #: crates/webapps-core/src/models/webapp/types/categories.rs:58
-#, fuzzy
-#| msgid "No WebApps"
 msgid "WebApps"
-msgstr "웹앱 없음"
+msgstr "웹앱"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:59
 msgid "Internet"
-msgstr ""
+msgstr "인터넷"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:60
 msgid "Office"
-msgstr ""
+msgstr "사무"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:61
-#, fuzzy
-#| msgid "Developer Tools"
 msgid "Development"
-msgstr "개발자 도구"
+msgstr "개발"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:62
 msgid "Graphics"
-msgstr ""
+msgstr "그래픽"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:63
 msgid "Audio & Video"
-msgstr ""
+msgstr "오디오 및 비디오"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:64
 msgid "Games"
-msgstr ""
+msgstr "게임"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:65
 msgid "Utilities"
-msgstr ""
+msgstr "유틸리티"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:66
 msgid "System"
-msgstr ""
+msgstr "시스템"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:67
 msgid "Education"
-msgstr ""
+msgstr "교육"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:68
 msgid "Science"
-msgstr ""
+msgstr "과학"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 444

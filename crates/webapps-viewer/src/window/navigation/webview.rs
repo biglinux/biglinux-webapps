@@ -124,37 +124,48 @@ fn handoff_for(uri: &str) -> Handoff {
 /// `file://` webapp may open too after confirmation.
 pub(crate) fn hand_off(webview: &webkit::WebView, uri: &str, chosen: bool) {
     let handoff = match handoff_for(uri) {
-        Handoff::Refuse if chosen && uri.starts_with("file:") => Handoff::Ask,
+        Handoff::Refuse
+            if chosen
+                && is_file_url(uri)
+                && webview.uri().is_some_and(|page| is_file_url(&page)) =>
+        {
+            Handoff::Ask
+        }
         handoff => handoff,
     };
     match handoff {
         Handoff::Open => launch(webview, uri),
         Handoff::Ask => {
             let dialog = crate::platform::dialogs::confirm_dialog_with_cancel_id(
+                webview,
                 &gettextrs::gettext("Open in Another Application?"),
                 uri,
                 "cancel",
                 &gettextrs::gettext("Cancel"),
                 "open",
                 &gettextrs::gettext("Open"),
-                false,
             );
             let webview_ref = webview.downgrade();
             let uri = uri.to_string();
-            dialog.connect_response(Some("open"), move |_, _| {
-                if let Some(webview) = webview_ref.upgrade() {
+            dialog.choose(move |response| {
+                if response == "open"
+                    && let Some(webview) = webview_ref.upgrade()
+                {
                     launch(&webview, &uri);
                 }
             });
-            dialog.present(Some(webview));
         }
         Handoff::Refuse => log::warn!("Refusing to open {uri} outside the webapp"),
     }
 }
 
+fn is_file_url(uri: &str) -> bool {
+    url::Url::parse(uri).is_ok_and(|url| url.scheme() == "file")
+}
+
 fn launch(webview: &webkit::WebView, uri: &str) {
     let window = webview.root().and_downcast::<gtk::Window>();
-    let web_link = matches!(handoff_for(uri), Handoff::Open);
+    let web_link = url::Url::parse(uri).is_ok_and(|url| matches!(url.scheme(), "http" | "https"));
     let webview_ref = webview.downgrade();
     let target = uri.to_string();
     gtk::UriLauncher::new(uri).launch(window.as_ref(), None::<&gio::Cancellable>, move |result| {

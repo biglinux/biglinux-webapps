@@ -1,4 +1,4 @@
-//! `ManagerWindow`; the webapps manager window as a Relm4 [`Component`].
+//! `ManagerWindow`, the webapps manager window as a Relm4 [`Component`].
 //!
 //! The window content (header, search, list, toast overlay) is mounted as a
 //! Relm4 component. The launcher [`super::build`] creates the
@@ -13,7 +13,6 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
-use crate::platform::tooltip;
 use adw::prelude::*;
 use gettextrs::gettext;
 use gtk4 as gtk;
@@ -85,7 +84,9 @@ impl Component for ManagerWindow {
         // webapp starts on the default browser rather than an empty id.
         controls.add_btn.set_sensitive(false);
         controls.templates_btn.set_sensitive(false);
-        tooltip::set(&controls.add_btn, &gettext("Detecting installed browsers…"));
+        controls
+            .add_btn
+            .set_tooltip_text(Some(&gettext("Detecting installed browsers…")));
         {
             let browsers = browsers.clone();
             let add_btn = controls.add_btn.clone();
@@ -94,7 +95,7 @@ impl Component for ManagerWindow {
                 *browsers.borrow_mut() = detected;
                 add_btn.set_sensitive(true);
                 templates_btn.set_sensitive(true);
-                tooltip::update(&add_btn, &gettext("Add WebApp"));
+                add_btn.set_tooltip_text(Some(&gettext("Add WebApp")));
             });
         }
 

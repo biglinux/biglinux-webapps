@@ -47,4 +47,5 @@ skip-tree = []
 unknown-registry = "deny"
 unknown-git = "deny"
 allow-registry = ["https://github.com/rust-lang/crates.io-index"]
-allow-git = []
+# The shared BigLinux GTK kit, pinned to one revision in Cargo.toml.
+allow-git = ["https://github.com/biglinux/big-gtk-kit"]

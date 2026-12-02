@@ -104,6 +104,18 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
 
 [[package]]
+name = "big-gtk-kit"
+version = "0.1.0"
+source = "git+https://github.com/biglinux/big-gtk-kit?rev=de6ae1f919f2dd124c4af143b93a828934fac897#de6ae1f919f2dd124c4af143b93a828934fac897"
+dependencies = [
+ "futures-channel",
+ "gdk4-wayland",
+ "gtk4",
+ "libadwaita",
+ "log",
+]
+
+[[package]]
 name = "bitflags"
 version = "2.13.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -650,6 +662,30 @@ dependencies = [
  "libc",
  "pango-sys",
  "pkg-config",
+ "system-deps 9.0.1",
+]
+
+[[package]]
+name = "gdk4-wayland"
+version = "0.11.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "99cc5266dc4e8745a4c4683b26a0c54977a452809d572c940e39c6844663c0ec"
+dependencies = [
+ "gdk4",
+ "gdk4-wayland-sys",
+ "gio",
+ "glib",
+ "libc",
+]
+
+[[package]]
+name = "gdk4-wayland-sys"
+version = "0.11.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bb55bc5225519d34fdf1412db3755af88d1388a1c2a053d92e6751db13d96e68"
+dependencies = [
+ "glib-sys",
+ "libc",
  "system-deps 9.0.1",
 ]
 
@@ -2289,6 +2325,7 @@ version = "4.0.6"
 dependencies = [
  "anyhow",
  "async-channel",
+ "big-gtk-kit",
  "dirs",
  "env_logger",
  "gdk-pixbuf",
@@ -2312,6 +2349,7 @@ dependencies = [
 name = "webapps-viewer"
 version = "4.0.6"
 dependencies = [
+ "big-gtk-kit",
  "clap",
  "env_logger",
  "gdk4",

@@ -4,7 +4,7 @@ use gtk4 as gtk;
 use libadwaita as adw;
 use webkit6 as webkit;
 
-use crate::platform::tooltip;
+use big_gtk_kit::tooltip;
 
 use super::{loading, settings};
 
@@ -81,8 +81,7 @@ pub(super) fn build_chrome(
 fn navigation_button(icon_name: &str, label: &str, is_sensitive: bool) -> gtk::Button {
     let button = gtk::Button::from_icon_name(icon_name);
     button.set_sensitive(is_sensitive);
-    tooltip::set(&button, label);
-    button.update_property(&[gtk::accessible::Property::Label(label)]);
+    tooltip::name_control(&button, label);
     button
 }
 
@@ -105,7 +104,6 @@ fn build_menu_button() -> gtk::MenuButton {
         .icon_name("open-menu-symbolic")
         .menu_model(&menu)
         .build();
-    tooltip::set(&button, &gettext("Menu"));
-    button.update_property(&[gtk::accessible::Property::Label(&gettext("Menu"))]);
+    tooltip::name_control(&button, &gettext("Menu"));
     button
 }

@@ -77,9 +77,11 @@ fn assign_default_browser(app: &mut WebApp, browsers: &BrowserCollection) {
 }
 
 pub(super) fn open_add_dialog(context: &WindowContext) {
-    let mut new_app = WebApp::default();
-    assign_default_browser(&mut new_app, &context.browsers.borrow());
+    open_new_webapp_dialog(context, WebApp::default());
+}
 
+fn open_new_webapp_dialog(context: &WindowContext, mut new_app: WebApp) {
+    assign_default_browser(&mut new_app, &context.browsers.borrow());
     let after_save = context.clone();
     webapp_dialog::show(
         &*context.window,
@@ -105,21 +107,7 @@ pub(super) fn open_template_gallery(context: &WindowContext) {
         if let Some(tpl) = default_registry().get(&template_id) {
             new_app.apply_template(tpl);
         }
-        assign_default_browser(&mut new_app, &context.browsers.borrow());
-
-        let after_save = context.clone();
-        webapp_dialog::show(
-            &*context.window,
-            new_app,
-            context.browsers.clone(),
-            true,
-            move |result| {
-                if result.saved {
-                    refresh_and_render(&after_save);
-                    after_save.show_toast(&gettext("WebApp created successfully"));
-                }
-            },
-        );
+        open_new_webapp_dialog(&context, new_app);
     });
 }
 
@@ -183,6 +171,7 @@ pub(super) fn handle_browser_change(context: WindowContext, app: &WebApp) {
 
 pub(super) fn handle_delete(context: WindowContext, app: &WebApp) {
     let dialog = dialogs::confirm_dialog(
+        &*context.window,
         &gettext("Remove WebApp?"),
         &format!("{}\n{}", app.app_name, app.app_url),
         &gettext("Cancel"),
@@ -205,27 +194,24 @@ pub(super) fn handle_delete(context: WindowContext, app: &WebApp) {
     }
 
     let app = app.clone();
-    let after_delete = context.clone();
-    dialog.connect_response(None, move |_, response| {
+    dialog.choose(move |response| {
         if response == "delete" {
             let should_delete_profile = *delete_profile.borrow();
             let app_for_worker = app.clone();
-            let after_delete = after_delete.clone();
             ui_async::run_with_result(
                 move || service::delete_webapp(&app_for_worker, should_delete_profile),
                 move |result| match result {
                     Ok(()) => {
-                        refresh_and_render(&after_delete);
-                        after_delete.show_toast(&gettext("WebApp removed"));
+                        refresh_and_render(&context);
+                        context.show_toast(&gettext("WebApp removed"));
                     }
                     Err(err) => {
-                        after_delete.show_toast(&format!("{}: {err}", gettext("Remove failed")));
+                        context.show_toast(&format!("{}: {err}", gettext("Remove failed")));
                     }
                 },
             );
         }
     });
-    dialog.present(Some(&*context.window));
 }
 
 #[cfg(test)]

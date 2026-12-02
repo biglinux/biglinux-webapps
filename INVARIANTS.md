@@ -35,7 +35,7 @@ Contracts the CI gates protect. Each line is enforced by a check listed in the r
 | Atomic write for persisted permissions: `tmp + rename`, never overwrite-in-place | `webapps-viewer/src/window/permissions/mod.rs::save_permissions` |
 | Viewer cookies persist via libsoup's **Text** jar, never `Sqlite` (which overflows expiries past 2038 and degrades `SameSite=None` to `Lax`) | `webapps-viewer/src/window/session.rs` sets `CookiePersistentStorage::Text`; rationale + round-trip tests in `window/cookie_migration.rs` |
 | A profile holding a legacy `webkit-cookies.db` is converted to the text jar before `set_persistent_storage`, so a package update never drops sessions | `webapps-viewer/src/window/cookie_migration.rs::migrate_legacy_cookie_jar`; unit tests incl. `round_trips_cookies_through_both_backends` |
-| Inter-process file locking via an exclusive advisory lock (`fs4` `FileExt::lock`) on `WebappsLock` for any write transaction | `webapps-manager/src/service/repository.rs::WebappsLock` |
+| Inter-process file locking via an exclusive advisory lock (std `File::lock`, flock on Linux) on `WebappsLock` for any write transaction | `webapps-manager/src/service/repository.rs::WebappsLock` |
 | Every `Exec=` field is double-quoted and passes `desktop::sanitize::sanitize_desktop_field`; browser ids hold only `[A-Za-z0-9._-]` | unit tests in `webapps-core/src/desktop/sanitize.rs`, `browser_id_charset_is_enforced`, `shell_syntax_browser_id_refused` |
 
 ## Resource lifecycle

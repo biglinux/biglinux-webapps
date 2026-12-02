@@ -161,6 +161,7 @@ pub(crate) fn setup_browser_handler(
 
 pub(crate) fn setup_profile_handlers(widgets: &DialogWidgets, webapp_cell: Rc<RefCell<WebApp>>) {
     let profile_entry = widgets.profile_entry.downgrade();
+    let dialog_ref = widgets.dialog.downgrade();
     let expansion_webapp = webapp_cell.clone();
     widgets
         .profile_row
@@ -173,6 +174,13 @@ pub(crate) fn setup_profile_handlers(widgets: &DialogWidgets, webapp_cell: Rc<Re
                 }
             } else {
                 expansion_webapp.borrow_mut().app_profile = "Default".into();
+                // The default profile needs no name, so an error about it goes.
+                if let Some(profile_entry) = profile_entry.upgrade() {
+                    super::lifecycle::clear_row_error(&profile_entry);
+                }
+                if let Some(dialog) = dialog_ref.upgrade() {
+                    super::lifecycle::hide_save_error(&dialog);
+                }
             }
         });
 
