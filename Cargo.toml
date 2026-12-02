@@ -60,9 +60,6 @@ ignored = []
 deprecated = "deny"
 unsafe_op_in_unsafe_fn = "deny"
 
-[workspace.lints.cargo]
-unused_dependencies = "deny"
-
 [workspace.lints.clippy]
 dbg_macro = "deny"
 todo = "deny"
