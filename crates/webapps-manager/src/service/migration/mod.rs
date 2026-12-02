@@ -29,7 +29,7 @@ const WMCLASS_MIGRATION_MARKER: &str = ".desktop-wmclass-aligned-v5";
 ///
 /// Pre-fix browser-mode `.desktop` entries set `StartupWMClass` to a value
 /// (`<browser-prefix>-<url>-Default`) that did not match what Chromium
-/// reports; and `big-webapps-exec` never forwarded `--class` to the browser,
+/// reports, and `big-webapps-exec` never forwarded `--class` to the browser,
 /// so the launched window's WM_CLASS came from the URL alone. The mismatch
 /// caused taskbars to group webapp windows under the host browser's own
 /// `.desktop` entry. This marker records that the one-shot regeneration with

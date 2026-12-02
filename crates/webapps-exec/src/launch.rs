@@ -11,8 +11,6 @@ use webapps_core::{browsers::BrowserDef, config};
 
 use crate::Args;
 
-// Public entry points
-
 /// Launch a Firefox-like browser through `exec()`; returns only on failure.
 ///
 /// Sets up the per-webapp profile directory (userChrome.css + user.js) on
@@ -100,8 +98,6 @@ pub fn grant_flatpak_access(browser_id: &str, app_id: &str) {
         eprintln!("big-webapps-exec: flatpak override failed: {e}");
     }
 }
-
-// Helpers
 
 /// Create a per-webapp Firefox profile with the webapp appearance CSS/JS.
 ///

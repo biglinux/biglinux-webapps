@@ -1,4 +1,4 @@
-//! `ManagerWindow`; the webapps manager window as a Relm4 [`Component`].
+//! `ManagerWindow`, the webapps manager window as a Relm4 [`Component`].
 //!
 //! The window content (header, search, list, toast overlay) is mounted as a
 //! Relm4 component. The launcher [`super::build`] creates the
