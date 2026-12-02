@@ -109,21 +109,17 @@ msgstr "הוספת יישום אינטרנט"
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
 #: crates/webapps-manager/src/relm4_window/empty.rs:24
-#, fuzzy
-#| msgid "No WebApps yet"
 msgid "No WebApps Match"
-msgstr "אין עדיין WebApps"
+msgstr "אין יישומי אינטרנט תואמים"
 
 #: crates/webapps-manager/src/relm4_window/empty.rs:25
 msgid "Try a different name or address."
-msgstr ""
+msgstr "נסה שם או כתובת אחרים."
 
 #: crates/webapps-manager/src/relm4_window/list.rs:176
-#, fuzzy
-#| msgid "{} results"
 msgid "{} result"
 msgid_plural "{} results"
-msgstr[0] "{} תוצאות"
+msgstr[0] "{} תוצאה"
 msgstr[1] "{} תוצאות"
 msgstr[2] "{} תוצאות"
 msgstr[3] "{} תוצאות"
@@ -187,23 +183,21 @@ msgstr "נדרש דפדפן חיצוני (DRM)"
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:77
 msgid "Enter a name"
-msgstr ""
+msgstr "הזן שם"
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:79
 msgid "Enter a valid web address"
-msgstr ""
+msgstr "הזן כתובת אינטרנט תקינה"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 264
 #: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:84
-#, fuzzy
-#| msgid "Profile Name"
 msgid "Enter a profile name"
-msgstr "שם פרופיל"
+msgstr "הזן שם פרופיל"
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:86
 msgid "A profile name cannot be . or .. or contain /"
-msgstr ""
+msgstr "שם פרופיל לא יכול להיות . או .. או להכיל /"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 446
@@ -213,7 +207,7 @@ msgstr "שמירת יישום האינטרנט נכשלה"
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:132
 msgid "Could not reach the site to detect its name and icon."
-msgstr ""
+msgstr "לא ניתן היה להגיע לאתר כדי לזהות את השם והסמל שלו."
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:159
 msgid "Icon candidate {n}"
@@ -272,7 +266,7 @@ msgstr "דפדפן"
 
 #: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:79
 msgid "Internal Browser, which cannot play this site's protected media"
-msgstr ""
+msgstr "דפדפן פנימי, שאינו יכול להפעיל את המדיה המוגנת של אתר זה"
 
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
@@ -442,22 +436,20 @@ msgstr "הייצוא נכשל"
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 63
 #: crates/webapps-manager/src/window/actions/import_export.rs:70
-#, fuzzy
-#| msgid "Import WebApps"
 msgid "Imported {count} WebApp."
 msgid_plural "Imported {count} WebApps."
-msgstr[0] "ייבוא יישומי אינטרנט"
-msgstr[1] "ייבוא יישומי אינטרנט"
-msgstr[2] "ייבוא יישומי אינטרנט"
-msgstr[3] "ייבוא יישומי אינטרנט"
+msgstr[0] "יובא {count} יישום אינטרנט."
+msgstr[1] "יובאו {count} יישומי אינטרנט."
+msgstr[2] "יובאו {count} יישומי אינטרנט."
+msgstr[3] "יובאו {count} יישומי אינטרנט."
 
 #: crates/webapps-manager/src/window/actions/import_export.rs:79
 msgid "Skipped {count} duplicate."
 msgid_plural "Skipped {count} duplicates."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "דולגה {count} כפילות."
+msgstr[1] "דולגו {count} כפילויות."
+msgstr[2] "דולגו {count} כפילויות."
+msgstr[3] "דולגו {count} כפילויות."
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
@@ -580,52 +572,44 @@ msgid "Remove Selected WebApps?"
 msgstr "להסיר את ה-WebApps שנבחרו?"
 
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:196
-#, fuzzy
-#| msgid ""
-#| "This will remove {count} WebApps and their desktop entries. This cannot "
-#| "be undone."
 msgid ""
 "This will remove {count} WebApp and its desktop entry. This cannot be undone."
 msgid_plural ""
 "This will remove {count} WebApps and their desktop entries. This cannot be "
 "undone."
 msgstr[0] ""
-"פעולה זו תסיר {count} WebApps ואת רשומות שולחן העבודה שלהן. לא ניתן לבטל "
+"פעולה זו תסיר {count} יישום אינטרנט ואת רשומת שולחן העבודה שלו. לא ניתן לבטל "
 "פעולה זו."
 msgstr[1] ""
-"פעולה זו תסיר {count} WebApps ואת רשומות שולחן העבודה שלהן. לא ניתן לבטל "
-"פעולה זו."
+"פעולה זו תסיר {count} יישומי אינטרנט ואת רשומות שולחן העבודה שלהם. לא ניתן "
+"לבטל פעולה זו."
 msgstr[2] ""
-"פעולה זו תסיר {count} WebApps ואת רשומות שולחן העבודה שלהן. לא ניתן לבטל "
-"פעולה זו."
+"פעולה זו תסיר {count} יישומי אינטרנט ואת רשומות שולחן העבודה שלהם. לא ניתן "
+"לבטל פעולה זו."
 msgstr[3] ""
-"פעולה זו תסיר {count} WebApps ואת רשומות שולחן העבודה שלהן. לא ניתן לבטל "
-"פעולה זו."
+"פעולה זו תסיר {count} יישומי אינטרנט ואת רשומות שולחן העבודה שלהם. לא ניתן "
+"לבטל פעולה זו."
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 444
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:239
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:247
-#, fuzzy
-#| msgid "{count} WebApps removed"
 msgid "{count} WebApp removed"
 msgid_plural "{count} WebApps removed"
-msgstr[0] "{count} WebApps הוסרו"
-msgstr[1] "{count} WebApps הוסרו"
-msgstr[2] "{count} WebApps הוסרו"
-msgstr[3] "{count} WebApps הוסרו"
+msgstr[0] "{count} יישום אינטרנט הוסר"
+msgstr[1] "{count} יישומי אינטרנט הוסרו"
+msgstr[2] "{count} יישומי אינטרנט הוסרו"
+msgstr[3] "{count} יישומי אינטרנט הוסרו"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 444
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:253
-#, fuzzy
-#| msgid "{count} WebApps removed"
 msgid "{count} could not be removed"
 msgid_plural "{count} could not be removed"
-msgstr[0] "{count} WebApps הוסרו"
-msgstr[1] "{count} WebApps הוסרו"
-msgstr[2] "{count} WebApps הוסרו"
-msgstr[3] "{count} WebApps הוסרו"
+msgstr[0] "לא ניתן היה להסיר {count}"
+msgstr[1] "לא ניתן היה להסיר {count}"
+msgstr[2] "לא ניתן היה להסיר {count}"
+msgstr[3] "לא ניתן היה להסיר {count}"
 
 #: crates/webapps-manager/src/window/component.rs:89
 msgid "Detecting installed browsers…"
@@ -823,11 +807,11 @@ msgstr "שמור קובץ"
 
 #: crates/webapps-viewer/src/window/navigation/webview.rs:141
 msgid "Open in Another Application?"
-msgstr ""
+msgstr "לפתוח ביישום אחר?"
 
 #: crates/webapps-viewer/src/window/navigation/webview.rs:146
 msgid "Open"
-msgstr ""
+msgstr "פתח"
 
 #: crates/webapps-viewer/src/window/permissions/mod.rs:111
 msgid "Camera Access"
@@ -916,52 +900,48 @@ msgstr "סגור חלון"
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
 #: crates/webapps-core/src/models/webapp/types/categories.rs:58
-#, fuzzy
-#| msgid "No WebApps"
 msgid "WebApps"
-msgstr "אין יישומי אינטרנט"
+msgstr "יישומי אינטרנט"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:59
 msgid "Internet"
-msgstr ""
+msgstr "אינטרנט"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:60
 msgid "Office"
-msgstr ""
+msgstr "משרד"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:61
-#, fuzzy
-#| msgid "Developer Tools"
 msgid "Development"
-msgstr "כלי פיתוח"
+msgstr "פיתוח"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:62
 msgid "Graphics"
-msgstr ""
+msgstr "גרפיקה"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:63
 msgid "Audio & Video"
-msgstr ""
+msgstr "שמע ווידאו"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:64
 msgid "Games"
-msgstr ""
+msgstr "משחקים"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:65
 msgid "Utilities"
-msgstr ""
+msgstr "כלי עזר"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:66
 msgid "System"
-msgstr ""
+msgstr "מערכת"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:67
 msgid "Education"
-msgstr ""
+msgstr "חינוך"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:68
 msgid "Science"
-msgstr ""
+msgstr "מדע"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 444

@@ -115,23 +115,19 @@ msgstr "Adaugă WebApp"
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
 #: crates/webapps-manager/src/relm4_window/empty.rs:24
-#, fuzzy
-#| msgid "No WebApps yet"
 msgid "No WebApps Match"
-msgstr "Nu există încă WebApps"
+msgstr "Nicio aplicație web nu corespunde"
 
 #: crates/webapps-manager/src/relm4_window/empty.rs:25
 msgid "Try a different name or address."
-msgstr ""
+msgstr "Încearcă alt nume sau altă adresă."
 
 #: crates/webapps-manager/src/relm4_window/list.rs:176
-#, fuzzy
-#| msgid "{} results"
 msgid "{} result"
 msgid_plural "{} results"
-msgstr[0] "Rezultate: {}"
-msgstr[1] "Rezultate: {}"
-msgstr[2] "Rezultate: {}"
+msgstr[0] "{} rezultat"
+msgstr[1] "{} rezultate"
+msgstr[2] "{} de rezultate"
 
 #: crates/webapps-manager/src/relm4_window/row.rs:118
 msgid "Change browser"
@@ -192,23 +188,21 @@ msgstr "Necesită browser extern (DRM)"
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:77
 msgid "Enter a name"
-msgstr ""
+msgstr "Introdu un nume"
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:79
 msgid "Enter a valid web address"
-msgstr ""
+msgstr "Introdu o adresă web validă"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 264
 #: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:84
-#, fuzzy
-#| msgid "Profile Name"
 msgid "Enter a profile name"
-msgstr "Nume profil"
+msgstr "Introdu un nume de profil"
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:86
 msgid "A profile name cannot be . or .. or contain /"
-msgstr ""
+msgstr "Un nume de profil nu poate fi . sau .. și nu poate conține /"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 445
@@ -218,7 +212,7 @@ msgstr "Salvarea WebApp a eșuat"
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:132
 msgid "Could not reach the site to detect its name and icon."
-msgstr ""
+msgstr "Site-ul nu a putut fi accesat pentru a-i detecta numele și pictograma."
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:159
 msgid "Icon candidate {n}"
@@ -280,6 +274,7 @@ msgstr "Browser"
 #: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:79
 msgid "Internal Browser, which cannot play this site's protected media"
 msgstr ""
+"Browser intern, care nu poate reda conținutul media protejat al acestui site"
 
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
@@ -450,20 +445,18 @@ msgstr "Exportul a eșuat"
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 62
 #: crates/webapps-manager/src/window/actions/import_export.rs:70
-#, fuzzy
-#| msgid "Import WebApps"
 msgid "Imported {count} WebApp."
 msgid_plural "Imported {count} WebApps."
-msgstr[0] "Importă aplicații web"
-msgstr[1] "Importă aplicații web"
-msgstr[2] "Importă aplicații web"
+msgstr[0] "A fost importată {count} aplicație web."
+msgstr[1] "Au fost importate {count} aplicații web."
+msgstr[2] "Au fost importate {count} de aplicații web."
 
 #: crates/webapps-manager/src/window/actions/import_export.rs:79
 msgid "Skipped {count} duplicate."
 msgid_plural "Skipped {count} duplicates."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "A fost omis {count} duplicat."
+msgstr[1] "Au fost omise {count} duplicate."
+msgstr[2] "Au fost omise {count} de duplicate."
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
@@ -590,47 +583,39 @@ msgid "Remove Selected WebApps?"
 msgstr "Elimini WebApps-urile selectate?"
 
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:196
-#, fuzzy
-#| msgid ""
-#| "This will remove {count} WebApps and their desktop entries. This cannot "
-#| "be undone."
 msgid ""
 "This will remove {count} WebApp and its desktop entry. This cannot be undone."
 msgid_plural ""
 "This will remove {count} WebApps and their desktop entries. This cannot be "
 "undone."
 msgstr[0] ""
-"Acest lucru va elimina {count} WebApps și intrările lor desktop. Această "
+"Acest lucru va elimina {count} aplicație web și intrarea ei desktop. Această "
 "acțiune nu poate fi anulată."
 msgstr[1] ""
-"Acest lucru va elimina {count} WebApps și intrările lor desktop. Această "
-"acțiune nu poate fi anulată."
+"Acest lucru va elimina {count} aplicații web și intrările lor desktop. "
+"Această acțiune nu poate fi anulată."
 msgstr[2] ""
-"Acest lucru va elimina {count} WebApps și intrările lor desktop. Această "
-"acțiune nu poate fi anulată."
+"Acest lucru va elimina {count} de aplicații web și intrările lor desktop. "
+"Această acțiune nu poate fi anulată."
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:239
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:247
-#, fuzzy
-#| msgid "{count} WebApps removed"
 msgid "{count} WebApp removed"
 msgid_plural "{count} WebApps removed"
-msgstr[0] "{count} WebApps eliminate"
-msgstr[1] "{count} WebApps eliminate"
-msgstr[2] "{count} WebApps eliminate"
+msgstr[0] "{count} aplicație web eliminată"
+msgstr[1] "{count} aplicații web eliminate"
+msgstr[2] "{count} de aplicații web eliminate"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:253
-#, fuzzy
-#| msgid "{count} WebApps removed"
 msgid "{count} could not be removed"
 msgid_plural "{count} could not be removed"
-msgstr[0] "{count} WebApps eliminate"
-msgstr[1] "{count} WebApps eliminate"
-msgstr[2] "{count} WebApps eliminate"
+msgstr[0] "{count} nu a putut fi eliminată"
+msgstr[1] "{count} nu au putut fi eliminate"
+msgstr[2] "{count} nu au putut fi eliminate"
 
 #: crates/webapps-manager/src/window/component.rs:89
 msgid "Detecting installed browsers…"
@@ -828,11 +813,11 @@ msgstr "Salvează fișierul"
 
 #: crates/webapps-viewer/src/window/navigation/webview.rs:141
 msgid "Open in Another Application?"
-msgstr ""
+msgstr "Deschizi în altă aplicație?"
 
 #: crates/webapps-viewer/src/window/navigation/webview.rs:146
 msgid "Open"
-msgstr ""
+msgstr "Deschide"
 
 #: crates/webapps-viewer/src/window/permissions/mod.rs:111
 msgid "Camera Access"
@@ -922,52 +907,48 @@ msgstr "Închide fereastra"
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
 #: crates/webapps-core/src/models/webapp/types/categories.rs:58
-#, fuzzy
-#| msgid "No WebApps"
 msgid "WebApps"
-msgstr "Fără aplicații web"
+msgstr "Aplicații web"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:59
 msgid "Internet"
-msgstr ""
+msgstr "Internet"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:60
 msgid "Office"
-msgstr ""
+msgstr "Birou"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:61
-#, fuzzy
-#| msgid "Developer Tools"
 msgid "Development"
-msgstr "Instrumente pentru dezvoltatori"
+msgstr "Dezvoltare"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:62
 msgid "Graphics"
-msgstr ""
+msgstr "Grafică"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:63
 msgid "Audio & Video"
-msgstr ""
+msgstr "Audio și video"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:64
 msgid "Games"
-msgstr ""
+msgstr "Jocuri"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:65
 msgid "Utilities"
-msgstr ""
+msgstr "Utilitare"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:66
 msgid "System"
-msgstr ""
+msgstr "Sistem"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:67
 msgid "Education"
-msgstr ""
+msgstr "Educație"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:68
 msgid "Science"
-msgstr ""
+msgstr "Știință"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443

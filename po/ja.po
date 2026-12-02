@@ -114,18 +114,14 @@ msgstr "WebAppを追加"
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
 #: crates/webapps-manager/src/relm4_window/empty.rs:24
-#, fuzzy
-#| msgid "No WebApps yet"
 msgid "No WebApps Match"
-msgstr "まだ WebApps がありません"
+msgstr "一致する WebApps はありません"
 
 #: crates/webapps-manager/src/relm4_window/empty.rs:25
 msgid "Try a different name or address."
-msgstr ""
+msgstr "別の名前またはアドレスを試してください。"
 
 #: crates/webapps-manager/src/relm4_window/list.rs:176
-#, fuzzy
-#| msgid "{} results"
 msgid "{} result"
 msgid_plural "{} results"
 msgstr[0] "{} 件の結果"
@@ -189,23 +185,21 @@ msgstr "外部ブラウザーが必要です (DRM)"
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:77
 msgid "Enter a name"
-msgstr ""
+msgstr "名前を入力してください"
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:79
 msgid "Enter a valid web address"
-msgstr ""
+msgstr "有効なウェブアドレスを入力してください"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 264
 #: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:84
-#, fuzzy
-#| msgid "Profile Name"
 msgid "Enter a profile name"
-msgstr "プロファイル名"
+msgstr "プロファイル名を入力してください"
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:86
 msgid "A profile name cannot be . or .. or contain /"
-msgstr ""
+msgstr "プロファイル名を . または .. にすることや、/ を含めることはできません"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 445
@@ -215,7 +209,7 @@ msgstr "WebApp を保存できませんでした"
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:132
 msgid "Could not reach the site to detect its name and icon."
-msgstr ""
+msgstr "サイトに接続できなかったため、名前とアイコンを検出できませんでした。"
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:159
 msgid "Icon candidate {n}"
@@ -274,7 +268,7 @@ msgstr "ブラウザー"
 
 #: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:79
 msgid "Internal Browser, which cannot play this site's protected media"
-msgstr ""
+msgstr "内蔵ブラウザー (このサイトの保護されたメディアは再生できません)"
 
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
@@ -444,16 +438,14 @@ msgstr "エクスポートに失敗しました"
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 62
 #: crates/webapps-manager/src/window/actions/import_export.rs:70
-#, fuzzy
-#| msgid "Import WebApps"
 msgid "Imported {count} WebApp."
 msgid_plural "Imported {count} WebApps."
-msgstr[0] "ウェブアプリをインポート"
+msgstr[0] "{count} 件の WebApp をインポートしました。"
 
 #: crates/webapps-manager/src/window/actions/import_export.rs:79
 msgid "Skipped {count} duplicate."
 msgid_plural "Skipped {count} duplicates."
-msgstr[0] ""
+msgstr[0] "重複する {count} 件をスキップしました。"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
@@ -577,37 +569,29 @@ msgid "Remove Selected WebApps?"
 msgstr "選択した WebApps を削除しますか？"
 
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:196
-#, fuzzy
-#| msgid ""
-#| "This will remove {count} WebApps and their desktop entries. This cannot "
-#| "be undone."
 msgid ""
 "This will remove {count} WebApp and its desktop entry. This cannot be undone."
 msgid_plural ""
 "This will remove {count} WebApps and their desktop entries. This cannot be "
 "undone."
 msgstr[0] ""
-"これにより {count} 件の WebApps とそのデスクトップエントリーが削除されます。"
-"この操作は元に戻せません。"
+"これにより {count} 件の WebApp とそのデスクトップエントリーが削除されます。こ"
+"の操作は元に戻せません。"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:239
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:247
-#, fuzzy
-#| msgid "{count} WebApps removed"
 msgid "{count} WebApp removed"
 msgid_plural "{count} WebApps removed"
-msgstr[0] "{count} 件の WebApps を削除しました"
+msgstr[0] "{count} 件の WebApp を削除しました"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:253
-#, fuzzy
-#| msgid "{count} WebApps removed"
 msgid "{count} could not be removed"
 msgid_plural "{count} could not be removed"
-msgstr[0] "{count} 件の WebApps を削除しました"
+msgstr[0] "{count} 件を削除できませんでした"
 
 #: crates/webapps-manager/src/window/component.rs:89
 msgid "Detecting installed browsers…"
@@ -805,11 +789,11 @@ msgstr "ファイルを保存"
 
 #: crates/webapps-viewer/src/window/navigation/webview.rs:141
 msgid "Open in Another Application?"
-msgstr ""
+msgstr "別のアプリケーションで開きますか？"
 
 #: crates/webapps-viewer/src/window/navigation/webview.rs:146
 msgid "Open"
-msgstr ""
+msgstr "開く"
 
 #: crates/webapps-viewer/src/window/permissions/mod.rs:111
 msgid "Camera Access"
@@ -898,52 +882,48 @@ msgstr "ウィンドウを閉じる"
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
 #: crates/webapps-core/src/models/webapp/types/categories.rs:58
-#, fuzzy
-#| msgid "No WebApps"
 msgid "WebApps"
-msgstr "ウェブアプリはありません"
+msgstr "WebApps"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:59
 msgid "Internet"
-msgstr ""
+msgstr "インターネット"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:60
 msgid "Office"
-msgstr ""
+msgstr "オフィス"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:61
-#, fuzzy
-#| msgid "Developer Tools"
 msgid "Development"
-msgstr "開発者ツール"
+msgstr "開発"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:62
 msgid "Graphics"
-msgstr ""
+msgstr "グラフィックス"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:63
 msgid "Audio & Video"
-msgstr ""
+msgstr "オーディオとビデオ"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:64
 msgid "Games"
-msgstr ""
+msgstr "ゲーム"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:65
 msgid "Utilities"
-msgstr ""
+msgstr "ユーティリティ"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:66
 msgid "System"
-msgstr ""
+msgstr "システム"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:67
 msgid "Education"
-msgstr ""
+msgstr "教育"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:68
 msgid "Science"
-msgstr ""
+msgstr "科学"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443

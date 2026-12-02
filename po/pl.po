@@ -117,23 +117,19 @@ msgstr "Dodaj WebApp"
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
 #: crates/webapps-manager/src/relm4_window/empty.rs:24
-#, fuzzy
-#| msgid "No WebApps yet"
 msgid "No WebApps Match"
-msgstr "Brak WebApps"
+msgstr "Brak pasujących aplikacji internetowych"
 
 #: crates/webapps-manager/src/relm4_window/empty.rs:25
 msgid "Try a different name or address."
-msgstr ""
+msgstr "Spróbuj innej nazwy lub adresu."
 
 #: crates/webapps-manager/src/relm4_window/list.rs:176
-#, fuzzy
-#| msgid "{} results"
 msgid "{} result"
 msgid_plural "{} results"
-msgstr[0] "Liczba wyników: {}"
-msgstr[1] "Liczba wyników: {}"
-msgstr[2] "Liczba wyników: {}"
+msgstr[0] "{} wynik"
+msgstr[1] "{} wyniki"
+msgstr[2] "{} wyników"
 
 #: crates/webapps-manager/src/relm4_window/row.rs:118
 msgid "Change browser"
@@ -194,23 +190,21 @@ msgstr "Wymaga zewnętrznej przeglądarki (DRM)"
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:77
 msgid "Enter a name"
-msgstr ""
+msgstr "Wprowadź nazwę"
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:79
 msgid "Enter a valid web address"
-msgstr ""
+msgstr "Wprowadź prawidłowy adres internetowy"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 264
 #: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:84
-#, fuzzy
-#| msgid "Profile Name"
 msgid "Enter a profile name"
-msgstr "Nazwa profilu"
+msgstr "Wprowadź nazwę profilu"
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:86
 msgid "A profile name cannot be . or .. or contain /"
-msgstr ""
+msgstr "Nazwa profilu nie może być . ani .. ani zawierać /"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 445
@@ -220,7 +214,7 @@ msgstr "Nie udało się zapisać WebApp"
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:132
 msgid "Could not reach the site to detect its name and icon."
-msgstr ""
+msgstr "Nie udało się połączyć z witryną, aby wykryć jej nazwę i ikonę."
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:159
 msgid "Icon candidate {n}"
@@ -280,6 +274,8 @@ msgstr "Przeglądarka"
 #: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:79
 msgid "Internal Browser, which cannot play this site's protected media"
 msgstr ""
+"Wewnętrzna przeglądarka, która nie odtwarza chronionych multimediów tej "
+"witryny"
 
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
@@ -450,20 +446,18 @@ msgstr "Eksport nie powiódł się"
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 62
 #: crates/webapps-manager/src/window/actions/import_export.rs:70
-#, fuzzy
-#| msgid "Import WebApps"
 msgid "Imported {count} WebApp."
 msgid_plural "Imported {count} WebApps."
-msgstr[0] "Importuj aplikacje internetowe"
-msgstr[1] "Importuj aplikacje internetowe"
-msgstr[2] "Importuj aplikacje internetowe"
+msgstr[0] "Zaimportowano {count} aplikację internetową."
+msgstr[1] "Zaimportowano {count} aplikacje internetowe."
+msgstr[2] "Zaimportowano {count} aplikacji internetowych."
 
 #: crates/webapps-manager/src/window/actions/import_export.rs:79
 msgid "Skipped {count} duplicate."
 msgid_plural "Skipped {count} duplicates."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Pominięto {count} duplikat."
+msgstr[1] "Pominięto {count} duplikaty."
+msgstr[2] "Pominięto {count} duplikatów."
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
@@ -589,47 +583,39 @@ msgid "Remove Selected WebApps?"
 msgstr "Usunąć zaznaczone WebApps?"
 
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:196
-#, fuzzy
-#| msgid ""
-#| "This will remove {count} WebApps and their desktop entries. This cannot "
-#| "be undone."
 msgid ""
 "This will remove {count} WebApp and its desktop entry. This cannot be undone."
 msgid_plural ""
 "This will remove {count} WebApps and their desktop entries. This cannot be "
 "undone."
 msgstr[0] ""
-"Spowoduje to usunięcie {count} WebApps i ich wpisów desktopowych. Tej akcji "
-"nie można cofnąć."
+"Spowoduje to usunięcie {count} aplikacji internetowej i jej skrótu w menu "
+"aplikacji. Tej akcji nie można cofnąć."
 msgstr[1] ""
-"Spowoduje to usunięcie {count} WebApps i ich wpisów desktopowych. Tej akcji "
-"nie można cofnąć."
+"Spowoduje to usunięcie {count} aplikacji internetowych i ich skrótów w menu "
+"aplikacji. Tej akcji nie można cofnąć."
 msgstr[2] ""
-"Spowoduje to usunięcie {count} WebApps i ich wpisów desktopowych. Tej akcji "
-"nie można cofnąć."
+"Spowoduje to usunięcie {count} aplikacji internetowych i ich skrótów w menu "
+"aplikacji. Tej akcji nie można cofnąć."
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:239
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:247
-#, fuzzy
-#| msgid "{count} WebApps removed"
 msgid "{count} WebApp removed"
 msgid_plural "{count} WebApps removed"
-msgstr[0] "Usunięto {count} WebApps"
-msgstr[1] "Usunięto {count} WebApps"
-msgstr[2] "Usunięto {count} WebApps"
+msgstr[0] "Usunięto {count} aplikację internetową"
+msgstr[1] "Usunięto {count} aplikacje internetowe"
+msgstr[2] "Usunięto {count} aplikacji internetowych"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:253
-#, fuzzy
-#| msgid "{count} WebApps removed"
 msgid "{count} could not be removed"
 msgid_plural "{count} could not be removed"
-msgstr[0] "Usunięto {count} WebApps"
-msgstr[1] "Usunięto {count} WebApps"
-msgstr[2] "Usunięto {count} WebApps"
+msgstr[0] "Nie udało się usunąć {count}"
+msgstr[1] "Nie udało się usunąć {count}"
+msgstr[2] "Nie udało się usunąć {count}"
 
 #: crates/webapps-manager/src/window/component.rs:89
 msgid "Detecting installed browsers…"
@@ -827,11 +813,11 @@ msgstr "Zapisz plik"
 
 #: crates/webapps-viewer/src/window/navigation/webview.rs:141
 msgid "Open in Another Application?"
-msgstr ""
+msgstr "Otworzyć w innej aplikacji?"
 
 #: crates/webapps-viewer/src/window/navigation/webview.rs:146
 msgid "Open"
-msgstr ""
+msgstr "Otwórz"
 
 #: crates/webapps-viewer/src/window/permissions/mod.rs:111
 msgid "Camera Access"
@@ -920,52 +906,48 @@ msgstr "Zamknij okno"
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
 #: crates/webapps-core/src/models/webapp/types/categories.rs:58
-#, fuzzy
-#| msgid "No WebApps"
 msgid "WebApps"
-msgstr "Brak aplikacji internetowych"
+msgstr "Aplikacje internetowe"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:59
 msgid "Internet"
-msgstr ""
+msgstr "Internet"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:60
 msgid "Office"
-msgstr ""
+msgstr "Biuro"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:61
-#, fuzzy
-#| msgid "Developer Tools"
 msgid "Development"
-msgstr "Narzędzia deweloperskie"
+msgstr "Programowanie"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:62
 msgid "Graphics"
-msgstr ""
+msgstr "Grafika"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:63
 msgid "Audio & Video"
-msgstr ""
+msgstr "Dźwięk i wideo"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:64
 msgid "Games"
-msgstr ""
+msgstr "Gry"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:65
 msgid "Utilities"
-msgstr ""
+msgstr "Narzędzia"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:66
 msgid "System"
-msgstr ""
+msgstr "System"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:67
 msgid "Education"
-msgstr ""
+msgstr "Edukacja"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:68
 msgid "Science"
-msgstr ""
+msgstr "Nauka"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443

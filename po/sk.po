@@ -115,23 +115,19 @@ msgstr "Pridať WebApp"
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
 #: crates/webapps-manager/src/relm4_window/empty.rs:24
-#, fuzzy
-#| msgid "No WebApps yet"
 msgid "No WebApps Match"
-msgstr "Zatiaľ žiadne WebApps"
+msgstr "Žiadne zodpovedajúce webové aplikácie"
 
 #: crates/webapps-manager/src/relm4_window/empty.rs:25
 msgid "Try a different name or address."
-msgstr ""
+msgstr "Skúste iný názov alebo adresu."
 
 #: crates/webapps-manager/src/relm4_window/list.rs:176
-#, fuzzy
-#| msgid "{} results"
 msgid "{} result"
 msgid_plural "{} results"
-msgstr[0] "Počet výsledkov: {}"
-msgstr[1] "Počet výsledkov: {}"
-msgstr[2] "Počet výsledkov: {}"
+msgstr[0] "{} výsledkov"
+msgstr[1] "{} výsledok"
+msgstr[2] "{} výsledky"
 
 #: crates/webapps-manager/src/relm4_window/row.rs:118
 msgid "Change browser"
@@ -192,23 +188,21 @@ msgstr "Vyžaduje externý prehliadač (DRM)"
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:77
 msgid "Enter a name"
-msgstr ""
+msgstr "Zadajte názov"
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:79
 msgid "Enter a valid web address"
-msgstr ""
+msgstr "Zadajte platnú webovú adresu"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 264
 #: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:84
-#, fuzzy
-#| msgid "Profile Name"
 msgid "Enter a profile name"
-msgstr "Názov profilu"
+msgstr "Zadajte názov profilu"
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:86
 msgid "A profile name cannot be . or .. or contain /"
-msgstr ""
+msgstr "Názov profilu nemôže byť . ani .. ani obsahovať /"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 445
@@ -219,6 +213,7 @@ msgstr "Nepodarilo sa uložiť webovú aplikáciu"
 #: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:132
 msgid "Could not reach the site to detect its name and icon."
 msgstr ""
+"Stránku sa nepodarilo kontaktovať, a preto nemožno zistiť jej názov a ikonu."
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:159
 msgid "Icon candidate {n}"
@@ -278,6 +273,7 @@ msgstr "Prehliadač"
 #: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:79
 msgid "Internal Browser, which cannot play this site's protected media"
 msgstr ""
+"Interný prehliadač, ktorý nedokáže prehrať chránené médiá tejto stránky"
 
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
@@ -447,20 +443,18 @@ msgstr "Export zlyhal"
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 62
 #: crates/webapps-manager/src/window/actions/import_export.rs:70
-#, fuzzy
-#| msgid "Import WebApps"
 msgid "Imported {count} WebApp."
 msgid_plural "Imported {count} WebApps."
-msgstr[0] "Importovať webové aplikácie"
-msgstr[1] "Importovať webové aplikácie"
-msgstr[2] "Importovať webové aplikácie"
+msgstr[0] "Importovaných {count} webových aplikácií."
+msgstr[1] "Importovaná {count} webová aplikácia."
+msgstr[2] "Importované {count} webové aplikácie."
 
 #: crates/webapps-manager/src/window/actions/import_export.rs:79
 msgid "Skipped {count} duplicate."
 msgid_plural "Skipped {count} duplicates."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Preskočených {count} duplikátov."
+msgstr[1] "Preskočený {count} duplikát."
+msgstr[2] "Preskočené {count} duplikáty."
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
@@ -585,47 +579,39 @@ msgid "Remove Selected WebApps?"
 msgstr "Odstrániť vybrané WebApps?"
 
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:196
-#, fuzzy
-#| msgid ""
-#| "This will remove {count} WebApps and their desktop entries. This cannot "
-#| "be undone."
 msgid ""
 "This will remove {count} WebApp and its desktop entry. This cannot be undone."
 msgid_plural ""
 "This will remove {count} WebApps and their desktop entries. This cannot be "
 "undone."
 msgstr[0] ""
-"Týmto sa odstráni {count} WebApps a ich desktopové položky. Túto akciu "
-"nemožno vrátiť späť."
+"Týmto sa odstráni {count} webových aplikácií a ich desktopové položky. Túto "
+"akciu nemožno vrátiť späť."
 msgstr[1] ""
-"Týmto sa odstráni {count} WebApps a ich desktopové položky. Túto akciu "
-"nemožno vrátiť späť."
+"Týmto sa odstráni {count} webová aplikácia a jej desktopová položka. Túto "
+"akciu nemožno vrátiť späť."
 msgstr[2] ""
-"Týmto sa odstráni {count} WebApps a ich desktopové položky. Túto akciu "
-"nemožno vrátiť späť."
+"Týmto sa odstránia {count} webové aplikácie a ich desktopové položky. Túto "
+"akciu nemožno vrátiť späť."
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:239
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:247
-#, fuzzy
-#| msgid "{count} WebApps removed"
 msgid "{count} WebApp removed"
 msgid_plural "{count} WebApps removed"
-msgstr[0] "Odstránených {count} WebApps"
-msgstr[1] "Odstránených {count} WebApps"
-msgstr[2] "Odstránených {count} WebApps"
+msgstr[0] "Odstránených {count} webových aplikácií"
+msgstr[1] "Odstránená {count} webová aplikácia"
+msgstr[2] "Odstránené {count} webové aplikácie"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:253
-#, fuzzy
-#| msgid "{count} WebApps removed"
 msgid "{count} could not be removed"
 msgid_plural "{count} could not be removed"
-msgstr[0] "Odstránených {count} WebApps"
-msgstr[1] "Odstránených {count} WebApps"
-msgstr[2] "Odstránených {count} WebApps"
+msgstr[0] "{count} sa nepodarilo odstrániť"
+msgstr[1] "{count} sa nepodarilo odstrániť"
+msgstr[2] "{count} sa nepodarilo odstrániť"
 
 #: crates/webapps-manager/src/window/component.rs:89
 msgid "Detecting installed browsers…"
@@ -823,11 +809,11 @@ msgstr "Uložiť súbor"
 
 #: crates/webapps-viewer/src/window/navigation/webview.rs:141
 msgid "Open in Another Application?"
-msgstr ""
+msgstr "Otvoriť v inej aplikácii?"
 
 #: crates/webapps-viewer/src/window/navigation/webview.rs:146
 msgid "Open"
-msgstr ""
+msgstr "Otvoriť"
 
 #: crates/webapps-viewer/src/window/permissions/mod.rs:111
 msgid "Camera Access"
@@ -916,52 +902,48 @@ msgstr "Zavrieť okno"
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
 #: crates/webapps-core/src/models/webapp/types/categories.rs:58
-#, fuzzy
-#| msgid "No WebApps"
 msgid "WebApps"
-msgstr "Žiadne webové aplikácie"
+msgstr "Webové aplikácie"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:59
 msgid "Internet"
-msgstr ""
+msgstr "Internet"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:60
 msgid "Office"
-msgstr ""
+msgstr "Kancelária"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:61
-#, fuzzy
-#| msgid "Developer Tools"
 msgid "Development"
-msgstr "Nástroje pre vývojárov"
+msgstr "Vývoj"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:62
 msgid "Graphics"
-msgstr ""
+msgstr "Grafika"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:63
 msgid "Audio & Video"
-msgstr ""
+msgstr "Zvuk a video"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:64
 msgid "Games"
-msgstr ""
+msgstr "Hry"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:65
 msgid "Utilities"
-msgstr ""
+msgstr "Nástroje"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:66
 msgid "System"
-msgstr ""
+msgstr "Systém"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:67
 msgid "Education"
-msgstr ""
+msgstr "Vzdelávanie"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:68
 msgid "Science"
-msgstr ""
+msgstr "Veda"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443

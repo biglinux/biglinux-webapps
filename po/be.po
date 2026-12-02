@@ -81,23 +81,19 @@ msgid "Add WebApp"
 msgstr "Дадаць вэб-праграму"
 
 #: crates/webapps-manager/src/relm4_window/empty.rs:24
-#, fuzzy
-#| msgid "No WebApps yet"
 msgid "No WebApps Match"
-msgstr "Вэб-праграм пакуль няма"
+msgstr "Няма адпаведных вэб-праграм"
 
 #: crates/webapps-manager/src/relm4_window/empty.rs:25
 msgid "Try a different name or address."
-msgstr ""
+msgstr "Паспрабуйце іншую назву або адрас."
 
 #: crates/webapps-manager/src/relm4_window/list.rs:176
-#, fuzzy
-#| msgid "{} results"
 msgid "{} result"
 msgid_plural "{} results"
-msgstr[0] "Вынікі: {}"
-msgstr[1] "Вынікі: {}"
-msgstr[2] "Вынікі: {}"
+msgstr[0] "{} вынік"
+msgstr[1] "{} вынікі"
+msgstr[2] "{} вынікаў"
 
 #: crates/webapps-manager/src/relm4_window/row.rs:118
 msgid "Change browser"
@@ -144,21 +140,19 @@ msgstr "Патрэбны знешні браўзер (DRM)"
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:77
 msgid "Enter a name"
-msgstr ""
+msgstr "Увядзіце назву"
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:79
 msgid "Enter a valid web address"
-msgstr ""
+msgstr "Увядзіце правільны вэб-адрас"
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:84
-#, fuzzy
-#| msgid "Profile Name"
 msgid "Enter a profile name"
-msgstr "Назва профілю"
+msgstr "Увядзіце назву профілю"
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:86
 msgid "A profile name cannot be . or .. or contain /"
-msgstr ""
+msgstr "Назва профілю не можа быць . або .. ці змяшчаць /"
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:134
 msgid "Failed to save webapp"
@@ -166,7 +160,7 @@ msgstr "Не ўдалося захаваць вэб-праграму"
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:132
 msgid "Could not reach the site to detect its name and icon."
-msgstr ""
+msgstr "Не ўдалося звязацца з сайтам, каб вызначыць яго назву і значок."
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:159
 msgid "Icon candidate {n}"
@@ -212,6 +206,7 @@ msgstr "Браўзер"
 #: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:79
 msgid "Internal Browser, which cannot play this site's protected media"
 msgstr ""
+"Убудаваны браўзер, які не можа прайграваць абаронены змест гэтага сайта"
 
 #: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:92
 msgid "Use named profile"
@@ -333,20 +328,18 @@ msgid "Export failed"
 msgstr "Не ўдалося экспартаваць"
 
 #: crates/webapps-manager/src/window/actions/import_export.rs:70
-#, fuzzy
-#| msgid "Import WebApps"
 msgid "Imported {count} WebApp."
 msgid_plural "Imported {count} WebApps."
-msgstr[0] "Імпартаваць вэб-праграмы"
-msgstr[1] "Імпартаваць вэб-праграмы"
-msgstr[2] "Імпартаваць вэб-праграмы"
+msgstr[0] "Імпартавана {count} вэб-праграма."
+msgstr[1] "Імпартавана {count} вэб-праграмы."
+msgstr[2] "Імпартавана {count} вэб-праграм."
 
 #: crates/webapps-manager/src/window/actions/import_export.rs:79
 msgid "Skipped {count} duplicate."
 msgid_plural "Skipped {count} duplicates."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Прапушчаны {count} дублікат."
+msgstr[1] "Прапушчана {count} дублікаты."
+msgstr[2] "Прапушчана {count} дублікатаў."
 
 #: crates/webapps-manager/src/window/actions/import_export.rs:89
 msgid "No WebApps"
@@ -427,43 +420,35 @@ msgid "Remove Selected WebApps?"
 msgstr "Выдаліць выбраныя вэб-праграмы?"
 
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:196
-#, fuzzy
-#| msgid ""
-#| "This will remove {count} WebApps and their desktop entries. This cannot "
-#| "be undone."
 msgid ""
 "This will remove {count} WebApp and its desktop entry. This cannot be undone."
 msgid_plural ""
 "This will remove {count} WebApps and their desktop entries. This cannot be "
 "undone."
 msgstr[0] ""
-"Гэта выдаліць вэб-праграмы ({count}) і іх запісы ў меню праграм. Гэта "
-"дзеянне нельга скасаваць."
+"Гэта выдаліць {count} вэб-праграму і яе запіс у меню праграм. Гэта дзеянне "
+"нельга скасаваць."
 msgstr[1] ""
-"Гэта выдаліць вэб-праграмы ({count}) і іх запісы ў меню праграм. Гэта "
-"дзеянне нельга скасаваць."
+"Гэта выдаліць {count} вэб-праграмы і іх запісы ў меню праграм. Гэта дзеянне "
+"нельга скасаваць."
 msgstr[2] ""
-"Гэта выдаліць вэб-праграмы ({count}) і іх запісы ў меню праграм. Гэта "
-"дзеянне нельга скасаваць."
+"Гэта выдаліць {count} вэб-праграм і іх запісы ў меню праграм. Гэта дзеянне "
+"нельга скасаваць."
 
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:239
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:247
-#, fuzzy
-#| msgid "{count} WebApps removed"
 msgid "{count} WebApp removed"
 msgid_plural "{count} WebApps removed"
-msgstr[0] "Выдалена вэб-праграм: {count}"
-msgstr[1] "Выдалена вэб-праграм: {count}"
-msgstr[2] "Выдалена вэб-праграм: {count}"
+msgstr[0] "Выдалена {count} вэб-праграма"
+msgstr[1] "Выдалена {count} вэб-праграмы"
+msgstr[2] "Выдалена {count} вэб-праграм"
 
 #: crates/webapps-manager/src/window/actions/remove_multiple.rs:253
-#, fuzzy
-#| msgid "{count} WebApps removed"
 msgid "{count} could not be removed"
 msgid_plural "{count} could not be removed"
-msgstr[0] "Выдалена вэб-праграм: {count}"
-msgstr[1] "Выдалена вэб-праграм: {count}"
-msgstr[2] "Выдалена вэб-праграм: {count}"
+msgstr[0] "Не ўдалося выдаліць {count}"
+msgstr[1] "Не ўдалося выдаліць {count}"
+msgstr[2] "Не ўдалося выдаліць {count}"
 
 #: crates/webapps-manager/src/window/component.rs:89
 msgid "Detecting installed browsers…"
@@ -623,11 +608,11 @@ msgstr "Захаваць файл"
 
 #: crates/webapps-viewer/src/window/navigation/webview.rs:141
 msgid "Open in Another Application?"
-msgstr ""
+msgstr "Адкрыць у іншай праграме?"
 
 #: crates/webapps-viewer/src/window/navigation/webview.rs:146
 msgid "Open"
-msgstr ""
+msgstr "Адкрыць"
 
 #: crates/webapps-viewer/src/window/permissions/mod.rs:111
 msgid "Camera Access"
@@ -716,52 +701,48 @@ msgid "Close window"
 msgstr "Закрыць акно"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:58
-#, fuzzy
-#| msgid "No WebApps"
 msgid "WebApps"
-msgstr "Няма вэб-праграм"
+msgstr "Вэб-праграмы"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:59
 msgid "Internet"
-msgstr ""
+msgstr "Інтэрнэт"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:60
 msgid "Office"
-msgstr ""
+msgstr "Офіс"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:61
-#, fuzzy
-#| msgid "Developer Tools"
 msgid "Development"
-msgstr "Інструменты распрацоўшчыка"
+msgstr "Распрацоўка"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:62
 msgid "Graphics"
-msgstr ""
+msgstr "Графіка"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:63
 msgid "Audio & Video"
-msgstr ""
+msgstr "Аўдыё і відэа"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:64
 msgid "Games"
-msgstr ""
+msgstr "Гульні"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:65
 msgid "Utilities"
-msgstr ""
+msgstr "Утыліты"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:66
 msgid "System"
-msgstr ""
+msgstr "Сістэма"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:67
 msgid "Education"
-msgstr ""
+msgstr "Адукацыя"
 
 #: crates/webapps-core/src/models/webapp/types/categories.rs:68
 msgid "Science"
-msgstr ""
+msgstr "Навука"
 
 #, fuzzy
 #~| msgid "{count} WebApps removed"
