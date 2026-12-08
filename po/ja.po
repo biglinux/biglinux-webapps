@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-webapps\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/biglinux-webapps/issues\n"
-"POT-Creation-Date: 2026-12-02 17:54+0000\n"
+"POT-Creation-Date: 2026-12-08 00:01+0000\n"
 "PO-Revision-Date: 2026-10-03 09:25+0000\n"
 "Last-Translator: Codex (AI-assisted translation review)\n"
 "Language-Team: ja\n"
@@ -20,15 +20,15 @@ msgstr ""
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/browser_dialog.py, line: 50
-#: crates/webapps-manager/src/browser_dialog.rs:38
+#: crates/webapps-manager/src/browser_dialog.rs
 msgid "Select Browser"
 msgstr "ブラウザーを選択"
 
-#: crates/webapps-manager/src/browser_dialog.rs:71
+#: crates/webapps-manager/src/browser_dialog.rs
 msgid "Auto-hide headerbar"
 msgstr "ヘッダーバーを自動的に隠す"
 
-#: crates/webapps-manager/src/browser_dialog.rs:73
+#: crates/webapps-manager/src/browser_dialog.rs
 msgid "Hide the titlebar; reveal it by moving the cursor to the top edge."
 msgstr "タイトルバーを隠します。カーソルを上端に移動すると再び表示されます。"
 
@@ -38,13 +38,12 @@ msgstr "タイトルバーを隠します。カーソルを上端に移動する
 #
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
-#: crates/webapps-manager/src/browser_dialog.rs:151
-#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:38
-#: crates/webapps-manager/src/window/actions/remove_all.rs:24
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:147
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:206
-#: crates/webapps-manager/src/window/list.rs:177
-#: crates/webapps-viewer/src/window/navigation/webview.rs:144
+#: crates/webapps-manager/src/browser_dialog.rs
+#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs
+#: crates/webapps-manager/src/window/actions/remove_all.rs
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
+#: crates/webapps-manager/src/window/list.rs
+#: crates/webapps-viewer/src/window/navigation/webview.rs
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -58,11 +57,11 @@ msgstr "キャンセル"
 # webapps/usr/share/biglinux/webapps/webapps/ui/browser_dialog.py, line: 173
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 638
-#: crates/webapps-manager/src/browser_dialog.rs:152
+#: crates/webapps-manager/src/browser_dialog.rs
 msgid "OK"
 msgstr "OK"
 
-#: crates/webapps-manager/src/browser_dialog.rs:217
+#: crates/webapps-manager/src/browser_dialog.rs
 msgid ""
 "Embedded browser with better system integration. May not work on all "
 "websites."
@@ -70,7 +69,7 @@ msgstr ""
 "システム統合に優れた組み込みブラウザーです。すべての Web サイトで動作するとは"
 "限りません。"
 
-#: crates/webapps-manager/src/browser_dialog.rs:219
+#: crates/webapps-manager/src/browser_dialog.rs
 msgid ""
 "Unavailable: this site requires DRM, which the internal browser does not "
 "support."
@@ -80,18 +79,18 @@ msgstr ""
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/browser_dialog.py, line: 50
-#: crates/webapps-manager/src/browser_dialog.rs:222
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:81
+#: crates/webapps-manager/src/browser_dialog.rs
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs
 msgid "Internal Browser"
 msgstr "内蔵ブラウザー"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
-#: crates/webapps-manager/src/relm4_window/empty.rs:14
+#: crates/webapps-manager/src/relm4_window/empty.rs
 msgid "No WebApps yet"
 msgstr "まだ WebApps がありません"
 
-#: crates/webapps-manager/src/relm4_window/empty.rs:16
+#: crates/webapps-manager/src/relm4_window/empty.rs
 msgid "Turn any website into a desktop app. Press Add to get started."
 msgstr ""
 "あらゆる Web サイトをデスクトップアプリに変換します。開始するには「追加」を押"
@@ -105,135 +104,135 @@ msgstr ""
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 101
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 109
-#: crates/webapps-manager/src/relm4_window/empty.rs:18
-#: crates/webapps-manager/src/window/component.rs:98
-#: crates/webapps-manager/src/window/ui.rs:40
+#: crates/webapps-manager/src/relm4_window/empty.rs
+#: crates/webapps-manager/src/window/component.rs
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Add WebApp"
 msgstr "WebAppを追加"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
-#: crates/webapps-manager/src/relm4_window/empty.rs:24
+#: crates/webapps-manager/src/relm4_window/empty.rs
 msgid "No WebApps Match"
 msgstr "一致する WebApps はありません"
 
-#: crates/webapps-manager/src/relm4_window/empty.rs:25
+#: crates/webapps-manager/src/relm4_window/empty.rs
 msgid "Try a different name or address."
 msgstr "別の名前またはアドレスを試してください。"
 
-#: crates/webapps-manager/src/relm4_window/list.rs:176
+#: crates/webapps-manager/src/relm4_window/list.rs
 msgid "{} result"
 msgid_plural "{} results"
 msgstr[0] "{} 件の結果"
 
-#: crates/webapps-manager/src/relm4_window/row.rs:118
+#: crates/webapps-manager/src/relm4_window/row.rs
 msgid "Change browser"
 msgstr "ブラウザーを変更"
 
-#: crates/webapps-manager/src/relm4_window/row.rs:129
+#: crates/webapps-manager/src/relm4_window/row.rs
 msgid "Edit"
 msgstr "編集"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 353
-#: crates/webapps-manager/src/relm4_window/row.rs:140
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:208
-#: crates/webapps-manager/src/window/list.rs:179
+#: crates/webapps-manager/src/relm4_window/row.rs
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
+#: crates/webapps-manager/src/window/list.rs
 msgid "Remove"
 msgstr "削除"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 27
-#: crates/webapps-manager/src/relm4_window/shell_spec.rs:12
-#: crates/webapps-manager/src/window/actions/about.rs:15
+#: crates/webapps-manager/src/relm4_window/shell_spec.rs
+#: crates/webapps-manager/src/window/actions/about.rs
 msgid "WebApps Manager"
 msgstr "WebApps マネージャー"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/template_gallery.py, line: 50
-#: crates/webapps-manager/src/template_gallery.rs:30
+#: crates/webapps-manager/src/template_gallery.rs
 msgid "Choose a Template"
 msgstr "テンプレートを選択"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/template_gallery.py, line: 56
-#: crates/webapps-manager/src/template_gallery.rs:38
+#: crates/webapps-manager/src/template_gallery.rs
 msgid "Search templates..."
 msgstr "テンプレートを検索…"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/template_gallery.py, line: 63
-#: crates/webapps-manager/src/template_gallery.rs:41
+#: crates/webapps-manager/src/template_gallery.rs
 msgid "Search templates"
 msgstr "テンプレートを検索"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/template_gallery.py, line: 96
-#: crates/webapps-manager/src/template_gallery.rs:108
+#: crates/webapps-manager/src/template_gallery.rs
 msgid "No templates found"
 msgstr "テンプレートが見つかりませんでした。"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/template_gallery.py, line: 94
-#: crates/webapps-manager/src/template_gallery.rs:116
+#: crates/webapps-manager/src/template_gallery.rs
 msgid "Search Results"
 msgstr "検索結果"
 
-#: crates/webapps-manager/src/template_gallery.rs:188
+#: crates/webapps-manager/src/template_gallery.rs
 msgid "Requires external browser (DRM)"
 msgstr "外部ブラウザーが必要です (DRM)"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:77
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs
 msgid "Enter a name"
 msgstr "名前を入力してください"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:79
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs
 msgid "Enter a valid web address"
 msgstr "有効なウェブアドレスを入力してください"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 264
-#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:84
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs
 msgid "Enter a profile name"
 msgstr "プロファイル名を入力してください"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:86
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs
 msgid "A profile name cannot be . or .. or contain /"
 msgstr "プロファイル名を . または .. にすることや、/ を含めることはできません"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 445
-#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:134
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs
 msgid "Failed to save webapp"
 msgstr "WebApp を保存できませんでした"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:132
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs
 msgid "Could not reach the site to detect its name and icon."
 msgstr "サイトに接続できなかったため、名前とアイコンを検出できませんでした。"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:159
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs
 msgid "Icon candidate {n}"
 msgstr "アイコン候補 {n}"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:166
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs
 msgid "Recommended icon"
 msgstr "おすすめのアイコン"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:190
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs
 msgid "No icon with sufficient quality found (minimum 64 × 64 px)."
 msgstr "十分な品質のアイコンが見つかりません（最小 64 × 64 px）。"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:233
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs
 msgid "Select Icon"
 msgstr "アイコンを選択"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:235
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs
 msgid "Images"
 msgstr "画像"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 290
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs:21
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs
 msgid "Application Icon"
 msgstr "アプリケーションアイコン"
 
@@ -245,28 +244,28 @@ msgstr "アプリケーションアイコン"
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 179
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 240
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs:27
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:38
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs
 msgid "Select"
 msgstr "選択"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs:39
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs
 msgid "Detected icon candidates"
 msgstr "検出されたアイコン候補"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 221
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs:49
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs
 msgid "Category"
 msgstr "カテゴリ"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 226
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:26
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs
 msgid "Browser"
 msgstr "ブラウザー"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:79
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs
 msgid "Internal Browser, which cannot play this site's protected media"
 msgstr "内蔵ブラウザー (このサイトの保護されたメディアは再生できません)"
 
@@ -276,11 +275,11 @@ msgstr "内蔵ブラウザー (このサイトの保護されたメディアは�
 #
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:92
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs
 msgid "Use named profile"
 msgstr "名前付きプロファイルを使用"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:94
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs
 msgid ""
 "By default, each webapp is isolated. A name shares sessions with webapps "
 "using the same browser and profile."
@@ -290,25 +289,25 @@ msgstr ""
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 264
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:103
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs
 msgid "Profile Name"
 msgstr "プロファイル名"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 152
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs:16
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs
 msgid "URL"
 msgstr "URL"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 156
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs:19
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs
 msgid "Detect"
 msgstr "検出"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 157
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs:20
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs
 msgid "Detect name and icon from website"
 msgstr "ウェブサイトの名前とアイコンを検出"
 
@@ -316,12 +315,12 @@ msgstr "ウェブサイトの名前とアイコンを検出"
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 166
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 480
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs:25
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs
 msgid "Name"
 msgstr "名前"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:20
-#: crates/webapps-manager/src/window/shortcuts_window.rs:19
+#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs
+#: crates/webapps-manager/src/window/shortcuts_window.rs
 msgid "New WebApp"
 msgstr "新しい WebApp"
 
@@ -333,7 +332,7 @@ msgstr "新しい WebApp"
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 46
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 101
-#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:22
+#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs
 msgid "Edit WebApp"
 msgstr "ウェブアプリを編集する"
 
@@ -343,13 +342,13 @@ msgstr "ウェブアプリを編集する"
 #
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
-#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:39
+#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs
 msgid "Save"
 msgstr "保存"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 336
-#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:54
+#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs
 msgid "Loading…"
 msgstr "読み込み中…"
 
@@ -357,17 +356,17 @@ msgstr "読み込み中…"
 # webapps/usr/share/biglinux/webapps/webapps/ui/welcome_dialog.py, line: 22
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/welcome_dialog.py, line: 94
-#: crates/webapps-manager/src/welcome_dialog.rs:22
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Welcome to WebApps Manager"
 msgstr "WebApps マネージャーへようこそ"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/welcome_dialog.py, line: 152
-#: crates/webapps-manager/src/welcome_dialog.rs:23
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Let's Start"
 msgstr "始めましょう"
 
-#: crates/webapps-manager/src/welcome_dialog.rs:35
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid ""
 "WebApps run your favorite websites in their own dedicated window, for a "
 "focused, app-like experience."
@@ -375,87 +374,87 @@ msgstr ""
 "WebAppsはお気に入りのウェブサイトを専用ウィンドウで実行し、集中して使えるアプ"
 "リのような体験を提供します。"
 
-#: crates/webapps-manager/src/welcome_dialog.rs:48
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Benefits"
 msgstr "利点"
 
-#: crates/webapps-manager/src/welcome_dialog.rs:53
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Focus"
 msgstr "集中"
 
-#: crates/webapps-manager/src/welcome_dialog.rs:54
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Work without the distractions of other browser tabs"
 msgstr "他のブラウザータブに気を取られずに作業できます"
 
-#: crates/webapps-manager/src/welcome_dialog.rs:58
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Desktop Integration"
 msgstr "デスクトップ統合"
 
-#: crates/webapps-manager/src/welcome_dialog.rs:59
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Quick access from your application menu"
 msgstr "アプリケーションメニューからすばやくアクセス"
 
-#: crates/webapps-manager/src/welcome_dialog.rs:63
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Isolated Profiles"
 msgstr "分離されたプロファイル"
 
-#: crates/webapps-manager/src/welcome_dialog.rs:64
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Each webapp can have its own cookies and settings"
 msgstr "各WebAppは独自のクッキーと設定を持てます"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/welcome_dialog.py, line: 141
-#: crates/webapps-manager/src/welcome_dialog.rs:70
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Don't show this again"
 msgstr "これを再表示しない"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 62
-#: crates/webapps-manager/src/window/actions/import_export.rs:17
-#: crates/webapps-manager/src/window/ui.rs:94
+#: crates/webapps-manager/src/window/actions/import_export.rs
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Import WebApps"
 msgstr "ウェブアプリをインポート"
 
-#: crates/webapps-manager/src/window/actions/import_export.rs:18
+#: crates/webapps-manager/src/window/actions/import_export.rs
 msgid "ZIP files"
 msgstr "ZIPファイル"
 
-#: crates/webapps-manager/src/window/actions/import_export.rs:32
+#: crates/webapps-manager/src/window/actions/import_export.rs
 msgid "Import failed"
 msgstr "インポートに失敗しました"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 61
-#: crates/webapps-manager/src/window/actions/import_export.rs:46
-#: crates/webapps-manager/src/window/ui.rs:95
+#: crates/webapps-manager/src/window/actions/import_export.rs
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Export WebApps"
 msgstr "Webアプリをエクスポート"
 
-#: crates/webapps-manager/src/window/actions/import_export.rs:59
+#: crates/webapps-manager/src/window/actions/import_export.rs
 msgid "Export failed"
 msgstr "エクスポートに失敗しました"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 62
-#: crates/webapps-manager/src/window/actions/import_export.rs:70
+#: crates/webapps-manager/src/window/actions/import_export.rs
 msgid "Imported {count} WebApp."
 msgid_plural "Imported {count} WebApps."
 msgstr[0] "{count} 件の WebApp をインポートしました。"
 
-#: crates/webapps-manager/src/window/actions/import_export.rs:79
+#: crates/webapps-manager/src/window/actions/import_export.rs
 msgid "Skipped {count} duplicate."
 msgid_plural "Skipped {count} duplicates."
 msgstr[0] "重複する {count} 件をスキップしました。"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
-#: crates/webapps-manager/src/window/actions/import_export.rs:89
+#: crates/webapps-manager/src/window/actions/import_export.rs
 msgid "No WebApps"
 msgstr "ウェブアプリはありません"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 166
-#: crates/webapps-manager/src/window/actions/import_export.rs:91
+#: crates/webapps-manager/src/window/actions/import_export.rs
 msgid "WebApps exported successfully"
 msgstr "WebAppsが正常にエクスポートされました"
 
@@ -463,29 +462,29 @@ msgstr "WebAppsが正常にエクスポートされました"
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 68
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 389
-#: crates/webapps-manager/src/window/actions/remove_all.rs:22
-#: crates/webapps-manager/src/window/ui.rs:110
+#: crates/webapps-manager/src/window/actions/remove_all.rs
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Remove All WebApps"
 msgstr "すべてのWebアプリを削除"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 346
-#: crates/webapps-manager/src/window/actions/remove_all.rs:23
+#: crates/webapps-manager/src/window/actions/remove_all.rs
 msgid ""
 "Are you sure you want to remove all your WebApps? This action cannot be "
 "undone."
 msgstr ""
 "すべての WebApps を削除してもよろしいですか？この操作は元に戻せません。"
 
-#: crates/webapps-manager/src/window/actions/remove_all.rs:26
+#: crates/webapps-manager/src/window/actions/remove_all.rs
 msgid "Continue"
 msgstr "続行"
 
-#: crates/webapps-manager/src/window/actions/remove_all.rs:43
+#: crates/webapps-manager/src/window/actions/remove_all.rs
 msgid "Final Confirmation"
 msgstr "最終確認"
 
-#: crates/webapps-manager/src/window/actions/remove_all.rs:44
+#: crates/webapps-manager/src/window/actions/remove_all.rs
 msgid "Are you ABSOLUTELY sure you want to remove ALL your WebApps?"
 msgstr "本当にすべての WebApps を削除してよろしいですか？"
 
@@ -495,31 +494,31 @@ msgstr "本当にすべての WebApps を削除してよろしいですか？"
 #
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
-#: crates/webapps-manager/src/window/actions/remove_all.rs:45
+#: crates/webapps-manager/src/window/actions/remove_all.rs
 msgid "No, Cancel"
 msgstr "いいえ、キャンセル"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 353
-#: crates/webapps-manager/src/window/actions/remove_all.rs:47
+#: crates/webapps-manager/src/window/actions/remove_all.rs
 msgid "Yes, Remove All"
 msgstr "はい、すべて削除"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443
-#: crates/webapps-manager/src/window/actions/remove_all.rs:66
+#: crates/webapps-manager/src/window/actions/remove_all.rs
 msgid "All WebApps have been removed"
 msgstr "すべてのWebアプリが削除されました。"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 445
-#: crates/webapps-manager/src/window/actions/remove_all.rs:71
+#: crates/webapps-manager/src/window/actions/remove_all.rs
 msgid "Failed to remove all WebApps"
 msgstr "すべてのWebアプリを削除できませんでした。"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 105
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:29
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid "No WebApps to remove"
 msgstr "削除する WebApps がありません"
 
@@ -527,11 +526,11 @@ msgstr "削除する WebApps がありません"
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 68
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 389
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:34
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid "Remove WebApps"
 msgstr "WebApps を削除"
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:45
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid "Select the WebApps you want to remove. This cannot be undone."
 msgstr "削除したい WebApps を選択してください。この操作は元に戻せません。"
 
@@ -543,20 +542,19 @@ msgstr "削除したい WebApps を選択してください。この操作は元
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 179
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 240
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:66
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:67
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid "Select all"
 msgstr "すべて選択"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 353
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:148
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid "Remove Selected"
 msgstr "選択項目を削除"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_row.py, line: 114
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:175
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid "Select at least one WebApp"
 msgstr "少なくとも 1 つの WebApp を選択してください"
 
@@ -564,11 +562,11 @@ msgstr "少なくとも 1 つの WebApp を選択してください"
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 68
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 389
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:194
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid "Remove Selected WebApps?"
 msgstr "選択した WebApps を削除しますか？"
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:196
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid ""
 "This will remove {count} WebApp and its desktop entry. This cannot be undone."
 msgid_plural ""
@@ -580,40 +578,39 @@ msgstr[0] ""
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:239
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:247
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid "{count} WebApp removed"
 msgid_plural "{count} WebApps removed"
 msgstr[0] "{count} 件の WebApp を削除しました"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:253
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid "{count} could not be removed"
 msgid_plural "{count} could not be removed"
 msgstr[0] "{count} 件を削除できませんでした"
 
-#: crates/webapps-manager/src/window/component.rs:89
+#: crates/webapps-manager/src/window/component.rs
 msgid "Detecting installed browsers…"
 msgstr "インストールされているブラウザーを検出しています…"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 214
-#: crates/webapps-manager/src/window/list.rs:94
+#: crates/webapps-manager/src/window/list.rs
 msgid "WebApp created successfully"
 msgstr "WebAppが正常に作成されました"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 257
-#: crates/webapps-manager/src/window/list.rs:125
+#: crates/webapps-manager/src/window/list.rs
 msgid "WebApp updated successfully"
 msgstr "WebAppが正常に更新されました"
 
-#: crates/webapps-manager/src/window/list.rs:160
+#: crates/webapps-manager/src/window/list.rs
 msgid "Browser changed"
 msgstr "ブラウザーを変更しました"
 
-#: crates/webapps-manager/src/window/list.rs:164
+#: crates/webapps-manager/src/window/list.rs
 msgid "Browser change failed"
 msgstr "ブラウザーの変更に失敗しました"
 
@@ -621,7 +618,7 @@ msgstr "ブラウザーの変更に失敗しました"
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 68
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 389
-#: crates/webapps-manager/src/window/list.rs:175
+#: crates/webapps-manager/src/window/list.rs
 msgid "Remove WebApp?"
 msgstr "WebApp を削除しますか？"
 
@@ -631,85 +628,81 @@ msgstr "WebApp を削除しますか？"
 #
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
-#: crates/webapps-manager/src/window/list.rs:188
+#: crates/webapps-manager/src/window/list.rs
 msgid "Also delete configuration folder"
 msgstr "設定フォルダーも削除"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443
-#: crates/webapps-manager/src/window/list.rs:206
+#: crates/webapps-manager/src/window/list.rs
 msgid "WebApp removed"
 msgstr "WebApp を削除しました"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 353
-#: crates/webapps-manager/src/window/list.rs:209
+#: crates/webapps-manager/src/window/list.rs
 msgid "Remove failed"
 msgstr "削除に失敗しました"
 
-#: crates/webapps-manager/src/window/shortcuts_window.rs:17
+#: crates/webapps-manager/src/window/shortcuts_window.rs
 msgid "General"
 msgstr "一般"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/template_gallery.py, line: 94
-#: crates/webapps-manager/src/window/shortcuts_window.rs:20
+#: crates/webapps-manager/src/window/shortcuts_window.rs
 msgid "Search"
 msgstr "検索"
 
-#: crates/webapps-manager/src/window/shortcuts_window.rs:21
+#: crates/webapps-manager/src/window/shortcuts_window.rs
 msgid "Quit"
 msgstr "終了"
 
-#: crates/webapps-manager/src/window/shortcuts_window.rs:22
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:39
+#: crates/webapps-manager/src/window/shortcuts_window.rs
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Show this dialog"
 msgstr "このダイアログを表示"
 
-#: crates/webapps-manager/src/window/shortcuts_window.rs:25
-#: crates/webapps-manager/src/window/shortcuts_window.rs:31
-#: crates/webapps-manager/src/window/ui.rs:114
-#: crates/webapps-viewer/src/window/chrome.rs:100
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:44
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:52
+#: crates/webapps-manager/src/window/shortcuts_window.rs
+#: crates/webapps-manager/src/window/ui.rs
+#: crates/webapps-viewer/src/window/chrome.rs
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Keyboard Shortcuts"
 msgstr "キーボードショートカット"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 51
-#: crates/webapps-manager/src/window/ui.rs:36
-#: crates/webapps-manager/src/window/ui.rs:61
-#: crates/webapps-manager/src/window/ui.rs:62
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Search WebApps"
 msgstr "ウェブアプリを検索"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 72
-#: crates/webapps-manager/src/window/ui.rs:39
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Add"
 msgstr "追加"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 167
-#: crates/webapps-manager/src/window/ui.rs:45
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Choose from templates"
 msgstr "テンプレートから選択してください"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 79
-#: crates/webapps-manager/src/window/ui.rs:53
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Main Menu"
 msgstr "メインメニュー"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 65
-#: crates/webapps-manager/src/window/ui.rs:97
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Browse Applications Folder"
 msgstr "アプリケーションフォルダーを開く"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 66
-#: crates/webapps-manager/src/window/ui.rs:101
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Browse Profiles Folder"
 msgstr "プロファイルフォルダーを開く"
 
@@ -717,211 +710,211 @@ msgstr "プロファイルフォルダーを開く"
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 68
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 389
-#: crates/webapps-manager/src/window/ui.rs:107
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Remove WebApps in Bulk"
 msgstr "WebApps を一括削除"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 69
-#: crates/webapps-manager/src/window/ui.rs:115
+#: crates/webapps-manager/src/window/ui.rs
 msgid "About"
 msgstr "このアプリケーションについて"
 
-#: crates/webapps-viewer/src/window/chrome.rs:33
+#: crates/webapps-viewer/src/window/chrome.rs
 msgid "Back"
 msgstr "戻る"
 
-#: crates/webapps-viewer/src/window/chrome.rs:34
+#: crates/webapps-viewer/src/window/chrome.rs
 msgid "Forward"
 msgstr "進む"
 
-#: crates/webapps-viewer/src/window/chrome.rs:35
+#: crates/webapps-viewer/src/window/chrome.rs
 msgid "Reload"
 msgstr "再読み込み"
 
-#: crates/webapps-viewer/src/window/chrome.rs:37
+#: crates/webapps-viewer/src/window/chrome.rs
 msgid "Fullscreen"
 msgstr "全画面"
 
-#: crates/webapps-viewer/src/window/chrome.rs:51
+#: crates/webapps-viewer/src/window/chrome.rs
 msgid "Enter URL…"
 msgstr "URLを入力…"
 
 #. Placeholder text is not an accessible name; label it explicitly.
-#: crates/webapps-viewer/src/window/chrome.rs:56
+#: crates/webapps-viewer/src/window/chrome.rs
 msgid "Address"
 msgstr "アドレス"
 
-#: crates/webapps-viewer/src/window/chrome.rs:92
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:29
+#: crates/webapps-viewer/src/window/chrome.rs
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Zoom In"
 msgstr "拡大"
 
-#: crates/webapps-viewer/src/window/chrome.rs:93
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:30
+#: crates/webapps-viewer/src/window/chrome.rs
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Zoom Out"
 msgstr "縮小"
 
-#: crates/webapps-viewer/src/window/chrome.rs:94
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:31
+#: crates/webapps-viewer/src/window/chrome.rs
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Reset Zoom"
 msgstr "ズームをリセット"
 
-#: crates/webapps-viewer/src/window/chrome.rs:96
+#: crates/webapps-viewer/src/window/chrome.rs
 msgid "Developer Tools"
 msgstr "開発者ツール"
 
-#: crates/webapps-viewer/src/window/chrome.rs:107
+#: crates/webapps-viewer/src/window/chrome.rs
 msgid "Menu"
 msgstr "メニュー"
 
-#: crates/webapps-viewer/src/window/context_menu.rs:28
+#: crates/webapps-viewer/src/window/context_menu.rs
 msgid "Open Link in Browser"
 msgstr "ブラウザーでリンクを開く"
 
-#: crates/webapps-viewer/src/window/downloads/mod.rs:28
+#: crates/webapps-viewer/src/window/downloads/mod.rs
 msgid "Download Complete"
 msgstr "ダウンロード完了"
 
-#: crates/webapps-viewer/src/window/downloads/mod.rs:44
+#: crates/webapps-viewer/src/window/downloads/mod.rs
 msgid "Save File"
 msgstr "ファイルを保存"
 
-#: crates/webapps-viewer/src/window/navigation/webview.rs:141
+#: crates/webapps-viewer/src/window/navigation/webview.rs
 msgid "Open in Another Application?"
 msgstr "別のアプリケーションで開きますか？"
 
-#: crates/webapps-viewer/src/window/navigation/webview.rs:146
+#: crates/webapps-viewer/src/window/navigation/webview.rs
 msgid "Open"
 msgstr "開く"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:111
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "Camera Access"
 msgstr "カメラへのアクセス"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:112
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "This webapp wants to use your camera. Allow?"
 msgstr "この WebApp はカメラを使用しようとしています。許可しますか？"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:115
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "Microphone Access"
 msgstr "マイクへのアクセス"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:116
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "This webapp wants to use your microphone. Allow?"
 msgstr "この WebApp はマイクを使用しようとしています。許可しますか？"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:119
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "Location Access"
 msgstr "位置情報へのアクセス"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:120
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "This webapp wants to access your location. Allow?"
 msgstr "この WebApp は位置情報にアクセスしようとしています。許可しますか？"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:123
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "Clipboard Access"
 msgstr "クリップボードへのアクセス"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:124
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "This webapp wants to read from your clipboard. Allow?"
 msgstr "この WebApp はクリップボードを読み取ろうとしています。許可しますか？"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:127
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "Permission Request"
 msgstr "権限の要求"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:128
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "This webapp is requesting a special permission. Allow?"
 msgstr "この WebApp は特別な権限を要求しています。許可しますか？"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:138
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "Deny"
 msgstr "拒否"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:140
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "Allow"
 msgstr "許可"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:16
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Navigation"
 msgstr "ナビゲーション"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:18
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Focus address bar"
 msgstr "アドレスバーにフォーカス"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:19
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Reload page"
 msgstr "ページを再読み込み"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:20
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Go back"
 msgstr "戻る"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:21
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Go forward"
 msgstr "進む"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:26
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "View"
 msgstr "表示"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:28
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Toggle fullscreen"
 msgstr "全画面表示を切り替え"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:36
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Window"
 msgstr "ウィンドウ"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:38
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Close window"
 msgstr "ウィンドウを閉じる"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
-#: crates/webapps-core/src/models/webapp/types/categories.rs:58
+#: crates/webapps-core/src/models/webapp/types/categories.rs
 msgid "WebApps"
 msgstr "WebApps"
 
-#: crates/webapps-core/src/models/webapp/types/categories.rs:59
+#: crates/webapps-core/src/models/webapp/types/categories.rs
 msgid "Internet"
 msgstr "インターネット"
 
-#: crates/webapps-core/src/models/webapp/types/categories.rs:60
+#: crates/webapps-core/src/models/webapp/types/categories.rs
 msgid "Office"
 msgstr "オフィス"
 
-#: crates/webapps-core/src/models/webapp/types/categories.rs:61
+#: crates/webapps-core/src/models/webapp/types/categories.rs
 msgid "Development"
 msgstr "開発"
 
-#: crates/webapps-core/src/models/webapp/types/categories.rs:62
+#: crates/webapps-core/src/models/webapp/types/categories.rs
 msgid "Graphics"
 msgstr "グラフィックス"
 
-#: crates/webapps-core/src/models/webapp/types/categories.rs:63
+#: crates/webapps-core/src/models/webapp/types/categories.rs
 msgid "Audio & Video"
 msgstr "オーディオとビデオ"
 
-#: crates/webapps-core/src/models/webapp/types/categories.rs:64
+#: crates/webapps-core/src/models/webapp/types/categories.rs
 msgid "Games"
 msgstr "ゲーム"
 
-#: crates/webapps-core/src/models/webapp/types/categories.rs:65
+#: crates/webapps-core/src/models/webapp/types/categories.rs
 msgid "Utilities"
 msgstr "ユーティリティ"
 
-#: crates/webapps-core/src/models/webapp/types/categories.rs:66
+#: crates/webapps-core/src/models/webapp/types/categories.rs
 msgid "System"
 msgstr "システム"
 
-#: crates/webapps-core/src/models/webapp/types/categories.rs:67
+#: crates/webapps-core/src/models/webapp/types/categories.rs
 msgid "Education"
 msgstr "教育"
 
-#: crates/webapps-core/src/models/webapp/types/categories.rs:68
+#: crates/webapps-core/src/models/webapp/types/categories.rs
 msgid "Science"
 msgstr "科学"
 

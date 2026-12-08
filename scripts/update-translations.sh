@@ -46,6 +46,7 @@ xtr \
 	--package-version='4.0.0' \
 	--msgid-bugs-address='https://github.com/biglinux/biglinux-webapps/issues' \
 	--copyright-holder='BigLinux' \
+	--add-location=file \
 	--output="$pot" \
 	"${entry_points[@]}"
 
@@ -53,8 +54,10 @@ xtr \
 # prior msgid so translators see what changed when a string is marked fuzzy.
 # Force C.UTF-8 so msgmerge treats the input as UTF-8 regardless of the
 # caller's locale (some locales mis-decode em-dash / ellipsis as multi-byte).
+# References name the file only: a line number changes on every edit of that
+# file and would rewrite every catalog.
 for po in po/*.po; do
-	LC_ALL=C.UTF-8 msgmerge --quiet --update --backup=none --previous "$po" "$pot"
+	LC_ALL=C.UTF-8 msgmerge --quiet --update --backup=none --previous --add-location=file "$po" "$pot"
 done
 
 printf 'Updated %s and %d .po files.\n' "$pot" "$(find po -name '*.po' | wc -l)"
