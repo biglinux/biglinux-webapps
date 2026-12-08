@@ -194,10 +194,12 @@ mod tests {
 
     #[test]
     fn desktop_file_name_validation_requires_extension() {
-        assert!(DesktopFileName::parse("test.txt")
-            .expect("desktop file should parse")
-            .validate()
-            .is_err());
+        assert!(
+            DesktopFileName::parse("test.txt")
+                .expect("desktop file should parse")
+                .validate()
+                .is_err()
+        );
     }
 
     #[test]
@@ -248,6 +250,12 @@ mod tests {
             break_field(&mut app);
             assert!(app.validate_domain().is_err(), "{name}");
         }
+        let viewer = WebApp {
+            app_mode: AppMode::App,
+            app_profile: String::new(),
+            ..valid
+        };
+        assert!(viewer.validate_domain().is_ok());
     }
 
     #[test]

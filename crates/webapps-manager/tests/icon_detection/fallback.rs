@@ -4,7 +4,9 @@ use super::*;
 #[serial]
 fn preferred_icons_hide_lower_resolution_candidates() {
     let cache = tempfile::tempdir().unwrap();
-    std::env::set_var("XDG_CACHE_HOME", cache.path());
+    // SAFETY: every test in this binary is #[serial], so no other test thread
+    // runs while the environment changes.
+    unsafe { std::env::set_var("XDG_CACHE_HOME", cache.path()) };
     let site = Site::new(HashMap::from([
         ("/", response("text/html", br#"<link rel="icon" href="/small.png"><link rel="icon" href="/medium.png"><link rel="icon" href="/preferred.png">"#.to_vec())),
         ("/small.png", response("image/png", png(64, 0xff0000ff))),
@@ -21,7 +23,9 @@ fn preferred_icons_hide_lower_resolution_candidates() {
 #[serial]
 fn fallback_uses_native_size_and_rejects_icons_below_64() {
     let cache = tempfile::tempdir().unwrap();
-    std::env::set_var("XDG_CACHE_HOME", cache.path());
+    // SAFETY: every test in this binary is #[serial], so no other test thread
+    // runs while the environment changes.
+    unsafe { std::env::set_var("XDG_CACHE_HOME", cache.path()) };
     for side in [64, 128, 255] {
         let site = Site::new(HashMap::from([
             ("/", response("text/html", br#"<link rel="icon" sizes="1024x1024" href="/fallback.png"><link rel="icon" href="/tiny.png"><link rel="icon" sizes="512x512" href="/broken.png">"#.to_vec())),
@@ -44,7 +48,9 @@ fn fallback_uses_native_size_and_rejects_icons_below_64() {
 #[serial]
 fn well_known_large_icon_takes_priority_over_declared_fallback() {
     let cache = tempfile::tempdir().unwrap();
-    std::env::set_var("XDG_CACHE_HOME", cache.path());
+    // SAFETY: every test in this binary is #[serial], so no other test thread
+    // runs while the environment changes.
+    unsafe { std::env::set_var("XDG_CACHE_HOME", cache.path()) };
     let site = Site::new(HashMap::from([
         (
             "/",
@@ -69,7 +75,9 @@ fn well_known_large_icon_takes_priority_over_declared_fallback() {
 #[serial]
 fn scalable_icon_takes_priority_over_raster_fallback() {
     let cache = tempfile::tempdir().unwrap();
-    std::env::set_var("XDG_CACHE_HOME", cache.path());
+    // SAFETY: every test in this binary is #[serial], so no other test thread
+    // runs while the environment changes.
+    unsafe { std::env::set_var("XDG_CACHE_HOME", cache.path()) };
     let svg = br#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="green"/></svg>"#;
     let site = Site::new(HashMap::from([
         (

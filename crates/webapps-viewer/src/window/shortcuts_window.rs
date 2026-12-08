@@ -26,9 +26,9 @@ pub(super) fn present(parent: &adw::ApplicationWindow) {
         &gettext("View"),
         &[
             (gettext("Toggle fullscreen"), "F11"),
-            (gettext("Zoom in"), "Ctrl++"),
-            (gettext("Zoom out"), "Ctrl+-"),
-            (gettext("Reset zoom"), "Ctrl+0"),
+            (gettext("Zoom In"), "Ctrl++"),
+            (gettext("Zoom Out"), "Ctrl+-"),
+            (gettext("Reset Zoom"), "Ctrl+0"),
         ],
     );
 
@@ -64,9 +64,11 @@ fn build_group(title: &str, rows: &[(String, &str)]) -> adw::PreferencesGroup {
             .use_markup(true)
             .build();
         accel_label.add_css_class("dim-label");
-        row.update_property(&[gtk::accessible::Property::Label(&format!(
-            "{label}: {accel}"
-        ))]);
+        // AdwActionRow names and describes itself through relations to its own
+        // labels, which win over properties: describe it by the accelerator.
+        row.update_relation(&[gtk::accessible::Relation::DescribedBy(&[
+            accel_label.upcast_ref()
+        ])]);
         row.add_suffix(&accel_label);
         group.add(&row);
     }

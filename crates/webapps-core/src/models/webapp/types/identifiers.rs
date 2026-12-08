@@ -1,4 +1,4 @@
-use anyhow::{bail, Result};
+use anyhow::{Result, bail};
 
 use super::validate::{validate_optional_single_path_component, validate_single_path_component};
 

@@ -1,5 +1,5 @@
-use crate::platform::tooltip;
 use adw::prelude::*;
+use big_gtk_kit::tooltip;
 use gettextrs::gettext;
 use gtk4 as gtk;
 use libadwaita as adw;
@@ -19,7 +19,7 @@ pub(super) struct WindowControls {
 
 /// Populate `toast_overlay` (the component `Root`) with the manager chrome and
 /// mount the Relm4 list widget inside the scrolled clamp. The window itself is
-/// created by the launcher ([`super::build`]) and owns this content — keeping
+/// created by the launcher ([`super::build`]) and owns this content; keeping
 /// the chrome window-agnostic (ADR-D14 mountable content).
 ///
 /// `list_widget` is the root widget of the Relm4 `WebAppListController`.
@@ -33,21 +33,16 @@ pub(super) fn build_content(
 
     let search_btn = gtk::ToggleButton::new();
     search_btn.set_icon_name("system-search-symbolic");
-    tooltip::set(&search_btn, &gettext("Search WebApps"));
-    search_btn.update_property(&[gtk::accessible::Property::Label(&gettext("Search WebApps"))]);
+    tooltip::name_control(&search_btn, &gettext("Search WebApps"));
     header.pack_start(&search_btn);
 
     let add_btn = gtk::Button::with_label(&gettext("Add"));
-    tooltip::set(&add_btn, &gettext("Add WebApp"));
-    add_btn.update_property(&[gtk::accessible::Property::Label(&gettext("Add WebApp"))]);
+    tooltip::name_control(&add_btn, &gettext("Add WebApp"));
     add_btn.add_css_class("suggested-action");
     header.pack_start(&add_btn);
 
     let templates_btn = gtk::Button::from_icon_name("view-grid-symbolic");
-    tooltip::set(&templates_btn, &gettext("Choose from templates"));
-    templates_btn.update_property(&[gtk::accessible::Property::Label(&gettext(
-        "Choose from templates",
-    ))]);
+    tooltip::name_control(&templates_btn, &gettext("Choose from templates"));
     if TEMPLATES_FEATURE_ENABLED {
         header.pack_start(&templates_btn);
     }
@@ -63,6 +58,8 @@ pub(super) fn build_content(
     let search_bar = gtk::SearchBar::new();
     let search_entry = gtk::SearchEntry::new();
     search_entry.set_hexpand(true);
+    search_entry.set_placeholder_text(Some(&gettext("Search WebApps")));
+    search_entry.update_property(&[gtk::accessible::Property::Label(&gettext("Search WebApps"))]);
     search_bar.set_child(Some(&search_entry));
     search_bar.connect_entry(&search_entry);
     search_btn
@@ -81,14 +78,6 @@ pub(super) fn build_content(
     clamp.set_child(Some(list_widget));
     scroll.set_child(Some(&clamp));
     main_box.append(&scroll);
-
-    let status_label = gtk::Label::new(None);
-    status_label.set_visible(false);
-    status_label.set_accessible_role(gtk::AccessibleRole::Status);
-    status_label.add_css_class("dim-label");
-    status_label.add_css_class("caption");
-    status_label.set_margin_bottom(6);
-    main_box.append(&status_label);
 
     toast_overlay.set_child(Some(&main_box));
 

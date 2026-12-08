@@ -1,4 +1,5 @@
-use anyhow::{bail, Result};
+use anyhow::{Result, bail};
+use gettextrs::gettext;
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum AppCategory {
@@ -48,6 +49,24 @@ impl AppCategory {
             Self::Education => "Education",
             Self::Science => "Science",
             Self::Custom(value) => value,
+        }
+    }
+
+    /// The name a person reads; launchers and the registry keep [`Self::as_str`].
+    pub fn label(&self) -> String {
+        match self {
+            Self::Webapps => gettext("WebApps"),
+            Self::Network => gettext("Internet"),
+            Self::Office => gettext("Office"),
+            Self::Development => gettext("Development"),
+            Self::Graphics => gettext("Graphics"),
+            Self::AudioVideo => gettext("Audio & Video"),
+            Self::Game => gettext("Games"),
+            Self::Utility => gettext("Utilities"),
+            Self::System => gettext("System"),
+            Self::Education => gettext("Education"),
+            Self::Science => gettext("Science"),
+            Self::Custom(value) => value.clone(),
         }
     }
 

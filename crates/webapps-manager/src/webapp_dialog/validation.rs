@@ -1,4 +1,4 @@
-use webapps_core::models::{UrlValidationError, WebApp, WebAppUrl};
+use webapps_core::models::{AppMode, UrlValidationError, WebApp, WebAppUrl};
 
 use crate::service;
 
@@ -20,8 +20,15 @@ pub(super) fn validate_for_save(webapp: &WebApp) -> Result<WebApp, SaveValidatio
         .map_err(map_url_error)?
         .into_string();
 
-    service::validate_custom_profile_name(&normalized.app_profile)
-        .map_err(|err| SaveValidationError::InvalidProfile(err.to_string()))?;
+    // The profile row is hidden for the internal browser, which ignores the
+    // name, so a leftover invalid one is reset rather than refused.
+    if let Err(err) = service::validate_custom_profile_name(&normalized.app_profile) {
+        if normalized.app_mode == AppMode::App {
+            normalized.app_profile = "Default".into();
+        } else {
+            return Err(SaveValidationError::InvalidProfile(err.to_string()));
+        }
+    }
 
     Ok(normalized)
 }
@@ -77,6 +84,23 @@ mod tests {
 
         let validated = validate_for_save(&app).expect("validation should pass");
         assert_eq!(validated.app_url, "https://example.com");
+    }
+
+    #[test]
+    fn hidden_profile_name_ignored_for_viewer() {
+        let mut app = WebApp {
+            app_name: "Example".into(),
+            app_url: "https://example.com".into(),
+            app_profile: String::new(),
+            app_mode: AppMode::App,
+            ..WebApp::default()
+        };
+        assert_eq!(validate_for_save(&app).unwrap().app_profile, "Default");
+        app.app_mode = AppMode::Browser;
+        assert!(matches!(
+            validate_for_save(&app),
+            Err(SaveValidationError::InvalidProfile(_))
+        ));
     }
 
     #[test]

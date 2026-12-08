@@ -80,6 +80,7 @@ pub(crate) fn setup_fullscreen_reveal(
     toolbar: &adw::ToolbarView,
     is_fullscreen: &Rc<Cell<bool>>,
     auto_hide_headerbar: bool,
+    url_bar: &gtk::Revealer,
 ) {
     toolbar.set_top_bar_style(adw::ToolbarStyle::Raised);
 
@@ -89,7 +90,13 @@ pub(crate) fn setup_fullscreen_reveal(
         toolbar,
         #[strong]
         is_fullscreen,
+        #[weak]
+        url_bar,
         move |_, _x, y| {
+            // An open address bar keeps the bars up while the person types.
+            if url_bar.reveals_child() {
+                return;
+            }
             if is_fullscreen.get() || auto_hide_headerbar {
                 toolbar.set_reveal_top_bars(should_reveal_top_bars(toolbar.reveals_top_bars(), y));
             }

@@ -88,7 +88,7 @@ fn ranking_rejects_og_image_banner_in_favour_of_smaller_square_icon() {
 #[test]
 fn ranking_rejects_square_og_image_in_favour_of_smaller_real_icon() {
     // Even a perfectly square og:image is a share card, not a logo, so the
-    // shape gate alone is not enough — provenance has to outrank pixels.
+    // shape gate alone is not enough; provenance has to outrank pixels.
     let mut icons = vec![
         sourced_icon(
             "square-banner.png",

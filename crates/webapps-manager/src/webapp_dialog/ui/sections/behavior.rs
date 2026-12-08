@@ -6,7 +6,7 @@ use gettextrs::gettext;
 use gtk4 as gtk;
 use libadwaita as adw;
 
-use webapps_core::models::{BrowserCollection, WebApp};
+use webapps_core::models::{BrowserCollection, BrowserId, WebApp};
 
 use crate::platform::info_row::{InfoRow, InfoRowSpec};
 
@@ -21,6 +21,7 @@ pub(crate) struct BehaviorSection {
 pub(crate) fn build_behavior_section(
     webapp: &WebApp,
     browsers: Rc<RefCell<BrowserCollection>>,
+    drm_required: bool,
 ) -> BehaviorSection {
     let browser_row = InfoRow::new(InfoRowSpec::new(gettext("Browser"))).into_root();
     let browser_icon = gtk::Image::new();
@@ -28,7 +29,11 @@ pub(crate) fn build_behavior_section(
     browser_icon.set_accessible_role(gtk::AccessibleRole::Presentation);
     update_browser_icon(&browser_icon, webapp);
     browser_row.add_prefix(&browser_icon);
-    browser_row.set_subtitle(&browser_display_name(webapp, &browsers.borrow()));
+    browser_row.set_subtitle(&browser_label(
+        &webapp.browser,
+        &browsers.borrow(),
+        drm_required,
+    ));
 
     let browser_button = gtk::Button::with_label(&gettext("Select"));
     browser_button.set_valign(gtk::Align::Center);
@@ -62,14 +67,24 @@ pub(crate) fn update_browser_icon(image: &gtk::Image, webapp: &WebApp) {
     crate::webapp_row::load_icon(image, &icon_name);
 }
 
-fn browser_display_name(webapp: &WebApp, browsers: &BrowserCollection) -> String {
-    if webapp.browser_id().is_viewer() {
-        return gettext("Internal Browser");
+/// The browser row's subtitle. The internal browser lands on a DRM site only
+/// when no external browser is installed, so the label says what will fail.
+pub(crate) fn browser_label(
+    browser_id: &str,
+    browsers: &BrowserCollection,
+    drm_required: bool,
+) -> String {
+    if BrowserId::from(browser_id).is_viewer() {
+        return if drm_required {
+            gettext("Internal Browser, which cannot play this site's protected media")
+        } else {
+            gettext("Internal Browser")
+        };
     }
     browsers
-        .get_by_id(&webapp.browser)
+        .get_by_id(browser_id)
         .map(|browser| browser.display_name().to_string())
-        .unwrap_or_else(|| webapp.browser.clone())
+        .unwrap_or_else(|| browser_id.to_string())
 }
 
 fn build_profile_row(webapp: &WebApp) -> adw::ExpanderRow {

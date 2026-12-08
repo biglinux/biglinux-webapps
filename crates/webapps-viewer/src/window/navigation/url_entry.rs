@@ -36,6 +36,25 @@ pub(crate) fn connect_url_entry(
         }
     ));
     url_entry.add_controller(key_ctrl);
+
+    // Clicking into the page or anywhere else in the window closes the bar;
+    // switching to another window leaves it open.
+    let focus = gtk::EventControllerFocus::new();
+    focus.connect_leave(clone!(
+        #[weak]
+        url_bar,
+        move |controller| {
+            let active = controller
+                .widget()
+                .and_then(|widget| widget.root())
+                .and_downcast::<gtk::Window>()
+                .is_some_and(|window| window.is_active());
+            if active {
+                url_bar.set_reveal_child(false);
+            }
+        }
+    ));
+    url_entry.add_controller(focus);
 }
 
 fn normalize_navigation_url(text: &str) -> Option<String> {

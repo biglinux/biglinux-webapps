@@ -3,14 +3,13 @@
 
 mod connect;
 
+use big_gtk_kit::file_dialog::{self, FileRequest};
 use gettextrs::gettext;
 use glib::clone;
 use gtk4 as gtk;
 use libadwaita as adw;
 use webkit6 as webkit;
 use webkit6::prelude::*;
-
-use crate::platform::file_dialogs::FilePicker;
 
 pub(super) use connect::connect_download_handlers;
 
@@ -42,12 +41,16 @@ pub(super) fn handle_download(window: &adw::ApplicationWindow, download: &webkit
             return true;
         };
         let download = download.clone();
-        FilePicker::save_file(gettext("Save File"))
-            .initial_name(suggested)
-            .save_result(&window, move |result| match result {
-                Ok(Some(path)) => download.set_destination(&path.to_string_lossy()),
-                _ => download.cancel(),
-            });
+        let mut request = FileRequest::save_file(suggested).titled(gettext("Save File"));
+        if let Some(downloads) = glib::user_special_dir(glib::UserDirectory::Downloads) {
+            request = request.starting_in(downloads);
+        }
+        file_dialog::present(Some(window.upcast_ref()), request, move |answer| {
+            match file_dialog::local_path(answer) {
+                Some(path) => download.set_destination(&path.to_string_lossy()),
+                None => download.cancel(),
+            }
+        });
         true
     });
 }

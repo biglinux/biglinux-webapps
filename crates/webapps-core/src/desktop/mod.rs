@@ -180,6 +180,10 @@ mod tests {
         ] {
             assert_eq!(viewer_application_id(app_id), expected, "{app_id:?}");
         }
+        let first = viewer_application_id(&format!("{}x", "a".repeat(400)));
+        let second = viewer_application_id(&format!("{}y", "a".repeat(400)));
+        assert!(first.len() <= 255, "{}", first.len());
+        assert_ne!(first, second);
     }
 
     #[test]
@@ -195,7 +199,7 @@ mod tests {
     #[test]
     fn canonical_browser_desktop_filename_matches_app_id_plus_extension() {
         // GNOME's primary window→.desktop lookup matches the running Wayland
-        // app_id against the .desktop basename — these must agree exactly.
+        // app_id against the .desktop basename; these must agree exactly.
         let w = app("https://open.spotify.com/intl-pt/", AppMode::Browser);
         assert_eq!(
             canonical_browser_desktop_filename(&w),
@@ -217,14 +221,20 @@ mod tests {
         assert!(!lines.iter().any(|line| line == &"X-Evil=1"));
         assert!(!lines.iter().any(|line| line == &"Y-Evil=1"));
         assert!(!lines.iter().any(|line| line == &"Z-Evil=1"));
-        assert!(lines
-            .iter()
-            .any(|line| line.starts_with("Name=MusicX-Evil=1")));
-        assert!(lines
-            .iter()
-            .any(|line| line.starts_with("Comment=HelloY-Evil=1")));
-        assert!(lines
-            .iter()
-            .any(|line| line.starts_with("Keywords=music;Z-Evil=1")));
+        assert!(
+            lines
+                .iter()
+                .any(|line| line.starts_with("Name=MusicX-Evil=1"))
+        );
+        assert!(
+            lines
+                .iter()
+                .any(|line| line.starts_with("Comment=HelloY-Evil=1"))
+        );
+        assert!(
+            lines
+                .iter()
+                .any(|line| line.starts_with("Keywords=music;Z-Evil=1"))
+        );
     }
 }

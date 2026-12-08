@@ -1,35 +1,39 @@
+use std::path::Path;
+
+use gtk::{gio, prelude::*};
+use gtk4 as gtk;
+use libadwaita as adw;
+
 use crate::platform::desktop;
 
 use webapps_core::config;
 
 use super::super::context::WindowContext;
-use crate::ui_async;
 
 pub(super) fn install(context: &WindowContext) {
-    desktop::install_action(&*context.window, "browse-apps", || {
-        // `open::that` blocks on the spawned `xdg-open` exit status, so push it
-        // to a worker thread; nothing in the UI depends on the result.
-        let path = config::applications_dir();
-        ui_async::run_with_result(move || open::that(path), report_open_error);
+    let window = context.window.downgrade();
+    desktop::install_action(&*context.window, "browse-apps", move || {
+        open_folder(window.upgrade().as_ref(), &config::applications_dir());
     });
 
-    desktop::install_action(&*context.window, "browse-profiles", || {
-        // Create the directory then open it on the worker thread — the ordering
-        // (mkdir before open) is preserved inside the single job, and neither
-        // step blocks the main loop.
+    let window = context.window.downgrade();
+    desktop::install_action(&*context.window, "browse-profiles", move || {
+        // Browsers create their profile folder on first launch.
         let path = config::profiles_dir();
-        ui_async::run_with_result(
-            move || {
-                let _ = std::fs::create_dir_all(&path);
-                open::that(path)
-            },
-            report_open_error,
-        );
+        if let Err(error) = std::fs::create_dir_all(&path) {
+            log::warn!("Create {}: {error}", path.display());
+        }
+        open_folder(window.upgrade().as_ref(), &path);
     });
 }
 
-fn report_open_error(result: std::io::Result<()>) {
-    if let Err(err) = result {
-        log::warn!("Open folder in file manager: {err}");
-    }
+/// Opens `path` in the file manager, which the compositor raises because the
+/// launch carries an activation token for `window`.
+fn open_folder(window: Option<&adw::ApplicationWindow>, path: &Path) {
+    let file = gio::File::for_path(path);
+    gtk::FileLauncher::new(Some(&file)).launch(window, None::<&gio::Cancellable>, |result| {
+        if let Err(error) = result {
+            log::warn!("Open folder in file manager: {error}");
+        }
+    });
 }

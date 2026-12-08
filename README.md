@@ -67,11 +67,10 @@ Requires `msgfmt` from gettext. System-installed files are unchanged.
 Other binaries: `big-webapps-viewer` (WebKit window), `big-webapps-exec`
 (launcher shim).
 
-## For contributors and AI agents
+## For contributors
 
 Start here before editing the tree:
 
-- `AGENTS.md` — crate/binary map, build/test/lint commands, where to edit.
 - `ARCHITECTURE.md` — async boundaries, subprocess argv table, data flow.
 - `INVARIANTS.md` — enforced contracts and their CI gate.
 - `SECURITY.md` — threat model, reporting channel.

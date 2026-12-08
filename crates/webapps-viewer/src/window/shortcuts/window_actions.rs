@@ -40,7 +40,7 @@ pub(super) fn register_fullscreen_actions(
     );
     app.set_accels_for_action("win.toggle-fullscreen", &["F11"]);
 
-    desktop::install_action(
+    let exit_fullscreen = desktop::install_action(
         window,
         "exit-fullscreen",
         clone!(
@@ -60,6 +60,13 @@ pub(super) fn register_fullscreen_actions(
         ),
     );
     app.set_accels_for_action("win.exit-fullscreen", &["Escape"]);
+    // An enabled action consumes Escape before the page sees it; pages close
+    // their own menus and players with it, so the action lives only while
+    // the window is fullscreen.
+    exit_fullscreen.set_enabled(window.is_fullscreen());
+    window.connect_fullscreened_notify(move |window| {
+        exit_fullscreen.set_enabled(window.is_fullscreen());
+    });
 }
 
 pub(super) fn register_close_action(window: &adw::ApplicationWindow, app: &gtk::Application) {
@@ -80,6 +87,7 @@ pub(super) fn register_close_action(window: &adw::ApplicationWindow, app: &gtk::
 pub(super) fn register_url_focus_action(
     window: &adw::ApplicationWindow,
     app: &gtk::Application,
+    toolbar: &adw::ToolbarView,
     url_bar: &gtk::Revealer,
     url_entry: &gtk::Entry,
     webview: &webkit::WebView,
@@ -89,12 +97,17 @@ pub(super) fn register_url_focus_action(
         "focus-url",
         clone!(
             #[weak]
+            toolbar,
+            #[weak]
             url_bar,
             #[weak]
             url_entry,
             #[weak]
             webview,
             move || {
+                // The bar lives in the top bars, which auto-hide and fullscreen
+                // keep hidden.
+                toolbar.set_reveal_top_bars(true);
                 url_bar.set_reveal_child(true);
                 if let Some(uri) = webview.uri() {
                     url_entry.set_text(&uri);

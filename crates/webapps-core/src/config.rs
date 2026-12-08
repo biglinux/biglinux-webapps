@@ -3,7 +3,7 @@ use std::path::PathBuf;
 /// App version shown in the About dialog and elsewhere.
 ///
 /// At build time, the PKGBUILD or distro maintainer can override this by setting
-/// the `BIGLINUX_WEBAPPS_VERSION` env variable — useful so that the date-based
+/// the `BIGLINUX_WEBAPPS_VERSION` env variable; useful so that the date-based
 /// `pkgver` (e.g. `26.04.22`) is reflected in the UI instead of the Cargo manifest
 /// version, which is updated less frequently.
 pub const APP_VERSION: &str = match option_env!("BIGLINUX_WEBAPPS_VERSION") {
@@ -66,22 +66,22 @@ pub fn share_dir() -> PathBuf {
     if is_flatpak() {
         return PathBuf::from("/app/share");
     }
-    if let Ok(executable) = std::env::current_exe() {
-        if let Some(prefix) = executable.parent().and_then(std::path::Path::parent) {
-            let share = prefix.join("share");
-            if share.join("biglinux-webapps/browsers.toml").is_file() {
-                return share;
-            }
+    if let Ok(executable) = std::env::current_exe()
+        && let Some(prefix) = executable.parent().and_then(std::path::Path::parent)
+    {
+        let share = prefix.join("share");
+        if share.join("biglinux-webapps/browsers.toml").is_file() {
+            return share;
         }
     }
     PathBuf::from("/usr/share")
 }
 
 pub fn host_data_dir() -> PathBuf {
-    if is_flatpak() {
-        if let Some(path) = std::env::var_os("HOST_XDG_DATA_HOME") {
-            return PathBuf::from(path);
-        }
+    if is_flatpak()
+        && let Some(path) = std::env::var_os("HOST_XDG_DATA_HOME")
+    {
+        return PathBuf::from(path);
     }
     dirs::data_dir().unwrap_or_else(|| PathBuf::from("~/.local/share"))
 }
@@ -101,12 +101,12 @@ pub fn desktop_command(binary: &str) -> String {
         format!("flatpak run --command={binary} {APP_ID}")
     } else {
         let share = share_dir();
-        if share != std::path::Path::new("/usr/share") {
-            if let Some(prefix) = share.parent() {
-                let executable = prefix.join("bin").join(binary);
-                if executable.is_file() {
-                    return format!("\"{}\"", executable.display());
-                }
+        if share != std::path::Path::new("/usr/share")
+            && let Some(prefix) = share.parent()
+        {
+            let executable = prefix.join("bin").join(binary);
+            if executable.is_file() {
+                return format!("\"{}\"", executable.display());
             }
         }
         binary.to_string()

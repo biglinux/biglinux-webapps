@@ -41,10 +41,11 @@ fn add_shortcut(group: &adw::PreferencesGroup, label: &str, accel: &str) {
         .use_markup(true)
         .build();
     accel_label.add_css_class("dim-label");
-    // Announce the accelerator alongside the row title for screen readers.
-    row.update_property(&[gtk::accessible::Property::Label(&format!(
-        "{label}: {accel}"
-    ))]);
+    // AdwActionRow names and describes itself through relations to its own
+    // labels, which win over properties: describe it by the accelerator.
+    row.update_relation(&[gtk::accessible::Relation::DescribedBy(&[
+        accel_label.upcast_ref()
+    ])]);
     row.add_suffix(&accel_label);
     group.add(&row);
 }

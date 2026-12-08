@@ -16,7 +16,6 @@ pub fn templates() -> Vec<WebAppTemplate> {
             generic_name: "Music Player".into(),
             keywords: svec!["spotify", "music", "streaming", "audio", "playlist"],
             features: svec!["notifications", "media-keys"],
-            url_schemes: svec!["spotify"],
             requires_drm: true,
             ..Default::default()
         },
@@ -32,7 +31,6 @@ pub fn templates() -> Vec<WebAppTemplate> {
             features: svec!["notifications", "media-keys"],
             profile: "google".into(),
             requires_drm: true,
-            ..Default::default()
         },
         WebAppTemplate {
             template_id: "netflix".into(),

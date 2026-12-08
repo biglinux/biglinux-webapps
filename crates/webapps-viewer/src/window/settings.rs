@@ -12,8 +12,7 @@ const NEXTCLOUD_STRICT_COOKIE_SUFFIX: &str = "nc_sameSiteCookiestrict";
 /// Chrome UA spoof: some sites (Spotify, Teams, YouTube) reject non-Chrome browsers.
 /// Update when Chrome reaches a version ≥2 years older than the current stable.
 /// Last updated: 2026-06 (Chrome 149).
-pub(super) const SPOOFED_UA: &str =
-    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36";
+pub(super) const SPOOFED_UA: &str = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36";
 
 /// Configure WebView settings for webapp usage (JS, media, UA spoof, DevTools).
 pub(super) fn configure_settings(webview: &webkit::WebView) {

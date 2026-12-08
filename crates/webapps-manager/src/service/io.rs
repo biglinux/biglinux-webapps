@@ -35,12 +35,17 @@ pub fn export_webapps(zip_path: &Path) -> Result<String> {
             .and_then(|s| s.to_str())
             .unwrap_or("png");
         let relative = format!("icons/{index}.{extension}");
-        // A missing icon costs that webapp its picture, not the whole backup.
-        if let Err(error) = fs::copy(icon_path, stage.path().join(&relative)) {
-            log::warn!("Exporting {} without its icon: {error}", app.app_name);
-            app.app_icon.clear();
-            app.app_icon_url.clear();
-            continue;
+        // A missing icon costs that webapp its picture, not the whole backup;
+        // any other copy failure stops the export.
+        match fs::copy(icon_path, stage.path().join(&relative)) {
+            Ok(_) => {}
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+                log::warn!("Exporting {} without its icon: {error}", app.app_name);
+                app.app_icon.clear();
+                app.app_icon_url.clear();
+                continue;
+            }
+            Err(error) => return Err(error).context("Export saved icon"),
         }
         app.app_icon = relative.clone();
         app.app_icon_url = relative;
@@ -152,17 +157,14 @@ pub fn import_webapps(zip_path: &Path) -> Result<(usize, usize)> {
             new_app.app_icon = restored.to_string_lossy().into_owned();
             new_app.app_icon_url = new_app.app_icon.clone();
         }
-        if let Err(e) = create_webapp(&new_app) {
-            return Err(e).with_context(|| {
-                format!(
-                    "Import {} after {imported} successful entries",
-                    new_app.app_name
-                )
-            });
-        } else {
-            seen.insert(dedupe_key);
-            imported += 1;
-        }
+        create_webapp(&new_app).with_context(|| {
+            format!(
+                "Import {} after {imported} successful entries",
+                new_app.app_name
+            )
+        })?;
+        seen.insert(dedupe_key);
+        imported += 1;
     }
 
     Ok((imported, duplicates))

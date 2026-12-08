@@ -19,11 +19,7 @@ pub fn desktop_file_id(url: &str) -> String {
         id.push_str(&path_id);
     }
 
-    if id.is_empty() {
-        "webapp".into()
-    } else {
-        id
-    }
+    if id.is_empty() { "webapp".into() } else { id }
 }
 
 pub fn legacy_host_desktop_file_id(url: &str) -> String {
@@ -45,7 +41,7 @@ pub fn viewer_desktop_filename(url: &str) -> String {
     )
 }
 
-fn identity_hash(value: &str) -> u64 {
+pub(super) fn identity_hash(value: &str) -> u64 {
     value.bytes().fold(0xcbf29ce484222325_u64, |hash, byte| {
         (hash ^ u64::from(byte)).wrapping_mul(0x100000001b3)
     })
