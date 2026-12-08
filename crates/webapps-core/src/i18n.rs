@@ -1,4 +1,4 @@
-use gettextrs::{bindtextdomain, setlocale, textdomain, LocaleCategory};
+use gettextrs::{LocaleCategory, bindtextdomain, setlocale, textdomain};
 
 const GETTEXT_DOMAIN: &str = "biglinux-webapps";
 
@@ -9,6 +9,14 @@ const GETTEXT_DOMAIN: &str = "biglinux-webapps";
 pub unsafe fn init() {
     // SAFETY: The caller guarantees single-threaded startup without signal handlers.
     unsafe { setlocale(LocaleCategory::LcAll, "") };
-    bindtextdomain(GETTEXT_DOMAIN, crate::config::share_dir().join("locale")).ok();
-    textdomain(GETTEXT_DOMAIN).ok();
+    let locale_dir = crate::config::share_dir().join("locale");
+    if let Err(error) = bindtextdomain(GETTEXT_DOMAIN, &locale_dir) {
+        log::warn!(
+            "Cannot bind {GETTEXT_DOMAIN} to {}: {error}",
+            locale_dir.display()
+        );
+    }
+    if let Err(error) = textdomain(GETTEXT_DOMAIN) {
+        log::warn!("Cannot select text domain {GETTEXT_DOMAIN}: {error}");
+    }
 }

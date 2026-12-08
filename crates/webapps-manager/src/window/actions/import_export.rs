@@ -1,7 +1,8 @@
-use gettextrs::gettext;
+use big_gtk_kit::file_dialog::{self, FileRequest};
+use gettextrs::{gettext, ngettext};
+use gtk4::prelude::*;
 
 use crate::platform::desktop;
-use crate::platform::file_dialogs::FilePicker;
 use crate::{service, ui_async};
 
 use super::super::context::WindowContext;
@@ -12,23 +13,27 @@ pub(super) fn install_import_action(context: &WindowContext) {
     desktop::install_action(&*context.window, "import", move || {
         let context_inner = context_ref.clone();
         let parent = context_ref.window.clone();
-        FilePicker::new(gettext("Import WebApps"))
-            .pattern_filter(&gettext("ZIP files"), &["*.zip"])
-            .open(&*parent, move |path| {
-                let context = context_inner.clone();
-                ui_async::run_with_result(
-                    move || service::import_webapps(&path),
-                    move |result| match result {
-                        Ok((imported, duplicates)) => {
-                            list::refresh_and_render(&context);
-                            context.show_toast(&format_import_result_message(imported, duplicates));
-                        }
-                        Err(err) => {
-                            context.show_toast(&format!("{}: {err}", gettext("Import failed")));
-                        }
-                    },
-                );
-            });
+        let request = FileRequest::open_file()
+            .titled(gettext("Import WebApps"))
+            .offering(gettext("ZIP files"), &["*.zip"]);
+        file_dialog::present(Some(parent.upcast_ref()), request, move |answer| {
+            let Some(path) = file_dialog::local_path(answer) else {
+                return;
+            };
+            let context = context_inner;
+            ui_async::run_with_result(
+                move || service::import_webapps(&path),
+                move |result| match result {
+                    Ok((imported, duplicates)) => {
+                        list::refresh_and_render(&context);
+                        context.show_toast(&format_import_result_message(imported, duplicates));
+                    }
+                    Err(err) => {
+                        context.show_toast(&format!("{}: {err}", gettext("Import failed")));
+                    }
+                },
+            );
+        });
     });
 }
 
@@ -37,29 +42,46 @@ pub(super) fn install_export_action(context: &WindowContext) {
     desktop::install_action(&*context.window, "export", move || {
         let context_inner = context_ref.clone();
         let parent = context_ref.window.clone();
-        FilePicker::save_file(gettext("Export WebApps"))
-            .initial_name("webapps-export.zip")
-            .save(&*parent, move |path| {
-                let context = context_inner.clone();
-                ui_async::run_with_result(
-                    move || service::export_webapps(&path),
-                    move |result| match result {
-                        Ok(status) => {
-                            context.show_toast(&export_status_message(&status));
-                        }
-                        Err(err) => {
-                            context.show_toast(&format!("{}: {err}", gettext("Export failed")));
-                        }
-                    },
-                );
-            });
+        let request =
+            FileRequest::save_file("webapps-export.zip").titled(gettext("Export WebApps"));
+        file_dialog::present(Some(parent.upcast_ref()), request, move |answer| {
+            let Some(path) = file_dialog::local_path(answer) else {
+                return;
+            };
+            let context = context_inner;
+            ui_async::run_with_result(
+                move || service::export_webapps(&path),
+                move |result| match result {
+                    Ok(status) => {
+                        context.show_toast(&export_status_message(&status));
+                    }
+                    Err(err) => {
+                        context.show_toast(&format!("{}: {err}", gettext("Export failed")));
+                    }
+                },
+            );
+        });
     });
 }
 
 fn format_import_result_message(imported: usize, duplicates: usize) -> String {
-    gettext("Imported {imported}, skipped {dups} duplicates")
-        .replace("{imported}", &imported.to_string())
-        .replace("{dups}", &duplicates.to_string())
+    let plural = |count: usize| u32::try_from(count).unwrap_or(u32::MAX);
+    let imported_text = ngettext(
+        "Imported {count} WebApp.",
+        "Imported {count} WebApps.",
+        plural(imported),
+    )
+    .replace("{count}", &imported.to_string());
+    if duplicates == 0 {
+        return imported_text;
+    }
+    let skipped_text = ngettext(
+        "Skipped {count} duplicate.",
+        "Skipped {count} duplicates.",
+        plural(duplicates),
+    )
+    .replace("{count}", &duplicates.to_string());
+    format!("{imported_text} {skipped_text}")
 }
 
 fn export_status_message(status: &str) -> String {

@@ -5,7 +5,7 @@
 //! tests run with `serial_test::serial` to avoid clobbering each other (env
 //! vars are process-global).
 //!
-//! These tests guard the rollback contracts in `service::crud` — if a future
+//! These tests guard the rollback contracts in `service::crud`; if a future
 //! refactor breaks atomicity or accidentally drops the lock, this suite will
 //! flag it.
 
@@ -20,7 +20,7 @@ use webapps_core::models::{AppMode, BrowserId, WebApp, WebAppCollection};
 #[path = "crud/chrome_migration.rs"]
 mod chrome_migration;
 
-// Single mutex held across the body of any test that mutates env vars — protects
+// Single mutex held across the body of any test that mutates env vars; protects
 // against parallel test runners that ignore the `serial` attribute (e.g. cargo
 // nextest with `--test-threads`).
 static ENV_GUARD: Mutex<()> = Mutex::new(());
@@ -35,14 +35,18 @@ impl XdgSandbox {
         let guard = ENV_GUARD.lock().unwrap_or_else(|p| p.into_inner());
         let dir = TempDir::new().expect("create tempdir");
         let root = dir.path();
-        std::env::set_var(
-            "BIGLINUX_WEBAPPS_PREFIX",
-            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../biglinux-webapps/usr"),
-        );
-        std::env::set_var("HOME", root);
-        std::env::set_var("XDG_DATA_HOME", root.join("data"));
-        std::env::set_var("XDG_CONFIG_HOME", root.join("config"));
-        std::env::set_var("XDG_CACHE_HOME", root.join("cache"));
+        // SAFETY: every test in this binary is #[serial] and holds ENV_GUARD from
+        // here on, so no other test thread runs while the environment changes.
+        unsafe {
+            std::env::set_var(
+                "BIGLINUX_WEBAPPS_PREFIX",
+                std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../biglinux-webapps/usr"),
+            );
+            std::env::set_var("HOME", root);
+            std::env::set_var("XDG_DATA_HOME", root.join("data"));
+            std::env::set_var("XDG_CONFIG_HOME", root.join("config"));
+            std::env::set_var("XDG_CACHE_HOME", root.join("cache"));
+        }
         Self {
             _dir: dir,
             _guard: guard,
@@ -174,7 +178,7 @@ fn create_validates_browser_id() {
 fn create_validates_app_url() {
     let _sandbox = XdgSandbox::new();
     let mut app = make_app("Bad URL", "irrelevant");
-    // Unbalanced IPv6 bracket — guaranteed to fail `url::Url::parse`.
+    // Unbalanced IPv6 bracket; guaranteed to fail `url::Url::parse`.
     app.app_url = "http://[::1".to_string();
 
     let result = webapps_manager::service::create_webapp(&app);
@@ -315,6 +319,27 @@ fn app_mode_migration_moves_storage_when_identity_already_changed() {
     assert!(config::cache_dir().join(&new_id).exists());
 }
 
+/// Guards: persisted data: the icon store and favicon cache sit beside the viewer
+/// folders, and a host named like them gives a legacy id that names them.
+#[test]
+#[serial]
+fn app_mode_migration_leaves_program_folders() {
+    let _sandbox = XdgSandbox::new();
+    let mut app = make_app("Icons", "http://icons/board");
+    app.app_file = "biglinux-webapp-icons_board.desktop".to_string();
+    webapps_manager::service::save_webapps(&WebAppCollection { webapps: vec![app] })
+        .expect("save collection");
+    let icons = config::data_dir().join("icons");
+    fs::create_dir_all(&icons).expect("icon store");
+    fs::write(icons.join("other.png"), b"icon").expect("icon");
+
+    assert_eq!(webapps_manager::service::regenerate_app_mode_desktops(), 1);
+    assert_eq!(
+        fs::read(icons.join("other.png")).expect("icon kept"),
+        b"icon"
+    );
+}
+
 #[test]
 #[serial]
 fn app_mode_migration_keeps_shared_legacy_viewer_storage() {
@@ -334,10 +359,15 @@ fn app_mode_migration_keeps_shared_legacy_viewer_storage() {
 
     assert_eq!(count, 2);
     assert!(legacy_data.exists());
-    assert!(!config::data_dir()
-        .join(webapps_core::desktop::desktop_file_id(&notes.app_url))
-        .exists());
+    assert!(
+        !config::data_dir()
+            .join(webapps_core::desktop::desktop_file_id(&notes.app_url))
+            .exists()
+    );
 }
 
 #[path = "crud_integration/regressions.rs"]
 mod regressions;
+
+#[path = "crud_integration/refusals.rs"]
+mod refusals;

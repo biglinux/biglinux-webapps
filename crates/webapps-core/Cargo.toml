@@ -4,6 +4,7 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
+repository.workspace = true
 publish = false  # internal workspace crate; not for crates.io
 
 [dependencies]
@@ -19,8 +20,10 @@ tempfile.workspace = true
 
 [dev-dependencies]
 tempfile = "3"
-serial_test = "3"
 
 [[test]]
 name = "i18n_startup"
 harness = false
+
+[lints]
+workspace = true

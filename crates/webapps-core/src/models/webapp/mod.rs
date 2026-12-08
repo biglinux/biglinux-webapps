@@ -167,12 +167,39 @@ mod tests {
         assert!(BrowserId::from("../evil").validate().is_err());
     }
 
+    /// Guards: security refusal: the id is an unquoted-safe Exec argument.
+    #[test]
+    fn browser_id_charset_is_enforced() {
+        for accepted in [
+            "",
+            "brave",
+            "google-chrome-stable",
+            "flatpak-brave-browser",
+            BrowserId::VIEWER,
+        ] {
+            assert!(BrowserId::from(accepted).validate().is_ok(), "{accepted:?}");
+        }
+        for refused in [
+            "brave;touch pwned;",
+            "brave browser",
+            "a|b",
+            "a&b",
+            "$(id)",
+            "a\nb",
+            "..",
+        ] {
+            assert!(BrowserId::from(refused).validate().is_err(), "{refused:?}");
+        }
+    }
+
     #[test]
     fn desktop_file_name_validation_requires_extension() {
-        assert!(DesktopFileName::parse("test.txt")
-            .expect("desktop file should parse")
-            .validate()
-            .is_err());
+        assert!(
+            DesktopFileName::parse("test.txt")
+                .expect("desktop file should parse")
+                .validate()
+                .is_err()
+        );
     }
 
     #[test]
@@ -190,6 +217,53 @@ mod tests {
         assert!(app.validate_domain().is_err());
     }
 
+    /// Guards: security refusal: each field that becomes a path or a launcher
+    /// argument is checked, with every other field valid.
+    #[test]
+    fn validate_domain_checks_each_field() {
+        let valid = WebApp {
+            app_url: "https://example.com".into(),
+            app_file: "example.desktop".into(),
+            browser: "brave".into(),
+            app_profile: "Work".into(),
+            app_categories: "Network;Office".into(),
+            ..WebApp::default()
+        };
+        assert!(valid.validate_domain().is_ok());
+        type Breaker = fn(&mut WebApp);
+        let cases: [(&str, Breaker); 6] = [
+            ("empty url", |app| app.app_url = "  ".into()),
+            ("invalid url", |app| app.app_url = "http://[::1".into()),
+            ("nested app file", |app| {
+                app.app_file = "../evil.desktop".into()
+            }),
+            ("app file extension", |app| app.app_file = "evil.sh".into()),
+            ("nested profile", |app| {
+                app.app_profile = "../Documents".into()
+            }),
+            ("category control", |app| {
+                app.app_categories = "Net\nwork".into()
+            }),
+        ];
+        for (name, break_field) in cases {
+            let mut app = valid.clone();
+            break_field(&mut app);
+            assert!(app.validate_domain().is_err(), "{name}");
+        }
+        let viewer = WebApp {
+            app_mode: AppMode::App,
+            app_profile: String::new(),
+            ..valid
+        };
+        assert!(viewer.validate_domain().is_ok());
+    }
+
+    #[test]
+    fn category_separator_refused() {
+        assert!(AppCategory::parse("Audio;Video").validate().is_err());
+        assert!(AppCategory::parse("").validate().is_err());
+    }
+
     #[test]
     fn webapp_url_normalizes_missing_scheme() {
         let url = WebAppUrl::parse("example.com").expect("url should normalize");
@@ -201,6 +275,10 @@ mod tests {
         assert_eq!(
             WebAppUrl::parse("http://[::1").unwrap_err(),
             UrlValidationError::Invalid
+        );
+        assert_eq!(
+            WebAppUrl::parse("  ").unwrap_err(),
+            UrlValidationError::Empty
         );
     }
 }

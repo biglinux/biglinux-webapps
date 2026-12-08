@@ -8,13 +8,14 @@ mod sanitize;
 mod wm_class;
 
 pub use builder::generate_desktop_entry;
-pub use icon::{icon_destination, persist_icon, webapp_icons_dir};
+pub use icon::{icon_destination, webapp_icons_dir};
 pub use paths::{
-    desktop_file_id, desktop_file_path, install_desktop_entry, legacy_host_desktop_file_id,
-    refresh_desktop_database, remove_desktop_entry, remove_desktop_file, viewer_app_id,
-    viewer_desktop_filename,
+    desktop_file_id, desktop_file_path, legacy_host_desktop_file_id, refresh_desktop_database,
+    viewer_app_id, viewer_desktop_filename,
 };
-pub use wm_class::{canonical_browser_desktop_filename, chromium_browser_app_id};
+pub use wm_class::{
+    canonical_browser_desktop_filename, chromium_browser_app_id, viewer_application_id,
+};
 
 #[cfg(test)]
 mod tests {
@@ -108,6 +109,21 @@ mod tests {
     }
 
     #[test]
+    fn exec_escapes_percent_field_codes() {
+        // Desktop Entry spec: a literal % in Exec= is written %%.
+        let w = app("https://example.com/a%20b", AppMode::Browser);
+        let exec = generate_desktop_entry(&w)
+            .lines()
+            .find(|line| line.starts_with("Exec="))
+            .unwrap()
+            .to_string();
+        assert!(
+            exec.contains("--app=\"https://example.com/a%%20b\""),
+            "{exec}"
+        );
+    }
+
+    #[test]
     fn sanitize_desktop_value_strips_line_breaks() {
         let input = "hello\nworld\r!";
         let out = sanitize_desktop_value(input);
@@ -153,6 +169,24 @@ mod tests {
     }
 
     #[test]
+    fn viewer_application_id_follows_glib_rules() {
+        // Expected values follow GLib's g_application_id_is_valid rules.
+        for (app_id, expected) in [
+            ("gmailcom_0a", "br.com.biglinux.webapp.gmailcom_0a"),
+            ("9gagcom_0a", "br.com.biglinux.webapp._9gagcom_0a"),
+            ("192_168_0_1", "br.com.biglinux.webapp._192_168_0_1"),
+            ("a.b c", "br.com.biglinux.webapp.a_b_c"),
+            ("", "br.com.biglinux.webapp._"),
+        ] {
+            assert_eq!(viewer_application_id(app_id), expected, "{app_id:?}");
+        }
+        let first = viewer_application_id(&format!("{}x", "a".repeat(400)));
+        let second = viewer_application_id(&format!("{}y", "a".repeat(400)));
+        assert!(first.len() <= 255, "{}", first.len());
+        assert_ne!(first, second);
+    }
+
+    #[test]
     fn derive_wm_class_browser_mode_matches_chromium_app_id() {
         // Browser-mode StartupWMClass must equal what Chromium synthesizes for
         // the running window's Wayland app_id, otherwise GNOME Shell can't fall
@@ -165,7 +199,7 @@ mod tests {
     #[test]
     fn canonical_browser_desktop_filename_matches_app_id_plus_extension() {
         // GNOME's primary window→.desktop lookup matches the running Wayland
-        // app_id against the .desktop basename — these must agree exactly.
+        // app_id against the .desktop basename; these must agree exactly.
         let w = app("https://open.spotify.com/intl-pt/", AppMode::Browser);
         assert_eq!(
             canonical_browser_desktop_filename(&w),
@@ -187,14 +221,20 @@ mod tests {
         assert!(!lines.iter().any(|line| line == &"X-Evil=1"));
         assert!(!lines.iter().any(|line| line == &"Y-Evil=1"));
         assert!(!lines.iter().any(|line| line == &"Z-Evil=1"));
-        assert!(lines
-            .iter()
-            .any(|line| line.starts_with("Name=MusicX-Evil=1")));
-        assert!(lines
-            .iter()
-            .any(|line| line.starts_with("Comment=HelloY-Evil=1")));
-        assert!(lines
-            .iter()
-            .any(|line| line.starts_with("Keywords=music;Z-Evil=1")));
+        assert!(
+            lines
+                .iter()
+                .any(|line| line.starts_with("Name=MusicX-Evil=1"))
+        );
+        assert!(
+            lines
+                .iter()
+                .any(|line| line.starts_with("Comment=HelloY-Evil=1"))
+        );
+        assert!(
+            lines
+                .iter()
+                .any(|line| line.starts_with("Keywords=music;Z-Evil=1"))
+        );
     }
 }

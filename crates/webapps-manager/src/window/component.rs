@@ -1,4 +1,4 @@
-//! `ManagerWindow` — the webapps manager window as a Relm4 [`Component`].
+//! `ManagerWindow`, the webapps manager window as a Relm4 [`Component`].
 //!
 //! The window content (header, search, list, toast overlay) is mounted as a
 //! Relm4 component. The launcher [`super::build`] creates the
@@ -13,7 +13,6 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
-use crate::platform::tooltip;
 use adw::prelude::*;
 use gettextrs::gettext;
 use gtk4 as gtk;
@@ -81,34 +80,28 @@ impl Component for ManagerWindow {
         let list_widget: gtk::Widget = list_connector.widget().clone().upcast();
         let controls = ui::build_content(&root, &list_widget);
 
-        // Block "Add"/"Templates" until browser detection completes — creating a
-        // webapp with browser="" would produce a broken .desktop file.
+        // Block "Add"/"Templates" until browser detection completes, so a new
+        // webapp starts on the default browser rather than an empty id.
         controls.add_btn.set_sensitive(false);
         controls.templates_btn.set_sensitive(false);
-        tooltip::set(&controls.add_btn, &gettext("Detecting installed browsers…"));
+        controls
+            .add_btn
+            .set_tooltip_text(Some(&gettext("Detecting installed browsers…")));
         {
             let browsers = browsers.clone();
             let add_btn = controls.add_btn.clone();
             let templates_btn = controls.templates_btn.clone();
             ui_async::run_with_result(service::detect_browsers, move |detected| {
-                let has_any = !detected.browsers.is_empty();
                 *browsers.borrow_mut() = detected;
-                add_btn.set_sensitive(has_any);
-                templates_btn.set_sensitive(has_any);
-                tooltip::update(
-                    &add_btn,
-                    &gettext(if has_any {
-                        "Add WebApp"
-                    } else {
-                        "No supported browser is installed"
-                    }),
-                );
+                add_btn.set_sensitive(true);
+                templates_btn.set_sensitive(true);
+                add_btn.set_tooltip_text(Some(&gettext("Add WebApp")));
             });
         }
 
         // Deferred context so `connect_receiver` can fire row outputs back into
         // the existing handlers (the context needs the list controller, which
-        // needs this receiver — break the cycle with a slot).
+        // needs this receiver; break the cycle with a slot).
         let context_slot: Rc<RefCell<Option<WindowContext>>> = Rc::new(RefCell::new(None));
         let list_controller = {
             let slot = context_slot.clone();
@@ -122,7 +115,6 @@ impl Component for ManagerWindow {
                         list::handle_browser_change(ctx, &app)
                     }
                     WebAppListOutput::DeleteRequested(app) => list::handle_delete(ctx, &app),
-                    WebAppListOutput::AddRequested => list::open_add_dialog(&ctx),
                 }
             })
         };
@@ -131,7 +123,7 @@ impl Component for ManagerWindow {
             state,
             browsers,
             window: Rc::new(window.clone()),
-            toast: Rc::new(root.clone()),
+            toast: Rc::new(root),
             list: Rc::new(list_controller),
             reload_generation: Rc::new(Cell::new(0)),
         };
@@ -144,7 +136,7 @@ impl Component for ManagerWindow {
         {
             let context_for_load = context.clone();
             // Snapshot the reload generation: a user create/edit before this slow
-            // startup load finishes leaves a newer list — don't clobber it.
+            // startup load finishes leaves a newer list; don't clobber it.
             let load_generation = context.reload_generation.get();
             ui_async::run_with_result(
                 || {
@@ -175,16 +167,24 @@ impl Component for ManagerWindow {
                         log::info!("Migrated {migrated} legacy webapps from .desktop files");
                     }
                     if regenerated_app > 0 {
-                        log::info!("Regenerated {regenerated_app} viewer-mode .desktop entries (StartupWMClass alignment)");
+                        log::info!(
+                            "Regenerated {regenerated_app} viewer-mode .desktop entries (StartupWMClass alignment)"
+                        );
                     }
                     if regenerated_browser > 0 {
-                        log::info!("Regenerated {regenerated_browser} browser-mode .desktop entries (StartupWMClass + --class alignment)");
+                        log::info!(
+                            "Regenerated {regenerated_browser} browser-mode .desktop entries (StartupWMClass + --class alignment)"
+                        );
                     }
                     if renamed_browser > 0 {
-                        log::info!("Renamed {renamed_browser} browser-mode .desktop entries to the Chromium app_id scheme");
+                        log::info!(
+                            "Renamed {renamed_browser} browser-mode .desktop entries to the Chromium app_id scheme"
+                        );
                     }
                     if persisted_icons > 0 {
-                        log::info!("Persisted {persisted_icons} webapp icons into the data directory (Icon= now uses a stable absolute path)");
+                        log::info!(
+                            "Persisted {persisted_icons} webapp icons into the data directory (Icon= now uses a stable absolute path)"
+                        );
                     }
                     if context_for_load.reload_generation.get() != load_generation {
                         return;
@@ -209,7 +209,6 @@ impl Component for ManagerWindow {
                 .connect_clicked(move |_| sender.input(ManagerInput::AddRequested));
         }
         {
-            let sender = sender.clone();
             controls
                 .templates_btn
                 .connect_clicked(move |_| sender.input(ManagerInput::TemplatesRequested));

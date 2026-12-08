@@ -6,7 +6,7 @@
 //! currently showing, not the one passed to `--app`. Sites like Spotify
 //! redirect `https://open.spotify.com/` to `https://open.spotify.com/intl-pt/`
 //! based on `Accept-Language`, so the launched window's app_id picks up
-//! `_intl-pt_` and stops matching our `.desktop` basename — GNOME Shell then
+//! `_intl-pt_` and stops matching our `.desktop` basename; GNOME Shell then
 //! falls back to the host browser's icon. We pre-follow the redirect here
 //! using the same locale Brave will use so the stored `app_url` already
 //! reflects the post-redirect destination.
@@ -15,13 +15,13 @@ use std::collections::HashMap;
 use std::sync::{Mutex, OnceLock};
 use std::time::Duration;
 
-use crate::http_client::{http_get_stream_with_extra_headers, RequestHeaders};
+use crate::http_client::{RequestHeaders, http_get_stream_with_extra_headers};
 
 static RESOLVED_URLS: OnceLock<Mutex<HashMap<String, String>>> = OnceLock::new();
 
 /// Resolve `url` to its post-redirect destination using the system locale's
 /// `Accept-Language`. Returns the original `url` on any error (network down,
-/// timeout, server refusing the request) — callers must tolerate that.
+/// timeout, server refusing the request); callers must tolerate that.
 pub fn resolve_browser_url(url: &str) -> String {
     if !is_redirectable_url(url) {
         return url.to_string();
@@ -52,15 +52,42 @@ fn resolve_browser_url_uncached(url: &str, accept_language: &str) -> String {
         Duration::from_secs(5),
     ) {
         Ok(response) => {
-            if response.final_url != url {
-                log::info!("Resolved {url} → {}", response.final_url);
+            let resolved = same_site_redirect(url, &response.final_url);
+            if resolved != url {
+                log::info!("Resolved {url} → {resolved}");
             }
-            response.final_url
+            resolved
         }
         Err(err) => {
             log::warn!("Resolve {url}: request failed: {err}");
             url.to_string()
         }
+    }
+}
+
+/// The redirect target when it stays on `url`'s site: the same host up to a
+/// leading `www.`, reached over the same scheme or upgraded from http to https
+/// (a locale path such as Spotify's `/intl-pt/`, or `youtube.com` to
+/// `www.youtube.com`); else `url`. A session-less request is sent to a login
+/// page on another host (every Google app lands on `accounts.google.com`), and
+/// the browser leaves it once signed in, so that target names no launcher.
+fn same_site_redirect(url: &str, final_url: &str) -> String {
+    let (Ok(requested), Ok(reached)) = (url::Url::parse(url), url::Url::parse(final_url)) else {
+        return url.to_string();
+    };
+    let site = |parsed: &url::Url| {
+        parsed
+            .host_str()
+            .map(|host| host.trim_start_matches("www.").to_ascii_lowercase())
+    };
+    let scheme_kept = requested.scheme() == reached.scheme()
+        || (requested.scheme() == "http" && reached.scheme() == "https");
+    let port_kept = requested.port() == reached.port();
+    if scheme_kept && port_kept && site(&requested).is_some() && site(&requested) == site(&reached)
+    {
+        final_url.to_string()
+    } else {
+        url.to_string()
     }
 }
 
@@ -93,7 +120,7 @@ fn store_resolved_url(cache_key: String, url: String) {
 
 /// Convert a POSIX `LANG` value (e.g. `pt_BR.UTF-8`) into an `Accept-Language`
 /// header value that mirrors what Chromium sends. An empty string means "no
-/// override" — callers should skip setting the header in that case.
+/// override"; callers should skip setting the header in that case.
 fn derive_accept_language(lang: &str) -> String {
     let base = lang.split('.').next().unwrap_or("").replace('_', "-");
     if base.is_empty() || base.eq_ignore_ascii_case("C") || base.eq_ignore_ascii_case("POSIX") {
@@ -114,7 +141,7 @@ fn derive_accept_language(lang: &str) -> String {
 /// flows: a captured Google OAuth URL such as
 /// `https://accounts.google.com/v3/signin/identifier?continue=…` carries
 /// hundreds of query characters that wrap a row over several lines and break
-/// its layout — the bloat lives entirely in the query, so dropping it yields a
+/// its layout; the bloat lives entirely in the query, so dropping it yields a
 /// stable `accounts.google.com/v3/signin/identifier`. Falls back to the raw
 /// string when the URL has no parseable host. Display-only: the stored launch
 /// URL keeps its full form.
@@ -138,6 +165,7 @@ pub fn display_url(url: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_server::{ok_response, serve};
 
     #[test]
     fn display_url_drops_oauth_query_and_scheme() {
@@ -189,6 +217,45 @@ mod tests {
         assert!(derive_accept_language("C").is_empty());
         assert!(derive_accept_language("POSIX").is_empty());
         assert!(derive_accept_language("").is_empty());
+    }
+
+    #[test]
+    fn redirect_kept_only_within_origin() {
+        assert_eq!(
+            same_site_redirect(
+                "https://open.spotify.com/",
+                "https://open.spotify.com/intl-pt/"
+            ),
+            "https://open.spotify.com/intl-pt/"
+        );
+        for (requested, reached) in [
+            ("https://youtube.com/", "https://www.youtube.com/"),
+            ("http://example.com/", "https://example.com/"),
+        ] {
+            assert_eq!(same_site_redirect(requested, reached), reached);
+        }
+        for login in [
+            "https://accounts.google.com/v3/signin/identifier?continue=https://calendar.google.com/calendar/u/0/r",
+            "http://calendar.google.com/",
+            "https://calendar.google.com:8443/",
+            "not a url",
+        ] {
+            assert_eq!(
+                same_site_redirect("https://calendar.google.com/", login),
+                "https://calendar.google.com/",
+                "{login}"
+            );
+        }
+    }
+
+    #[test]
+    fn cross_origin_login_redirect_ignored() {
+        let login = serve(ok_response("text/html", b""));
+        let app = serve(
+            format!("HTTP/1.1 302 Found\r\nLocation: {login}signin\r\nContent-Length: 0\r\n\r\n")
+                .into_bytes(),
+        );
+        assert_eq!(resolve_browser_url_uncached(&app, ""), app);
     }
 
     #[test]

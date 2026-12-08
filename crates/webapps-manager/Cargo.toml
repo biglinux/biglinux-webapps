@@ -5,6 +5,7 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
+repository.workspace = true
 
 [lib]
 name = "webapps_manager"
@@ -15,6 +16,7 @@ name = "big-webapps-gui"
 path = "src/main.rs"
 
 [dependencies]
+big-gtk-kit.workspace = true
 webapps-core = { path = "../webapps-core" }
 gtk4.workspace = true
 libadwaita.workspace = true
@@ -26,16 +28,17 @@ log.workspace = true
 env_logger.workspace = true
 anyhow.workspace = true
 dirs.workspace = true
-reqwest.workspace = true
+ureq.workspace = true
 scraper.workspace = true
 url.workspace = true
-open = "5"
 async-channel = "2"
-fs4 = "1"
 gettextrs.workspace = true
 tempfile.workspace = true
 relm4 = { version = "0.11", features = ["libadwaita"] }
 
 [dev-dependencies]
 tempfile = "3"
-serial_test = "3"
+serial_test = "4"
+
+[lints]
+workspace = true

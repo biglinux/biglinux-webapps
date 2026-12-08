@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-webapps 4.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/biglinux-webapps/issues\n"
-"POT-Creation-Date: 2026-10-03 09:17+0000\n"
+"POT-Creation-Date: 2026-12-07 23:51+0000\n"
 "PO-Revision-Date: 2026-10-03 09:25+0000\n"
 "Last-Translator: Codex (AI-assisted translation review)\n"
 "Language-Team: Belarusian\n"
@@ -12,45 +12,46 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 "X-Generator: Codex\n"
 
-#: crates/webapps-manager/src/browser_dialog.rs:38
+#: crates/webapps-manager/src/browser_dialog.rs
 msgid "Select Browser"
 msgstr "Выбраць браўзер"
 
-#: crates/webapps-manager/src/browser_dialog.rs:70
+#: crates/webapps-manager/src/browser_dialog.rs
 msgid "Auto-hide headerbar"
 msgstr "Аўтаматычна хаваць панэль загалоўка"
 
-#: crates/webapps-manager/src/browser_dialog.rs:72
+#: crates/webapps-manager/src/browser_dialog.rs
 msgid "Hide the titlebar; reveal it by moving the cursor to the top edge."
 msgstr ""
-"Хавае панэль загалоўка; каб паказаць яе зноў, перамясціце курсор да верхняга"
-" краю."
+"Хавае панэль загалоўка; каб паказаць яе зноў, перамясціце курсор да верхняга "
+"краю."
 
-#: crates/webapps-manager/src/browser_dialog.rs:150
-#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:43
-#: crates/webapps-manager/src/window/actions/remove_all.rs:25
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:138
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:190
-#: crates/webapps-manager/src/window/list.rs:183
+#: crates/webapps-manager/src/browser_dialog.rs
+#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs
+#: crates/webapps-manager/src/window/actions/remove_all.rs
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
+#: crates/webapps-manager/src/window/list.rs
+#: crates/webapps-viewer/src/window/navigation/webview.rs
 msgid "Cancel"
 msgstr "Скасаваць"
 
-#: crates/webapps-manager/src/browser_dialog.rs:151
+#: crates/webapps-manager/src/browser_dialog.rs
 msgid "OK"
 msgstr "ОК"
 
-#: crates/webapps-manager/src/browser_dialog.rs:203
+#: crates/webapps-manager/src/browser_dialog.rs
 msgid ""
 "Embedded browser with better system integration. May not work on all "
 "websites."
 msgstr ""
-"Убудаваны браўзер з лепшай інтэграцыяй з сістэмай. Можа працаваць не на ўсіх"
-" сайтах."
+"Убудаваны браўзер з лепшай інтэграцыяй з сістэмай. Можа працаваць не на ўсіх "
+"сайтах."
 
-#: crates/webapps-manager/src/browser_dialog.rs:205
+#: crates/webapps-manager/src/browser_dialog.rs
 msgid ""
 "Unavailable: this site requires DRM, which the internal browser does not "
 "support."
@@ -58,124 +59,163 @@ msgstr ""
 "Недаступна: гэтаму сайту патрэбна DRM, якую ўбудаваны браўзер не "
 "падтрымлівае."
 
-#: crates/webapps-manager/src/browser_dialog.rs:208
-#: crates/webapps-manager/src/webapp_dialog/handlers/fields.rs:191
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:67
+#: crates/webapps-manager/src/browser_dialog.rs
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs
 msgid "Internal Browser"
 msgstr "Убудаваны браўзер"
 
-#: crates/webapps-manager/src/relm4_window/empty.rs:16
+#: crates/webapps-manager/src/relm4_window/empty.rs
 msgid "No WebApps yet"
 msgstr "Вэб-праграм пакуль няма"
 
-#: crates/webapps-manager/src/relm4_window/empty.rs:18
+#: crates/webapps-manager/src/relm4_window/empty.rs
 msgid "Turn any website into a desktop app. Press Add to get started."
 msgstr ""
 "Ператварыце любы сайт у настольную праграму. Каб пачаць, націсніце «Дадаць»."
 
-#: crates/webapps-manager/src/relm4_window/empty.rs:20
-#: crates/webapps-manager/src/window/ui.rs:41
-#: crates/webapps-manager/src/window/ui.rs:42
+#: crates/webapps-manager/src/relm4_window/empty.rs
+#: crates/webapps-manager/src/window/component.rs
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Add WebApp"
 msgstr "Дадаць вэб-праграму"
 
-#: crates/webapps-manager/src/relm4_window/list.rs:178
-msgid "{} results"
-msgstr "Вынікі: {}"
+#: crates/webapps-manager/src/relm4_window/empty.rs
+msgid "No WebApps Match"
+msgstr "Няма адпаведных вэб-праграм"
 
-#: crates/webapps-manager/src/relm4_window/row.rs:118
+#: crates/webapps-manager/src/relm4_window/empty.rs
+msgid "Try a different name or address."
+msgstr "Паспрабуйце іншую назву або адрас."
+
+#: crates/webapps-manager/src/relm4_window/list.rs
+msgid "{} result"
+msgid_plural "{} results"
+msgstr[0] "{} вынік"
+msgstr[1] "{} вынікі"
+msgstr[2] "{} вынікаў"
+
+#: crates/webapps-manager/src/relm4_window/row.rs
 msgid "Change browser"
 msgstr "Змяніць браўзер"
 
-#: crates/webapps-manager/src/relm4_window/row.rs:129
+#: crates/webapps-manager/src/relm4_window/row.rs
 msgid "Edit"
 msgstr "Рэдагаваць"
 
-#: crates/webapps-manager/src/relm4_window/row.rs:140
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:192
-#: crates/webapps-manager/src/window/list.rs:185
+#: crates/webapps-manager/src/relm4_window/row.rs
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
+#: crates/webapps-manager/src/window/list.rs
 msgid "Remove"
 msgstr "Выдаліць"
 
-#: crates/webapps-manager/src/relm4_window/shell_spec.rs:12
-#: crates/webapps-manager/src/window/actions/about.rs:15
+#: crates/webapps-manager/src/relm4_window/shell_spec.rs
+#: crates/webapps-manager/src/window/actions/about.rs
 msgid "WebApps Manager"
 msgstr "Кіраванне вэб-праграмамі"
 
-#: crates/webapps-manager/src/template_gallery.rs:31
+#: crates/webapps-manager/src/template_gallery.rs
 msgid "Choose a Template"
 msgstr "Выбраць шаблон"
 
-#: crates/webapps-manager/src/template_gallery.rs:38
+#: crates/webapps-manager/src/template_gallery.rs
 msgid "Search templates..."
 msgstr "Пошук шаблонаў…"
 
-#: crates/webapps-manager/src/template_gallery.rs:41
+#: crates/webapps-manager/src/template_gallery.rs
 msgid "Search templates"
 msgstr "Пошук шаблонаў"
 
-#: crates/webapps-manager/src/template_gallery.rs:106
+#: crates/webapps-manager/src/template_gallery.rs
 msgid "No templates found"
 msgstr "Шаблоны не знойдзены"
 
-#: crates/webapps-manager/src/template_gallery.rs:114
+#: crates/webapps-manager/src/template_gallery.rs
 msgid "Search Results"
 msgstr "Вынікі пошуку"
 
-#: crates/webapps-manager/src/template_gallery.rs:186
+#: crates/webapps-manager/src/template_gallery.rs
 msgid "Requires external browser (DRM)"
 msgstr "Патрэбны знешні браўзер (DRM)"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:105
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs
+msgid "Enter a name"
+msgstr "Увядзіце назву"
+
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs
+msgid "Enter a valid web address"
+msgstr "Увядзіце правільны вэб-адрас"
+
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs
+msgid "Enter a profile name"
+msgstr "Увядзіце назву профілю"
+
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs
+msgid "A profile name cannot be . or .. or contain /"
+msgstr "Назва профілю не можа быць . або .. ці змяшчаць /"
+
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs
+msgid "Close this webapp before changing its address"
+msgstr "Закрыйце гэту вэб-праграму, перш чым змяняць яе адрас"
+
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs
 msgid "Failed to save webapp"
 msgstr "Не ўдалося захаваць вэб-праграму"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:91
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs
+msgid "Could not reach the site to detect its name and icon."
+msgstr "Не ўдалося звязацца з сайтам, каб вызначыць яго назву і значок."
+
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs
 msgid "Icon candidate {n}"
 msgstr "Варыянт значка {n}"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:98
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs
 msgid "Recommended icon"
 msgstr "Рэкамендаваны значок"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:121
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs
 msgid "No icon with sufficient quality found (minimum 64 × 64 px)."
 msgstr "Значок дастатковай якасці не знойдзены (мінімум 64 × 64 px)."
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:156
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs
 msgid "Select Icon"
 msgstr "Выбраць значок"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:158
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs
 msgid "Images"
 msgstr "Відарысы"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs:21
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs
 msgid "Application Icon"
 msgstr "Значок праграмы"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs:27
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:33
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs
 msgid "Select"
 msgstr "Выбраць"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs:39
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs
 msgid "Detected icon candidates"
 msgstr "Знойдзеныя варыянты значкоў"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs:44
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs
 msgid "Category"
 msgstr "Катэгорыя"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:25
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs
 msgid "Browser"
 msgstr "Браўзер"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:77
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs
+msgid "Internal Browser, which cannot play this site's protected media"
+msgstr ""
+"Убудаваны браўзер, які не можа прайграваць абаронены змест гэтага сайта"
+
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs
 msgid "Use named profile"
 msgstr "Выкарыстоўваць найменаваны профіль"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:79
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs
 msgid ""
 "By default, each webapp is isolated. A name shares sessions with webapps "
 "using the same browser and profile."
@@ -183,52 +223,52 @@ msgstr ""
 "Па змаўчанні кожная вэб-праграма ізаляваная. Назва профілю дазваляе вэб-"
 "праграмам з аднолькавым браўзерам і профілем сумесна выкарыстоўваць сеансы."
 
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:88
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs
 msgid "Profile Name"
 msgstr "Назва профілю"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs:17
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs
 msgid "URL"
 msgstr "URL"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs:20
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs
 msgid "Detect"
 msgstr "Вызначыць"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs:23
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs
 msgid "Detect name and icon from website"
 msgstr "Вызначыць назву і значок сайта"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs:29
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs
 msgid "Name"
 msgstr "Назва"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:23
-#: crates/webapps-manager/src/window/shortcuts_window.rs:19
+#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs
+#: crates/webapps-manager/src/window/shortcuts_window.rs
 msgid "New WebApp"
 msgstr "Новая вэб-праграма"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:25
+#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs
 msgid "Edit WebApp"
 msgstr "Рэдагаваць вэб-праграму"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:44
+#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs
 msgid "Save"
 msgstr "Захаваць"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:59
+#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs
 msgid "Loading…"
 msgstr "Загрузка…"
 
-#: crates/webapps-manager/src/welcome_dialog.rs:22
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Welcome to WebApps Manager"
 msgstr "Вітаем у праграме кіравання вэб-праграмамі"
 
-#: crates/webapps-manager/src/welcome_dialog.rs:23
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Let's Start"
 msgstr "Пачнём"
 
-#: crates/webapps-manager/src/welcome_dialog.rs:35
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid ""
 "WebApps run your favorite websites in their own dedicated window, for a "
 "focused, app-like experience."
@@ -236,408 +276,489 @@ msgstr ""
 "Вэб-праграмы адкрываюць вашы любімыя сайты ў асобных вокнах, каб вы маглі "
 "засяродзіцца і карыстацца імі як праграмамі."
 
-#: crates/webapps-manager/src/welcome_dialog.rs:48
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Benefits"
 msgstr "Перавагі"
 
-#: crates/webapps-manager/src/welcome_dialog.rs:53
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Focus"
 msgstr "Засяроджанасць"
 
-#: crates/webapps-manager/src/welcome_dialog.rs:54
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Work without the distractions of other browser tabs"
 msgstr "Працуйце, не адцягваючы ўвагу на іншыя ўкладкі браўзера"
 
-#: crates/webapps-manager/src/welcome_dialog.rs:58
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Desktop Integration"
 msgstr "Інтэграцыя з працоўным сталом"
 
-#: crates/webapps-manager/src/welcome_dialog.rs:59
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Quick access from your application menu"
 msgstr "Хуткі доступ з меню праграм"
 
-#: crates/webapps-manager/src/welcome_dialog.rs:63
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Isolated Profiles"
 msgstr "Ізаляваныя профілі"
 
-#: crates/webapps-manager/src/welcome_dialog.rs:64
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Each webapp can have its own cookies and settings"
 msgstr "Кожная вэб-праграма можа мець уласныя файлы cookie і налады"
 
-#: crates/webapps-manager/src/welcome_dialog.rs:70
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Don't show this again"
 msgstr "Не паказваць зноў"
 
-#: crates/webapps-manager/src/window/actions/import_export.rs:15
-#: crates/webapps-manager/src/window/ui.rs:105
+#: crates/webapps-manager/src/window/actions/import_export.rs
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Import WebApps"
 msgstr "Імпартаваць вэб-праграмы"
 
-#: crates/webapps-manager/src/window/actions/import_export.rs:16
+#: crates/webapps-manager/src/window/actions/import_export.rs
 msgid "ZIP files"
 msgstr "Файлы ZIP"
 
-#: crates/webapps-manager/src/window/actions/import_export.rs:27
+#: crates/webapps-manager/src/window/actions/import_export.rs
 msgid "Import failed"
 msgstr "Не ўдалося імпартаваць"
 
-#: crates/webapps-manager/src/window/actions/import_export.rs:40
-#: crates/webapps-manager/src/window/ui.rs:106
+#: crates/webapps-manager/src/window/actions/import_export.rs
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Export WebApps"
 msgstr "Экспартаваць вэб-праграмы"
 
-#: crates/webapps-manager/src/window/actions/import_export.rs:51
+#: crates/webapps-manager/src/window/actions/import_export.rs
 msgid "Export failed"
 msgstr "Не ўдалося экспартаваць"
 
-#: crates/webapps-manager/src/window/actions/import_export.rs:60
-msgid "Imported {imported}, skipped {dups} duplicates"
-msgstr "Імпартавана: {imported}, прапушчана дублікатаў: {dups}"
+#: crates/webapps-manager/src/window/actions/import_export.rs
+msgid "Imported {count} WebApp."
+msgid_plural "Imported {count} WebApps."
+msgstr[0] "Імпартавана {count} вэб-праграма."
+msgstr[1] "Імпартавана {count} вэб-праграмы."
+msgstr[2] "Імпартавана {count} вэб-праграм."
 
-#: crates/webapps-manager/src/window/actions/import_export.rs:67
+#: crates/webapps-manager/src/window/actions/import_export.rs
+msgid "Skipped {count} duplicate."
+msgid_plural "Skipped {count} duplicates."
+msgstr[0] "Прапушчаны {count} дублікат."
+msgstr[1] "Прапушчана {count} дублікаты."
+msgstr[2] "Прапушчана {count} дублікатаў."
+
+#: crates/webapps-manager/src/window/actions/import_export.rs
 msgid "No WebApps"
 msgstr "Няма вэб-праграм"
 
-#: crates/webapps-manager/src/window/actions/import_export.rs:69
+#: crates/webapps-manager/src/window/actions/import_export.rs
 msgid "WebApps exported successfully"
 msgstr "Вэб-праграмы паспяхова экспартаваны"
 
-#: crates/webapps-manager/src/window/actions/remove_all.rs:23
-#: crates/webapps-manager/src/window/ui.rs:121
+#: crates/webapps-manager/src/window/actions/remove_all.rs
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Remove All WebApps"
 msgstr "Выдаліць усе вэб-праграмы"
 
-#: crates/webapps-manager/src/window/actions/remove_all.rs:24
+#: crates/webapps-manager/src/window/actions/remove_all.rs
 msgid ""
 "Are you sure you want to remove all your WebApps? This action cannot be "
 "undone."
 msgstr ""
 "Сапраўды выдаліць усе вашы вэб-праграмы? Гэта дзеянне нельга скасаваць."
 
-#: crates/webapps-manager/src/window/actions/remove_all.rs:27
+#: crates/webapps-manager/src/window/actions/remove_all.rs
 msgid "Continue"
 msgstr "Працягнуць"
 
-#: crates/webapps-manager/src/window/actions/remove_all.rs:44
+#: crates/webapps-manager/src/window/actions/remove_all.rs
 msgid "Final Confirmation"
 msgstr "Канчатковае пацвярджэнне"
 
-#: crates/webapps-manager/src/window/actions/remove_all.rs:45
+#: crates/webapps-manager/src/window/actions/remove_all.rs
 msgid "Are you ABSOLUTELY sure you want to remove ALL your WebApps?"
 msgstr "Вы ЦАЛКАМ упэўнены, што хочаце выдаліць УСЕ вашы вэб-праграмы?"
 
-#: crates/webapps-manager/src/window/actions/remove_all.rs:46
+#: crates/webapps-manager/src/window/actions/remove_all.rs
 msgid "No, Cancel"
 msgstr "Не, скасаваць"
 
-#: crates/webapps-manager/src/window/actions/remove_all.rs:48
+#: crates/webapps-manager/src/window/actions/remove_all.rs
 msgid "Yes, Remove All"
 msgstr "Так, выдаліць усе"
 
-#: crates/webapps-manager/src/window/actions/remove_all.rs:68
+#: crates/webapps-manager/src/window/actions/remove_all.rs
 msgid "All WebApps have been removed"
 msgstr "Усе вэб-праграмы выдалены"
 
-#: crates/webapps-manager/src/window/actions/remove_all.rs:73
+#: crates/webapps-manager/src/window/actions/remove_all.rs
 msgid "Failed to remove all WebApps"
 msgstr "Не ўдалося выдаліць усе вэб-праграмы"
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:29
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid "No WebApps to remove"
 msgstr "Няма вэб-праграм для выдалення"
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:34
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid "Remove WebApps"
 msgstr "Выдаліць вэб-праграмы"
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:44
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid "Select the WebApps you want to remove. This cannot be undone."
 msgstr ""
 "Выберыце вэб-праграмы, якія хочаце выдаліць. Гэта дзеянне нельга скасаваць."
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:65
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:66
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid "Select all"
 msgstr "Выбраць усе"
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:139
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid "Remove Selected"
 msgstr "Выдаліць выбраныя"
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:162
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid "Select at least one WebApp"
 msgstr "Выберыце хаця б адну вэб-праграму"
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:181
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid "Remove Selected WebApps?"
 msgstr "Выдаліць выбраныя вэб-праграмы?"
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:183
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid ""
+"This will remove {count} WebApp and its desktop entry. This cannot be undone."
+msgid_plural ""
 "This will remove {count} WebApps and their desktop entries. This cannot be "
 "undone."
-msgstr ""
-"Гэта выдаліць вэб-праграмы ({count}) і іх запісы ў меню праграм. Гэта "
-"дзеянне нельга скасаваць."
+msgstr[0] ""
+"Гэта выдаліць {count} вэб-праграму і яе запіс у меню праграм. Гэта дзеянне "
+"нельга скасаваць."
+msgstr[1] ""
+"Гэта выдаліць {count} вэб-праграмы і іх запісы ў меню праграм. Гэта дзеянне "
+"нельга скасаваць."
+msgstr[2] ""
+"Гэта выдаліць {count} вэб-праграм і іх запісы ў меню праграм. Гэта дзеянне "
+"нельга скасаваць."
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:222
-msgid "{count} WebApps removed"
-msgstr "Выдалена вэб-праграм: {count}"
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
+msgid "{count} WebApp removed"
+msgid_plural "{count} WebApps removed"
+msgstr[0] "Выдалена {count} вэб-праграма"
+msgstr[1] "Выдалена {count} вэб-праграмы"
+msgstr[2] "Выдалена {count} вэб-праграм"
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:224
-msgid "{ok} removed, {fail} failed"
-msgstr "Выдалена: {ok}, не ўдалося выдаліць: {fail}"
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
+msgid "{count} could not be removed"
+msgid_plural "{count} could not be removed"
+msgstr[0] "Не ўдалося выдаліць {count}"
+msgstr[1] "Не ўдалося выдаліць {count}"
+msgstr[2] "Не ўдалося выдаліць {count}"
 
-#: crates/webapps-manager/src/window/component.rs:88
+#: crates/webapps-manager/src/window/component.rs
 msgid "Detecting installed browsers…"
 msgstr "Вызначэнне ўсталяваных браўзераў…"
 
-#: crates/webapps-manager/src/window/list.rs:83
-#: crates/webapps-manager/src/window/list.rs:113
+#: crates/webapps-manager/src/window/list.rs
 msgid "WebApp created successfully"
 msgstr "Вэб-праграма паспяхова створана"
 
-#: crates/webapps-manager/src/window/list.rs:131
+#: crates/webapps-manager/src/window/list.rs
 msgid "WebApp updated successfully"
 msgstr "Вэб-праграма паспяхова абноўлена"
 
-#: crates/webapps-manager/src/window/list.rs:167
+#: crates/webapps-manager/src/window/list.rs
 msgid "Browser changed"
 msgstr "Браўзер зменены"
 
-#: crates/webapps-manager/src/window/list.rs:171
+#: crates/webapps-manager/src/window/list.rs
 msgid "Browser change failed"
 msgstr "Не ўдалося змяніць браўзер"
 
-#: crates/webapps-manager/src/window/list.rs:181
+#: crates/webapps-manager/src/window/list.rs
 msgid "Remove WebApp?"
 msgstr "Выдаліць вэб-праграму?"
 
-#: crates/webapps-manager/src/window/list.rs:193
+#: crates/webapps-manager/src/window/list.rs
 msgid "Also delete configuration folder"
 msgstr "Таксама выдаліць папку налад"
 
-#: crates/webapps-manager/src/window/list.rs:213
+#: crates/webapps-manager/src/window/list.rs
 msgid "WebApp removed"
 msgstr "Вэб-праграма выдалена"
 
-#: crates/webapps-manager/src/window/list.rs:216
+#: crates/webapps-manager/src/window/list.rs
 msgid "Remove failed"
 msgstr "Не ўдалося выдаліць"
 
-#: crates/webapps-manager/src/window/shortcuts_window.rs:17
+#: crates/webapps-manager/src/window/shortcuts_window.rs
 msgid "General"
 msgstr "Агульныя"
 
-#: crates/webapps-manager/src/window/shortcuts_window.rs:20
+#: crates/webapps-manager/src/window/shortcuts_window.rs
 msgid "Search"
 msgstr "Пошук"
 
-#: crates/webapps-manager/src/window/shortcuts_window.rs:21
+#: crates/webapps-manager/src/window/shortcuts_window.rs
 msgid "Quit"
 msgstr "Выйсці"
 
-#: crates/webapps-manager/src/window/shortcuts_window.rs:22
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:39
+#: crates/webapps-manager/src/window/shortcuts_window.rs
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Show this dialog"
 msgstr "Паказаць гэты дыялог"
 
-#: crates/webapps-manager/src/window/shortcuts_window.rs:25
-#: crates/webapps-manager/src/window/shortcuts_window.rs:31
-#: crates/webapps-manager/src/window/ui.rs:125
-#: crates/webapps-viewer/src/window/chrome.rs:101
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:44
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:52
+#: crates/webapps-manager/src/window/shortcuts_window.rs
+#: crates/webapps-manager/src/window/ui.rs
+#: crates/webapps-viewer/src/window/chrome.rs
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Keyboard Shortcuts"
 msgstr "Спалучэнні клавіш"
 
-#: crates/webapps-manager/src/window/ui.rs:36
-#: crates/webapps-manager/src/window/ui.rs:37
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Search WebApps"
 msgstr "Пошук вэб-праграм"
 
-#: crates/webapps-manager/src/window/ui.rs:40
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Add"
 msgstr "Дадаць"
 
-#: crates/webapps-manager/src/window/ui.rs:47
-#: crates/webapps-manager/src/window/ui.rs:49
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Choose from templates"
 msgstr "Выбраць з шаблонаў"
 
-#: crates/webapps-manager/src/window/ui.rs:58
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Main Menu"
 msgstr "Галоўнае меню"
 
-#: crates/webapps-manager/src/window/ui.rs:108
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Browse Applications Folder"
 msgstr "Адкрыць папку праграм"
 
-#: crates/webapps-manager/src/window/ui.rs:112
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Browse Profiles Folder"
 msgstr "Адкрыць папку профіляў"
 
-#: crates/webapps-manager/src/window/ui.rs:118
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Remove WebApps in Bulk"
 msgstr "Выдаліць некалькі вэб-праграм"
 
-#: crates/webapps-manager/src/window/ui.rs:126
+#: crates/webapps-manager/src/window/ui.rs
 msgid "About"
 msgstr "Пра праграму"
 
-#: crates/webapps-viewer/src/window/chrome.rs:33
+#: crates/webapps-viewer/src/window/chrome.rs
 msgid "Back"
 msgstr "Назад"
 
-#: crates/webapps-viewer/src/window/chrome.rs:34
+#: crates/webapps-viewer/src/window/chrome.rs
 msgid "Forward"
 msgstr "Наперад"
 
-#: crates/webapps-viewer/src/window/chrome.rs:35
+#: crates/webapps-viewer/src/window/chrome.rs
 msgid "Reload"
 msgstr "Перазагрузіць"
 
-#: crates/webapps-viewer/src/window/chrome.rs:37
+#: crates/webapps-viewer/src/window/chrome.rs
 msgid "Fullscreen"
 msgstr "На ўвесь экран"
 
-#: crates/webapps-viewer/src/window/chrome.rs:51
+#: crates/webapps-viewer/src/window/chrome.rs
 msgid "Enter URL…"
 msgstr "Увядзіце URL…"
 
 #. Placeholder text is not an accessible name; label it explicitly.
-#: crates/webapps-viewer/src/window/chrome.rs:56
+#: crates/webapps-viewer/src/window/chrome.rs
 msgid "Address"
 msgstr "Адрас"
 
-#: crates/webapps-viewer/src/window/chrome.rs:93
+#: crates/webapps-viewer/src/window/chrome.rs
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Zoom In"
 msgstr "Павялічыць"
 
-#: crates/webapps-viewer/src/window/chrome.rs:94
+#: crates/webapps-viewer/src/window/chrome.rs
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Zoom Out"
 msgstr "Паменшыць"
 
-#: crates/webapps-viewer/src/window/chrome.rs:95
+#: crates/webapps-viewer/src/window/chrome.rs
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Reset Zoom"
 msgstr "Скінуць маштаб"
 
-#: crates/webapps-viewer/src/window/chrome.rs:97
+#: crates/webapps-viewer/src/window/chrome.rs
 msgid "Developer Tools"
 msgstr "Інструменты распрацоўшчыка"
 
-#: crates/webapps-viewer/src/window/chrome.rs:108
-#: crates/webapps-viewer/src/window/chrome.rs:109
+#: crates/webapps-viewer/src/window/chrome.rs
 msgid "Menu"
 msgstr "Меню"
 
-#: crates/webapps-viewer/src/window/context_menu.rs:25
+#: crates/webapps-viewer/src/window/context_menu.rs
 msgid "Open Link in Browser"
 msgstr "Адкрыць спасылку ў браўзеры"
 
-#: crates/webapps-viewer/src/window/downloads/mod.rs:29
+#: crates/webapps-viewer/src/window/downloads/mod.rs
 msgid "Download Complete"
 msgstr "Спампоўванне завершана"
 
-#: crates/webapps-viewer/src/window/downloads/mod.rs:45
+#: crates/webapps-viewer/src/window/downloads/mod.rs
 msgid "Save File"
 msgstr "Захаваць файл"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:103
+#: crates/webapps-viewer/src/window/navigation/webview.rs
+msgid "Open in Another Application?"
+msgstr "Адкрыць у іншай праграме?"
+
+#: crates/webapps-viewer/src/window/navigation/webview.rs
+msgid "Open"
+msgstr "Адкрыць"
+
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "Camera Access"
 msgstr "Доступ да камеры"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:104
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "This webapp wants to use your camera. Allow?"
 msgstr "Гэта вэб-праграма хоча выкарыстоўваць вашу камеру. Дазволіць?"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:107
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "Microphone Access"
 msgstr "Доступ да мікрафона"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:108
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "This webapp wants to use your microphone. Allow?"
 msgstr "Гэта вэб-праграма хоча выкарыстоўваць ваш мікрафон. Дазволіць?"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:111
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "Location Access"
 msgstr "Доступ да месцазнаходжання"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:112
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "This webapp wants to access your location. Allow?"
 msgstr ""
-"Гэта вэб-праграма хоча атрымаць доступ да вашага месцазнаходжання. "
-"Дазволіць?"
+"Гэта вэб-праграма хоча атрымаць доступ да вашага месцазнаходжання. Дазволіць?"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:115
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "Clipboard Access"
 msgstr "Доступ да буфера абмену"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:116
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "This webapp wants to read from your clipboard. Allow?"
 msgstr ""
 "Гэта вэб-праграма хоча чытаць змесціва вашага буфера абмену. Дазволіць?"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:119
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "Permission Request"
 msgstr "Запыт дазволу"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:120
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "This webapp is requesting a special permission. Allow?"
 msgstr "Гэта вэб-праграма запытвае адмысловы дазвол. Дазволіць?"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:131
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "Deny"
 msgstr "Забараніць"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:133
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "Allow"
 msgstr "Дазволіць"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:16
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Navigation"
 msgstr "Навігацыя"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:18
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Focus address bar"
 msgstr "Перайсці да адраснага радка"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:19
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Reload page"
 msgstr "Перазагрузіць старонку"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:20
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Go back"
 msgstr "Назад"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:21
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Go forward"
 msgstr "Наперад"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:26
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "View"
 msgstr "Выгляд"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:28
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Toggle fullscreen"
 msgstr "Пераключыць поўнаэкранны рэжым"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:29
-msgid "Zoom in"
-msgstr "Павялічыць"
-
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:30
-msgid "Zoom out"
-msgstr "Паменшыць"
-
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:31
-msgid "Reset zoom"
-msgstr "Скінуць маштаб"
-
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:36
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Window"
 msgstr "Акно"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:38
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Close window"
 msgstr "Закрыць акно"
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs
+msgid "WebApps"
+msgstr "Вэб-праграмы"
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs
+msgid "Internet"
+msgstr "Інтэрнэт"
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs
+msgid "Office"
+msgstr "Офіс"
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs
+msgid "Development"
+msgstr "Распрацоўка"
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs
+msgid "Graphics"
+msgstr "Графіка"
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs
+msgid "Audio & Video"
+msgstr "Аўдыё і відэа"
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs
+msgid "Games"
+msgstr "Гульні"
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs
+msgid "Utilities"
+msgstr "Утыліты"
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs
+msgid "System"
+msgstr "Сістэма"
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs
+msgid "Education"
+msgstr "Адукацыя"
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs
+msgid "Science"
+msgstr "Навука"
+
+#, fuzzy
+#~ msgid "{count} WebApp removed."
+#~ msgid_plural "{count} WebApps removed."
+#~ msgstr[0] "Выдалена вэб-праграм: {count}"
+#~ msgstr[1] "Выдалена вэб-праграм: {count}"
+#~ msgstr[2] "Выдалена вэб-праграм: {count}"
+
+#~ msgid "Zoom in"
+#~ msgstr "Павялічыць"
+
+#~ msgid "Zoom out"
+#~ msgstr "Паменшыць"
+
+#~ msgid "Reset zoom"
+#~ msgstr "Скінуць маштаб"
+
+#~ msgid "{ok} removed, {fail} failed"
+#~ msgstr "Выдалена: {ok}, не ўдалося выдаліць: {fail}"
+
+#~ msgid "Imported {imported}, skipped {dups} duplicates"
+#~ msgstr "Імпартавана: {imported}, прапушчана дублікатаў: {dups}"

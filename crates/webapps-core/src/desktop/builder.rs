@@ -24,7 +24,6 @@ pub fn generate_desktop_entry(webapp: &WebApp) -> String {
         ),
     ];
 
-    push_optional_entry(&mut lines, "MimeType", &webapp.mime_types);
     push_optional_entry(&mut lines, "Comment", &webapp.comment);
     push_optional_entry(&mut lines, "GenericName", &webapp.generic_name);
     push_optional_entry(&mut lines, "Keywords", &webapp.keywords);
@@ -41,11 +40,6 @@ pub fn generate_desktop_entry(webapp: &WebApp) -> String {
 }
 
 fn build_exec_command(webapp: &WebApp, app_id: &str) -> String {
-    let file_arg = if webapp.mime_types.is_empty() {
-        ""
-    } else {
-        " %f"
-    };
     let safe_url = sanitize_desktop_field(&webapp.app_url);
     let safe_name = sanitize_desktop_field(&webapp.app_name);
     let safe_icon = sanitize_desktop_field(&webapp.app_icon);
@@ -66,7 +60,7 @@ fn build_exec_command(webapp: &WebApp, app_id: &str) -> String {
                 ""
             };
             format!(
-                "{viewer} --url=\"{safe_url}\" --name=\"{safe_name}\" --icon=\"{safe_icon}\" --app-id=\"{app_id}\"{auto_hide}{file_arg}",
+                "{viewer} --url=\"{safe_url}\" --name=\"{safe_name}\" --icon=\"{safe_icon}\" --app-id=\"{app_id}\"{auto_hide}",
             )
         }
         AppMode::Browser => {
@@ -74,7 +68,7 @@ fn build_exec_command(webapp: &WebApp, app_id: &str) -> String {
             // window reports a WM_CLASS that maps back to this `.desktop` entry.
             let class = sanitize_desktop_field(&derive_wm_class(webapp));
             format!(
-                "{launcher} filename=\"{safe_file}\" {safe_browser} --class=\"{class}\" --profile-directory=\"{safe_profile}\" --app=\"{safe_url}\"{file_arg}",
+                "{launcher} filename=\"{safe_file}\" \"{safe_browser}\" --class=\"{class}\" --profile-directory=\"{safe_profile}\" --app=\"{safe_url}\"",
             )
         }
     }

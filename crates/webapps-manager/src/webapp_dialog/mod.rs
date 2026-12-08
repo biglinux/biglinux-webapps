@@ -17,7 +17,7 @@ use adw::prelude::*;
 use gtk::glib;
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
-use webapps_core::models::{AppMode, BrowserCollection, BrowserId, WebApp};
+use webapps_core::models::{AppMode, BrowserCollection, WebApp};
 use webapps_core::templates::default_registry;
 
 use self::ui::build_dialog;
@@ -33,49 +33,44 @@ pub fn show(
     is_new: bool,
     on_done: impl Fn(DialogResult) + 'static,
 ) {
-    if default_registry().requires_drm(&webapp.template_id, &webapp.app_url)
+    let requires_drm = default_registry().requires_drm(&webapp.template_id, &webapp.app_url);
+    if requires_drm
         && webapp.browser_id().is_viewer()
+        && let Some(browser_id) = handlers::preferred_external_browser(&browsers.borrow())
     {
-        if let Some(browser_id) = select_external_browser(&browsers.borrow()) {
-            webapp.browser = browser_id;
-            webapp.app_mode = AppMode::Browser;
-        }
+        webapp.browser = browser_id;
+        webapp.app_mode = AppMode::Browser;
     }
 
     let webapp_cell = Rc::new(RefCell::new(webapp));
-    let widgets = build_dialog(&webapp_cell.borrow(), is_new, browsers.clone());
+    let widgets = build_dialog(
+        &webapp_cell.borrow(),
+        is_new,
+        browsers.clone(),
+        requires_drm,
+    );
 
     let skip_auto_detect = Rc::new(Cell::new(false));
     let debounce_handle: Rc<RefCell<Option<glib::SourceId>>> = Rc::new(RefCell::new(None));
-    let drm_required = {
-        let data = webapp_cell.borrow();
-        Rc::new(Cell::new(
-            default_registry().requires_drm(&data.template_id, &data.app_url),
-        ))
-    };
+    let drm_required = Rc::new(Cell::new(requires_drm));
 
     handlers::setup_url_handler(
         &widgets,
         webapp_cell.clone(),
         browsers.clone(),
         drm_required.clone(),
-        skip_auto_detect.clone(),
+        skip_auto_detect,
         debounce_handle.clone(),
     );
     handlers::setup_name_handler(&widgets, webapp_cell.clone());
     handlers::setup_category_handler(&widgets, webapp_cell.clone());
-    handlers::setup_browser_handler(
-        &widgets,
-        webapp_cell.clone(),
-        browsers.clone(),
-        drm_required.clone(),
-    );
+    handlers::setup_browser_handler(&widgets, webapp_cell.clone(), browsers, drm_required);
     handlers::setup_profile_handlers(&widgets, webapp_cell.clone());
     handlers::setup_detection_handler(&widgets, webapp_cell.clone());
     handlers::setup_favicon_picker(&widgets, webapp_cell.clone());
     handlers::setup_icon_picker(&widgets, webapp_cell.clone());
     handlers::setup_cancel_handler(&widgets);
-    handlers::setup_save_handler(&widgets, webapp_cell.clone(), is_new, on_done);
+    handlers::setup_save_handler(&widgets, webapp_cell, is_new, on_done);
     handlers::setup_destroy_handler(&widgets.dialog, debounce_handle);
 
     widgets.dialog.present(Some(parent));
@@ -84,17 +79,4 @@ pub fn show(
     } else {
         widgets.name_row.grab_focus();
     }
-}
-
-fn select_external_browser(browsers: &BrowserCollection) -> Option<String> {
-    browsers
-        .default_browser()
-        .filter(|browser| browser.browser_id != BrowserId::VIEWER)
-        .or_else(|| {
-            browsers
-                .browsers
-                .iter()
-                .find(|browser| browser.browser_id != BrowserId::VIEWER)
-        })
-        .map(|browser| browser.browser_id.clone())
 }

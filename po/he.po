@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-webapps\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/biglinux-webapps/issues\n"
-"POT-Creation-Date: 2026-10-03 09:17+0000\n"
+"POT-Creation-Date: 2026-12-07 23:51+0000\n"
 "PO-Revision-Date: 2026-10-03 09:25+0000\n"
 "Last-Translator: Codex (AI-assisted translation review)\n"
 "Language-Team: he\n"
@@ -15,20 +15,21 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n==1 ? 0 : n==2 ? 1 : n>10 && n%10==0 ? 2 : 3);\n"
+"Plural-Forms: nplurals=4; plural=(n==1 ? 0 : n==2 ? 1 : n>10 && n%10==0 ? "
+"2 : 3);\n"
 "X-Generator: Codex\n"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/browser_dialog.py, line: 50
-#: crates/webapps-manager/src/browser_dialog.rs:38
+#: crates/webapps-manager/src/browser_dialog.rs
 msgid "Select Browser"
 msgstr "בחירת דפדפן"
 
-#: crates/webapps-manager/src/browser_dialog.rs:70
+#: crates/webapps-manager/src/browser_dialog.rs
 msgid "Auto-hide headerbar"
 msgstr "הסתר אוטומטית את שורת הכותרת"
 
-#: crates/webapps-manager/src/browser_dialog.rs:72
+#: crates/webapps-manager/src/browser_dialog.rs
 msgid "Hide the titlebar; reveal it by moving the cursor to the top edge."
 msgstr "הסתר את שורת הכותרת; הצג אותה שוב על ידי הזזת הסמן לקצה העליון."
 
@@ -38,12 +39,12 @@ msgstr "הסתר את שורת הכותרת; הצג אותה שוב על ידי 
 #
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
-#: crates/webapps-manager/src/browser_dialog.rs:150
-#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:43
-#: crates/webapps-manager/src/window/actions/remove_all.rs:25
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:138
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:190
-#: crates/webapps-manager/src/window/list.rs:183
+#: crates/webapps-manager/src/browser_dialog.rs
+#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs
+#: crates/webapps-manager/src/window/actions/remove_all.rs
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
+#: crates/webapps-manager/src/window/list.rs
+#: crates/webapps-viewer/src/window/navigation/webview.rs
 msgid "Cancel"
 msgstr "ביטול"
 
@@ -57,17 +58,17 @@ msgstr "ביטול"
 # webapps/usr/share/biglinux/webapps/webapps/ui/browser_dialog.py, line: 173
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 638
-#: crates/webapps-manager/src/browser_dialog.rs:151
+#: crates/webapps-manager/src/browser_dialog.rs
 msgid "OK"
 msgstr "אישור"
 
-#: crates/webapps-manager/src/browser_dialog.rs:203
+#: crates/webapps-manager/src/browser_dialog.rs
 msgid ""
 "Embedded browser with better system integration. May not work on all "
 "websites."
 msgstr "דפדפן מובנה עם שילוב טוב יותר במערכת. ייתכן שלא יעבוד בכל האתרים."
 
-#: crates/webapps-manager/src/browser_dialog.rs:205
+#: crates/webapps-manager/src/browser_dialog.rs
 msgid ""
 "Unavailable: this site requires DRM, which the internal browser does not "
 "support."
@@ -75,19 +76,18 @@ msgstr "לא זמין: אתר זה דורש DRM, שהדפדפן הפנימי א�
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/browser_dialog.py, line: 50
-#: crates/webapps-manager/src/browser_dialog.rs:208
-#: crates/webapps-manager/src/webapp_dialog/handlers/fields.rs:191
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:67
+#: crates/webapps-manager/src/browser_dialog.rs
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs
 msgid "Internal Browser"
 msgstr "דפדפן פנימי"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
-#: crates/webapps-manager/src/relm4_window/empty.rs:16
+#: crates/webapps-manager/src/relm4_window/empty.rs
 msgid "No WebApps yet"
 msgstr "אין עדיין WebApps"
 
-#: crates/webapps-manager/src/relm4_window/empty.rs:18
+#: crates/webapps-manager/src/relm4_window/empty.rs
 msgid "Turn any website into a desktop app. Press Add to get started."
 msgstr "הפוך כל אתר לאפליקציית שולחן עבודה. לחץ על הוספה כדי להתחיל."
 
@@ -99,102 +99,142 @@ msgstr "הפוך כל אתר לאפליקציית שולחן עבודה. לחץ 
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 101
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 109
-#: crates/webapps-manager/src/relm4_window/empty.rs:20
-#: crates/webapps-manager/src/window/ui.rs:41
-#: crates/webapps-manager/src/window/ui.rs:42
+#: crates/webapps-manager/src/relm4_window/empty.rs
+#: crates/webapps-manager/src/window/component.rs
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Add WebApp"
 msgstr "הוספת יישום אינטרנט"
 
-#: crates/webapps-manager/src/relm4_window/list.rs:178
-msgid "{} results"
-msgstr "{} תוצאות"
+# File: biglinux-webapps/biglinux-
+# webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
+#: crates/webapps-manager/src/relm4_window/empty.rs
+msgid "No WebApps Match"
+msgstr "אין יישומי אינטרנט תואמים"
 
-#: crates/webapps-manager/src/relm4_window/row.rs:118
+#: crates/webapps-manager/src/relm4_window/empty.rs
+msgid "Try a different name or address."
+msgstr "נסה שם או כתובת אחרים."
+
+#: crates/webapps-manager/src/relm4_window/list.rs
+msgid "{} result"
+msgid_plural "{} results"
+msgstr[0] "{} תוצאה"
+msgstr[1] "{} תוצאות"
+msgstr[2] "{} תוצאות"
+msgstr[3] "{} תוצאות"
+
+#: crates/webapps-manager/src/relm4_window/row.rs
 msgid "Change browser"
 msgstr "שנה דפדפן"
 
-#: crates/webapps-manager/src/relm4_window/row.rs:129
+#: crates/webapps-manager/src/relm4_window/row.rs
 msgid "Edit"
 msgstr "עריכה"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 353
-#: crates/webapps-manager/src/relm4_window/row.rs:140
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:192
-#: crates/webapps-manager/src/window/list.rs:185
+#: crates/webapps-manager/src/relm4_window/row.rs
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
+#: crates/webapps-manager/src/window/list.rs
 msgid "Remove"
 msgstr "הסרה"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 27
-#: crates/webapps-manager/src/relm4_window/shell_spec.rs:12
-#: crates/webapps-manager/src/window/actions/about.rs:15
+#: crates/webapps-manager/src/relm4_window/shell_spec.rs
+#: crates/webapps-manager/src/window/actions/about.rs
 msgid "WebApps Manager"
 msgstr "מנהל יישומי אינטרנט"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/template_gallery.py, line: 50
-#: crates/webapps-manager/src/template_gallery.rs:31
+#: crates/webapps-manager/src/template_gallery.rs
 msgid "Choose a Template"
 msgstr "בחר תבנית"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/template_gallery.py, line: 56
-#: crates/webapps-manager/src/template_gallery.rs:38
+#: crates/webapps-manager/src/template_gallery.rs
 msgid "Search templates..."
 msgstr "חפש תבניות..."
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/template_gallery.py, line: 63
-#: crates/webapps-manager/src/template_gallery.rs:41
+#: crates/webapps-manager/src/template_gallery.rs
 msgid "Search templates"
 msgstr "חפש תבניות"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/template_gallery.py, line: 96
-#: crates/webapps-manager/src/template_gallery.rs:106
+#: crates/webapps-manager/src/template_gallery.rs
 msgid "No templates found"
 msgstr "לא נמצאו תבניות"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/template_gallery.py, line: 94
-#: crates/webapps-manager/src/template_gallery.rs:114
+#: crates/webapps-manager/src/template_gallery.rs
 msgid "Search Results"
 msgstr "תוצאות חיפוש"
 
-#: crates/webapps-manager/src/template_gallery.rs:186
+#: crates/webapps-manager/src/template_gallery.rs
 msgid "Requires external browser (DRM)"
 msgstr "נדרש דפדפן חיצוני (DRM)"
 
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs
+msgid "Enter a name"
+msgstr "הזן שם"
+
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs
+msgid "Enter a valid web address"
+msgstr "הזן כתובת אינטרנט תקינה"
+
+# File: biglinux-webapps/biglinux-
+# webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 264
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs
+msgid "Enter a profile name"
+msgstr "הזן שם פרופיל"
+
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs
+msgid "A profile name cannot be . or .. or contain /"
+msgstr "שם פרופיל לא יכול להיות . או .. או להכיל /"
+
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs
+msgid "Close this webapp before changing its address"
+msgstr "סגור את יישום האינטרנט הזה לפני שינוי הכתובת שלו"
+
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 446
-#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:105
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs
 msgid "Failed to save webapp"
 msgstr "שמירת יישום האינטרנט נכשלה"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:91
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs
+msgid "Could not reach the site to detect its name and icon."
+msgstr "לא ניתן היה להגיע לאתר כדי לזהות את השם והסמל שלו."
+
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs
 msgid "Icon candidate {n}"
 msgstr "סמל מוצע {n}"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:98
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs
 msgid "Recommended icon"
 msgstr "סמל מומלץ"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:121
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs
 msgid "No icon with sufficient quality found (minimum 64 × 64 px)."
 msgstr "לא נמצא סמל באיכות מספקת (מינימום 64 × 64 px)."
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:156
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs
 msgid "Select Icon"
 msgstr "בחירת סמל"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:158
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs
 msgid "Images"
 msgstr "תמונות"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 290
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs:21
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs
 msgid "Application Icon"
 msgstr "סמל היישום"
 
@@ -206,38 +246,42 @@ msgstr "סמל היישום"
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 179
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 240
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs:27
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:33
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs
 msgid "Select"
 msgstr "בחירה"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs:39
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs
 msgid "Detected icon candidates"
 msgstr "סמלים מוצעים שזוהו"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 221
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs:44
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs
 msgid "Category"
 msgstr "קטגוריה"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 226
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:25
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs
 msgid "Browser"
 msgstr "דפדפן"
 
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs
+msgid "Internal Browser, which cannot play this site's protected media"
+msgstr "דפדפן פנימי, שאינו יכול להפעיל את המדיה המוגנת של אתר זה"
+
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:77
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs
 msgid "Use named profile"
 msgstr "השתמש בפרופיל בעל שם"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:79
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs
 msgid ""
 "By default, each webapp is isolated. A name shares sessions with webapps "
 "using the same browser and profile."
@@ -247,25 +291,25 @@ msgstr ""
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 264
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:88
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs
 msgid "Profile Name"
 msgstr "שם פרופיל"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 152
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs:17
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs
 msgid "URL"
 msgstr "כתובת אתר"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 156
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs:20
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs
 msgid "Detect"
 msgstr "זיהוי"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 157
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs:23
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs
 msgid "Detect name and icon from website"
 msgstr "זיהוי השם והסמל של האתר"
 
@@ -273,12 +317,12 @@ msgstr "זיהוי השם והסמל של האתר"
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 166
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 480
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs:29
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs
 msgid "Name"
 msgstr "שם"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:23
-#: crates/webapps-manager/src/window/shortcuts_window.rs:19
+#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs
+#: crates/webapps-manager/src/window/shortcuts_window.rs
 msgid "New WebApp"
 msgstr "יישום אינטרנט חדש"
 
@@ -290,7 +334,7 @@ msgstr "יישום אינטרנט חדש"
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 46
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 101
-#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:25
+#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs
 msgid "Edit WebApp"
 msgstr "עריכת יישום אינטרנט"
 
@@ -300,13 +344,13 @@ msgstr "עריכת יישום אינטרנט"
 #
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
-#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:44
+#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs
 msgid "Save"
 msgstr "שמירה"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 336
-#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:59
+#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs
 msgid "Loading…"
 msgstr "טוען…"
 
@@ -314,17 +358,17 @@ msgstr "טוען…"
 # webapps/usr/share/biglinux/webapps/webapps/ui/welcome_dialog.py, line: 22
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/welcome_dialog.py, line: 94
-#: crates/webapps-manager/src/welcome_dialog.rs:22
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Welcome to WebApps Manager"
 msgstr "ברוכים הבאים למנהל יישומי האינטרנט"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/welcome_dialog.py, line: 152
-#: crates/webapps-manager/src/welcome_dialog.rs:23
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Let's Start"
 msgstr "מתחילים"
 
-#: crates/webapps-manager/src/welcome_dialog.rs:35
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid ""
 "WebApps run your favorite websites in their own dedicated window, for a "
 "focused, app-like experience."
@@ -332,79 +376,93 @@ msgstr ""
 "WebApps מריצות את האתרים המועדפים עליך בחלון ייעודי משלהן, לחוויה ממוקדת "
 "הדומה לאפליקציה."
 
-#: crates/webapps-manager/src/welcome_dialog.rs:48
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Benefits"
 msgstr "יתרונות"
 
-#: crates/webapps-manager/src/welcome_dialog.rs:53
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Focus"
 msgstr "ריכוז"
 
-#: crates/webapps-manager/src/welcome_dialog.rs:54
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Work without the distractions of other browser tabs"
 msgstr "עבודה ללא הסחות דעת מלשוניות אחרות בדפדפן"
 
-#: crates/webapps-manager/src/welcome_dialog.rs:58
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Desktop Integration"
 msgstr "שילוב בשולחן העבודה"
 
-#: crates/webapps-manager/src/welcome_dialog.rs:59
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Quick access from your application menu"
 msgstr "גישה מהירה מתפריט האפליקציות שלך"
 
-#: crates/webapps-manager/src/welcome_dialog.rs:63
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Isolated Profiles"
 msgstr "פרופילים מבודדים"
 
-#: crates/webapps-manager/src/welcome_dialog.rs:64
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Each webapp can have its own cookies and settings"
 msgstr "לכל יישום אינטרנט יכולות להיות עוגיות והגדרות משלו"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/welcome_dialog.py, line: 141
-#: crates/webapps-manager/src/welcome_dialog.rs:70
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Don't show this again"
 msgstr "לא להציג זאת שוב"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 63
-#: crates/webapps-manager/src/window/actions/import_export.rs:15
-#: crates/webapps-manager/src/window/ui.rs:105
+#: crates/webapps-manager/src/window/actions/import_export.rs
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Import WebApps"
 msgstr "ייבוא יישומי אינטרנט"
 
-#: crates/webapps-manager/src/window/actions/import_export.rs:16
+#: crates/webapps-manager/src/window/actions/import_export.rs
 msgid "ZIP files"
 msgstr "קבצי ZIP"
 
-#: crates/webapps-manager/src/window/actions/import_export.rs:27
+#: crates/webapps-manager/src/window/actions/import_export.rs
 msgid "Import failed"
 msgstr "הייבוא נכשל"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 62
-#: crates/webapps-manager/src/window/actions/import_export.rs:40
-#: crates/webapps-manager/src/window/ui.rs:106
+#: crates/webapps-manager/src/window/actions/import_export.rs
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Export WebApps"
 msgstr "ייצוא יישומי אינטרנט"
 
-#: crates/webapps-manager/src/window/actions/import_export.rs:51
+#: crates/webapps-manager/src/window/actions/import_export.rs
 msgid "Export failed"
 msgstr "הייצוא נכשל"
 
-#: crates/webapps-manager/src/window/actions/import_export.rs:60
-msgid "Imported {imported}, skipped {dups} duplicates"
-msgstr "יובאו {imported}, דולגו {dups} כפילויות"
+# File: biglinux-webapps/biglinux-
+# webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 63
+#: crates/webapps-manager/src/window/actions/import_export.rs
+msgid "Imported {count} WebApp."
+msgid_plural "Imported {count} WebApps."
+msgstr[0] "יובא {count} יישום אינטרנט."
+msgstr[1] "יובאו {count} יישומי אינטרנט."
+msgstr[2] "יובאו {count} יישומי אינטרנט."
+msgstr[3] "יובאו {count} יישומי אינטרנט."
+
+#: crates/webapps-manager/src/window/actions/import_export.rs
+msgid "Skipped {count} duplicate."
+msgid_plural "Skipped {count} duplicates."
+msgstr[0] "דולגה {count} כפילות."
+msgstr[1] "דולגו {count} כפילויות."
+msgstr[2] "דולגו {count} כפילויות."
+msgstr[3] "דולגו {count} כפילויות."
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
-#: crates/webapps-manager/src/window/actions/import_export.rs:67
+#: crates/webapps-manager/src/window/actions/import_export.rs
 msgid "No WebApps"
 msgstr "אין יישומי אינטרנט"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 166
-#: crates/webapps-manager/src/window/actions/import_export.rs:69
+#: crates/webapps-manager/src/window/actions/import_export.rs
 msgid "WebApps exported successfully"
 msgstr "יישומי האינטרנט יוצאו בהצלחה"
 
@@ -412,29 +470,28 @@ msgstr "יישומי האינטרנט יוצאו בהצלחה"
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 69
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 390
-#: crates/webapps-manager/src/window/actions/remove_all.rs:23
-#: crates/webapps-manager/src/window/ui.rs:121
+#: crates/webapps-manager/src/window/actions/remove_all.rs
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Remove All WebApps"
 msgstr "הסרת כל יישומי האינטרנט"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 346
-#: crates/webapps-manager/src/window/actions/remove_all.rs:24
+#: crates/webapps-manager/src/window/actions/remove_all.rs
 msgid ""
 "Are you sure you want to remove all your WebApps? This action cannot be "
 "undone."
-msgstr ""
-"האם אתה בטוח שברצונך להסיר את כל ה-WebApps שלך? לא ניתן לבטל פעולה זו."
+msgstr "האם אתה בטוח שברצונך להסיר את כל ה-WebApps שלך? לא ניתן לבטל פעולה זו."
 
-#: crates/webapps-manager/src/window/actions/remove_all.rs:27
+#: crates/webapps-manager/src/window/actions/remove_all.rs
 msgid "Continue"
 msgstr "המשך"
 
-#: crates/webapps-manager/src/window/actions/remove_all.rs:44
+#: crates/webapps-manager/src/window/actions/remove_all.rs
 msgid "Final Confirmation"
 msgstr "אישור סופי"
 
-#: crates/webapps-manager/src/window/actions/remove_all.rs:45
+#: crates/webapps-manager/src/window/actions/remove_all.rs
 msgid "Are you ABSOLUTELY sure you want to remove ALL your WebApps?"
 msgstr "האם אתה בטוח לחלוטין שברצונך להסיר את כל ה-WebApps שלך?"
 
@@ -444,31 +501,31 @@ msgstr "האם אתה בטוח לחלוטין שברצונך להסיר את כ�
 #
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
-#: crates/webapps-manager/src/window/actions/remove_all.rs:46
+#: crates/webapps-manager/src/window/actions/remove_all.rs
 msgid "No, Cancel"
 msgstr "לא, בטל"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 353
-#: crates/webapps-manager/src/window/actions/remove_all.rs:48
+#: crates/webapps-manager/src/window/actions/remove_all.rs
 msgid "Yes, Remove All"
 msgstr "כן, הסר הכול"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 444
-#: crates/webapps-manager/src/window/actions/remove_all.rs:68
+#: crates/webapps-manager/src/window/actions/remove_all.rs
 msgid "All WebApps have been removed"
 msgstr "כל יישומי האינטרנט הוסרו"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 446
-#: crates/webapps-manager/src/window/actions/remove_all.rs:73
+#: crates/webapps-manager/src/window/actions/remove_all.rs
 msgid "Failed to remove all WebApps"
 msgstr "הסרת כל יישומי האינטרנט נכשלה"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 105
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:29
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid "No WebApps to remove"
 msgstr "אין WebApps להסרה"
 
@@ -476,11 +533,11 @@ msgstr "אין WebApps להסרה"
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 69
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 390
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:34
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid "Remove WebApps"
 msgstr "הסר WebApps"
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:44
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid "Select the WebApps you want to remove. This cannot be undone."
 msgstr "בחר את ה-WebApps שברצונך להסיר. לא ניתן לבטל פעולה זו."
 
@@ -492,20 +549,19 @@ msgstr "בחר את ה-WebApps שברצונך להסיר. לא ניתן לבטל
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 179
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 240
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:65
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:66
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid "Select all"
 msgstr "בחר הכול"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 353
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:139
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid "Remove Selected"
 msgstr "הסר את הנבחרים"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_row.py, line: 114
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:162
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid "Select at least one WebApp"
 msgstr "יש לבחור לפחות יישום אינטרנט אחד"
 
@@ -513,50 +569,70 @@ msgstr "יש לבחור לפחות יישום אינטרנט אחד"
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 69
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 390
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:181
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid "Remove Selected WebApps?"
 msgstr "להסיר את ה-WebApps שנבחרו?"
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:183
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid ""
+"This will remove {count} WebApp and its desktop entry. This cannot be undone."
+msgid_plural ""
 "This will remove {count} WebApps and their desktop entries. This cannot be "
 "undone."
-msgstr ""
-"פעולה זו תסיר {count} WebApps ואת רשומות שולחן העבודה שלהן. לא ניתן לבטל "
+msgstr[0] ""
+"פעולה זו תסיר {count} יישום אינטרנט ואת רשומת שולחן העבודה שלו. לא ניתן לבטל "
 "פעולה זו."
+msgstr[1] ""
+"פעולה זו תסיר {count} יישומי אינטרנט ואת רשומות שולחן העבודה שלהם. לא ניתן "
+"לבטל פעולה זו."
+msgstr[2] ""
+"פעולה זו תסיר {count} יישומי אינטרנט ואת רשומות שולחן העבודה שלהם. לא ניתן "
+"לבטל פעולה זו."
+msgstr[3] ""
+"פעולה זו תסיר {count} יישומי אינטרנט ואת רשומות שולחן העבודה שלהם. לא ניתן "
+"לבטל פעולה זו."
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 444
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:222
-msgid "{count} WebApps removed"
-msgstr "{count} WebApps הוסרו"
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
+msgid "{count} WebApp removed"
+msgid_plural "{count} WebApps removed"
+msgstr[0] "{count} יישום אינטרנט הוסר"
+msgstr[1] "{count} יישומי אינטרנט הוסרו"
+msgstr[2] "{count} יישומי אינטרנט הוסרו"
+msgstr[3] "{count} יישומי אינטרנט הוסרו"
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:224
-msgid "{ok} removed, {fail} failed"
-msgstr "{ok} הוסרו, {fail} נכשלו"
+# File: biglinux-webapps/biglinux-
+# webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 444
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
+msgid "{count} could not be removed"
+msgid_plural "{count} could not be removed"
+msgstr[0] "לא ניתן היה להסיר {count}"
+msgstr[1] "לא ניתן היה להסיר {count}"
+msgstr[2] "לא ניתן היה להסיר {count}"
+msgstr[3] "לא ניתן היה להסיר {count}"
 
-#: crates/webapps-manager/src/window/component.rs:88
+#: crates/webapps-manager/src/window/component.rs
 msgid "Detecting installed browsers…"
 msgstr "מזהה דפדפנים מותקנים…"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 214
-#: crates/webapps-manager/src/window/list.rs:83
-#: crates/webapps-manager/src/window/list.rs:113
+#: crates/webapps-manager/src/window/list.rs
 msgid "WebApp created successfully"
 msgstr "יישום האינטרנט נוצר בהצלחה"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 257
-#: crates/webapps-manager/src/window/list.rs:131
+#: crates/webapps-manager/src/window/list.rs
 msgid "WebApp updated successfully"
 msgstr "יישום האינטרנט עודכן בהצלחה"
 
-#: crates/webapps-manager/src/window/list.rs:167
+#: crates/webapps-manager/src/window/list.rs
 msgid "Browser changed"
 msgstr "הדפדפן שונה"
 
-#: crates/webapps-manager/src/window/list.rs:171
+#: crates/webapps-manager/src/window/list.rs
 msgid "Browser change failed"
 msgstr "שינוי הדפדפן נכשל"
 
@@ -564,7 +640,7 @@ msgstr "שינוי הדפדפן נכשל"
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 69
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 390
-#: crates/webapps-manager/src/window/list.rs:181
+#: crates/webapps-manager/src/window/list.rs
 msgid "Remove WebApp?"
 msgstr "להסיר את ה-WebApp?"
 
@@ -574,85 +650,81 @@ msgstr "להסיר את ה-WebApp?"
 #
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
-#: crates/webapps-manager/src/window/list.rs:193
+#: crates/webapps-manager/src/window/list.rs
 msgid "Also delete configuration folder"
 msgstr "מחיקת תיקיית ההגדרות גם כן"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 444
-#: crates/webapps-manager/src/window/list.rs:213
+#: crates/webapps-manager/src/window/list.rs
 msgid "WebApp removed"
 msgstr "יישום האינטרנט הוסר"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 353
-#: crates/webapps-manager/src/window/list.rs:216
+#: crates/webapps-manager/src/window/list.rs
 msgid "Remove failed"
 msgstr "ההסרה נכשלה"
 
-#: crates/webapps-manager/src/window/shortcuts_window.rs:17
+#: crates/webapps-manager/src/window/shortcuts_window.rs
 msgid "General"
 msgstr "כללי"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/template_gallery.py, line: 94
-#: crates/webapps-manager/src/window/shortcuts_window.rs:20
+#: crates/webapps-manager/src/window/shortcuts_window.rs
 msgid "Search"
 msgstr "חיפוש"
 
-#: crates/webapps-manager/src/window/shortcuts_window.rs:21
+#: crates/webapps-manager/src/window/shortcuts_window.rs
 msgid "Quit"
 msgstr "יציאה"
 
-#: crates/webapps-manager/src/window/shortcuts_window.rs:22
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:39
+#: crates/webapps-manager/src/window/shortcuts_window.rs
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Show this dialog"
 msgstr "הצג תיבת דו־שיח זו"
 
-#: crates/webapps-manager/src/window/shortcuts_window.rs:25
-#: crates/webapps-manager/src/window/shortcuts_window.rs:31
-#: crates/webapps-manager/src/window/ui.rs:125
-#: crates/webapps-viewer/src/window/chrome.rs:101
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:44
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:52
+#: crates/webapps-manager/src/window/shortcuts_window.rs
+#: crates/webapps-manager/src/window/ui.rs
+#: crates/webapps-viewer/src/window/chrome.rs
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Keyboard Shortcuts"
 msgstr "קיצורי מקלדת"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 51
-#: crates/webapps-manager/src/window/ui.rs:36
-#: crates/webapps-manager/src/window/ui.rs:37
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Search WebApps"
 msgstr "חיפוש יישומי אינטרנט"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 72
-#: crates/webapps-manager/src/window/ui.rs:40
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Add"
 msgstr "הוספה"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 167
-#: crates/webapps-manager/src/window/ui.rs:47
-#: crates/webapps-manager/src/window/ui.rs:49
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Choose from templates"
 msgstr "בחר מתוך תבניות"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 79
-#: crates/webapps-manager/src/window/ui.rs:58
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Main Menu"
 msgstr "תפריט ראשי"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 66
-#: crates/webapps-manager/src/window/ui.rs:108
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Browse Applications Folder"
 msgstr "עבור לתיקיית היישומים"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 67
-#: crates/webapps-manager/src/window/ui.rs:112
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Browse Profiles Folder"
 msgstr "פתיחת תיקיית הפרופילים"
 
@@ -660,166 +732,235 @@ msgstr "פתיחת תיקיית הפרופילים"
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 69
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 390
-#: crates/webapps-manager/src/window/ui.rs:118
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Remove WebApps in Bulk"
 msgstr "הסר WebApps בכמות גדולה"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 70
-#: crates/webapps-manager/src/window/ui.rs:126
+#: crates/webapps-manager/src/window/ui.rs
 msgid "About"
 msgstr "אודות"
 
-#: crates/webapps-viewer/src/window/chrome.rs:33
+#: crates/webapps-viewer/src/window/chrome.rs
 msgid "Back"
 msgstr "חזור"
 
-#: crates/webapps-viewer/src/window/chrome.rs:34
+#: crates/webapps-viewer/src/window/chrome.rs
 msgid "Forward"
 msgstr "קדימה"
 
-#: crates/webapps-viewer/src/window/chrome.rs:35
+#: crates/webapps-viewer/src/window/chrome.rs
 msgid "Reload"
 msgstr "רענן"
 
-#: crates/webapps-viewer/src/window/chrome.rs:37
+#: crates/webapps-viewer/src/window/chrome.rs
 msgid "Fullscreen"
 msgstr "מסך מלא"
 
-#: crates/webapps-viewer/src/window/chrome.rs:51
+#: crates/webapps-viewer/src/window/chrome.rs
 msgid "Enter URL…"
 msgstr "הזן URL…"
 
 #. Placeholder text is not an accessible name; label it explicitly.
-#: crates/webapps-viewer/src/window/chrome.rs:56
+#: crates/webapps-viewer/src/window/chrome.rs
 msgid "Address"
 msgstr "כתובת"
 
-#: crates/webapps-viewer/src/window/chrome.rs:93
+#: crates/webapps-viewer/src/window/chrome.rs
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Zoom In"
 msgstr "הגדלת התצוגה"
 
-#: crates/webapps-viewer/src/window/chrome.rs:94
+#: crates/webapps-viewer/src/window/chrome.rs
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Zoom Out"
 msgstr "הקטנת התצוגה"
 
-#: crates/webapps-viewer/src/window/chrome.rs:95
+#: crates/webapps-viewer/src/window/chrome.rs
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Reset Zoom"
 msgstr "איפוס התקריב"
 
-#: crates/webapps-viewer/src/window/chrome.rs:97
+#: crates/webapps-viewer/src/window/chrome.rs
 msgid "Developer Tools"
 msgstr "כלי פיתוח"
 
-#: crates/webapps-viewer/src/window/chrome.rs:108
-#: crates/webapps-viewer/src/window/chrome.rs:109
+#: crates/webapps-viewer/src/window/chrome.rs
 msgid "Menu"
 msgstr "תפריט"
 
-#: crates/webapps-viewer/src/window/context_menu.rs:25
+#: crates/webapps-viewer/src/window/context_menu.rs
 msgid "Open Link in Browser"
 msgstr "פתח קישור בדפדפן"
 
-#: crates/webapps-viewer/src/window/downloads/mod.rs:29
+#: crates/webapps-viewer/src/window/downloads/mod.rs
 msgid "Download Complete"
 msgstr "ההורדה הושלמה"
 
-#: crates/webapps-viewer/src/window/downloads/mod.rs:45
+#: crates/webapps-viewer/src/window/downloads/mod.rs
 msgid "Save File"
 msgstr "שמור קובץ"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:103
+#: crates/webapps-viewer/src/window/navigation/webview.rs
+msgid "Open in Another Application?"
+msgstr "לפתוח ביישום אחר?"
+
+#: crates/webapps-viewer/src/window/navigation/webview.rs
+msgid "Open"
+msgstr "פתח"
+
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "Camera Access"
 msgstr "גישה למצלמה"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:104
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "This webapp wants to use your camera. Allow?"
 msgstr "יישום האינטרנט הזה מבקש להשתמש במצלמה שלך. לאפשר?"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:107
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "Microphone Access"
 msgstr "גישה למיקרופון"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:108
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "This webapp wants to use your microphone. Allow?"
 msgstr "יישום האינטרנט הזה מבקש להשתמש במיקרופון שלך. לאפשר?"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:111
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "Location Access"
 msgstr "גישה למיקום"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:112
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "This webapp wants to access your location. Allow?"
 msgstr "יישום האינטרנט הזה מבקש לגשת למיקום שלך. לאפשר?"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:115
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "Clipboard Access"
 msgstr "גישה ללוח הגזירים"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:116
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "This webapp wants to read from your clipboard. Allow?"
 msgstr "יישום האינטרנט הזה מבקש לקרוא מלוח הגזירים שלך. לאפשר?"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:119
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "Permission Request"
 msgstr "בקשת הרשאה"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:120
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "This webapp is requesting a special permission. Allow?"
 msgstr "יישום האינטרנט הזה מבקש הרשאה מיוחדת. לאפשר?"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:131
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "Deny"
 msgstr "דחה"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:133
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "Allow"
 msgstr "אפשר"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:16
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Navigation"
 msgstr "ניווט"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:18
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Focus address bar"
 msgstr "העברת המיקוד לשורת הכתובת"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:19
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Reload page"
 msgstr "טען מחדש את העמוד"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:20
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Go back"
 msgstr "חזור"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:21
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Go forward"
 msgstr "קדימה"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:26
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "View"
 msgstr "תצוגה"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:28
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Toggle fullscreen"
 msgstr "החלף מסך מלא"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:29
-msgid "Zoom in"
-msgstr "הגדלת התצוגה"
-
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:30
-msgid "Zoom out"
-msgstr "הקטנת התצוגה"
-
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:31
-msgid "Reset zoom"
-msgstr "איפוס התקריב"
-
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:36
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Window"
 msgstr "חלון"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:38
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Close window"
 msgstr "סגור חלון"
+
+# File: biglinux-webapps/biglinux-
+# webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
+#: crates/webapps-core/src/models/webapp/types/categories.rs
+msgid "WebApps"
+msgstr "יישומי אינטרנט"
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs
+msgid "Internet"
+msgstr "אינטרנט"
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs
+msgid "Office"
+msgstr "משרד"
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs
+msgid "Development"
+msgstr "פיתוח"
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs
+msgid "Graphics"
+msgstr "גרפיקה"
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs
+msgid "Audio & Video"
+msgstr "שמע ווידאו"
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs
+msgid "Games"
+msgstr "משחקים"
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs
+msgid "Utilities"
+msgstr "כלי עזר"
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs
+msgid "System"
+msgstr "מערכת"
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs
+msgid "Education"
+msgstr "חינוך"
+
+#: crates/webapps-core/src/models/webapp/types/categories.rs
+msgid "Science"
+msgstr "מדע"
+
+# File: biglinux-webapps/biglinux-
+# webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 444
+#, fuzzy
+#~ msgid "{count} WebApp removed."
+#~ msgid_plural "{count} WebApps removed."
+#~ msgstr[0] "{count} WebApps הוסרו"
+#~ msgstr[1] "{count} WebApps הוסרו"
+#~ msgstr[2] "{count} WebApps הוסרו"
+#~ msgstr[3] "{count} WebApps הוסרו"
+
+#~ msgid "Zoom in"
+#~ msgstr "הגדלת התצוגה"
+
+#~ msgid "Zoom out"
+#~ msgstr "הקטנת התצוגה"
+
+#~ msgid "Reset zoom"
+#~ msgstr "איפוס התקריב"
+
+#~ msgid "{ok} removed, {fail} failed"
+#~ msgstr "{ok} הוסרו, {fail} נכשלו"
+
+#~ msgid "Imported {imported}, skipped {dups} duplicates"
+#~ msgstr "יובאו {imported}, דולגו {dups} כפילויות"

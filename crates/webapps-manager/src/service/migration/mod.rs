@@ -6,6 +6,8 @@ mod shell;
 
 use std::fs;
 
+use anyhow::Context as _;
+
 use webapps_core::config;
 use webapps_core::desktop;
 use webapps_core::models::{AppMode, WebApp, WebAppCollection};
@@ -19,19 +21,23 @@ use super::{save_webapps, webapps_json_path};
 /// v1 aligned `StartupWMClass` with the viewer's host-only GTK application ID.
 /// v2 moved viewer IDs to host+path. v3 keeps existing viewer identities stable
 /// and only uses path-aware IDs for newly created entries, so WebKit cookies do
-/// not move just because the URL derivation changed.
-const WMCLASS_MIGRATION_MARKER: &str = ".desktop-wmclass-aligned-v3";
+/// not move just because the URL derivation changed. v4 rewrites
+/// `StartupWMClass` for ids starting with a digit, which GLib refuses as an
+/// application id element. v5 drops the `MimeType` and `%f` file arguments,
+/// which the viewer no longer accepts.
+const WMCLASS_MIGRATION_MARKER: &str = ".desktop-wmclass-aligned-v5";
 
 /// Marker for the browser-mode realignment migration.
 ///
 /// Pre-fix browser-mode `.desktop` entries set `StartupWMClass` to a value
 /// (`<browser-prefix>-<url>-Default`) that did not match what Chromium
-/// reports — and `big-webapps-exec` never forwarded `--class` to the browser,
+/// reports, and `big-webapps-exec` never forwarded `--class` to the browser,
 /// so the launched window's WM_CLASS came from the URL alone. The mismatch
 /// caused taskbars to group webapp windows under the host browser's own
 /// `.desktop` entry. This marker records that the one-shot regeneration with
-/// the corrected derivation has run.
-const BROWSER_WMCLASS_MIGRATION_MARKER: &str = ".desktop-wmclass-browser-v2";
+/// the corrected derivation has run; v3 also drops the `MimeType` and `%f`
+/// file arguments, which no launcher reads.
+const BROWSER_WMCLASS_MIGRATION_MARKER: &str = ".desktop-wmclass-browser-v3";
 
 /// Marker for the icon-persistence migration.
 ///
@@ -45,7 +51,7 @@ const ICON_PERSIST_MIGRATION_MARKER: &str = ".desktop-icon-persisted-v1";
 /// Marker for the Browser-mode `.desktop` filename realignment.
 ///
 /// Chromium-family browsers ignore `--class` when picking the xdg-shell
-/// `app_id` on Wayland — they synthesize one from the binary name, host,
+/// `app_id` on Wayland; they synthesize one from the binary name, host,
 /// path, and profile dir (e.g. `brave-open.spotify.com__intl-pt_-Default`).
 /// GNOME Shell's primary window→.desktop lookup matches that `app_id`
 /// against the `.desktop` basename, so pre-fix entries (whose filenames used
@@ -85,7 +91,7 @@ pub fn regenerate_browser_mode_desktops() -> usize {
 }
 
 /// One-shot rename of every Browser-mode `.desktop` so its basename matches
-/// the Wayland `app_id` Chromium synthesizes at launch — without this, GNOME
+/// the Wayland `app_id` Chromium synthesizes at launch; without this, GNOME
 /// Shell can't map the running window to the entry and falls back to the
 /// generic host-browser icon. Returns the number of entries actually renamed.
 pub fn migrate_browser_desktop_filenames() -> usize {
@@ -130,25 +136,26 @@ fn migrate_once(
             } else if updated.desktop_file_name().is_none() {
                 updated.app_file = desktop::viewer_desktop_filename(&updated.app_url);
             }
-            if updated.app_file != app.app_file {
-                anyhow::ensure!(
-                    !transaction
-                        .collection
-                        .webapps
-                        .iter()
-                        .any(|other| other.app_file == updated.app_file)
-                        && !config::applications_dir().join(&updated.app_file).exists(),
-                    "Desktop migration collision: {}",
+            if updated.app_file != app.app_file
+                && (transaction
+                    .collection
+                    .webapps
+                    .iter()
+                    .any(|other| other.app_file == updated.app_file)
+                    || config::applications_dir().join(&updated.app_file).exists())
+            {
+                log::warn!(
+                    "Keeping {} as is: {} is already taken",
+                    app.app_file,
                     updated.app_file
                 );
+                continue;
             }
-            if icons {
-                if let Some(destination) = desktop::icon_destination(&updated) {
-                    let bytes = fs::read(&updated.app_icon)?;
-                    transaction.write(&destination, &bytes)?;
-                    updated.app_icon = destination.to_string_lossy().into_owned();
-                    updated.app_icon_url = updated.app_icon.clone();
-                }
+            if icons && let Some(destination) = desktop::icon_destination(&updated) {
+                let bytes = fs::read(&updated.app_icon)?;
+                transaction.write(&destination, &bytes)?;
+                updated.app_icon = destination.to_string_lossy().into_owned();
+                updated.app_icon_url = updated.app_icon.clone();
             }
             transaction.write(
                 &config::applications_dir().join(&updated.app_file),
@@ -156,6 +163,8 @@ fn migrate_once(
             )?;
             if app.app_file != updated.app_file && !app.app_file.is_empty() {
                 transaction.remove(&config::applications_dir().join(&app.app_file))?;
+                super::crud::keep_default_profile(&mut transaction, app, &updated)
+                    .with_context(|| format!("Keep the profile of {}", app.app_file))?;
             }
             if mode == Some(AppMode::App) {
                 migrate_viewer_storage(&updated, &snapshot, &mut transaction)?;
@@ -186,6 +195,7 @@ fn migrate_viewer_storage(
     let old_id = desktop::legacy_host_desktop_file_id(&app.app_url);
     let new_id = desktop::viewer_app_id(app);
     if old_id == new_id
+        || super::crud::PROGRAM_ENTRIES.contains(&old_id.as_str())
         || apps
             .iter()
             .filter(|other| {

@@ -61,7 +61,7 @@ fn prompt_keys(
         request.deny();
         return;
     };
-    if super::load_permissions(path).get(&scoped) == Some(&false) {
+    if super::load_permissions(path).is_ok_and(|saved| saved.get(&scoped) == Some(&false)) {
         request.deny();
         return;
     }
@@ -70,29 +70,83 @@ fn prompt_keys(
     let window = window.clone();
     let webview = webview.downgrade();
     let path = path.to_path_buf();
-    super::prompt_permission(&window.clone(), key, move |granted| {
+    super::prompt_permission(&window.clone(), key, move |answer| {
         let Some(webview) = webview.upgrade() else {
             request.deny();
             return;
         };
-        if webview.uri().as_deref() != Some(&uri) {
-            request.deny();
-            return;
-        }
-        let mut permissions = super::load_permissions(&path);
-        permissions.insert(scoped, granted);
-        super::save_permissions(&path, &permissions);
-        if granted {
-            prompt_keys(&window, &webview, &request, &path, keys);
-        } else {
-            request.deny();
+        match settle(answer, &uri, webview.uri().as_deref()) {
+            Settlement::Allow => prompt_keys(&window, &webview, &request, &path, keys),
+            Settlement::DenyOnce => request.deny(),
+            Settlement::DenyAndRemember => {
+                request.deny();
+                remember_deny(&path, scoped);
+            }
         }
     });
+}
+
+#[derive(Debug, PartialEq, Eq)]
+enum Settlement {
+    Allow,
+    DenyOnce,
+    DenyAndRemember,
+}
+
+/// An answer counts only for the page it was asked on, and only an explicit
+/// Deny is remembered: a dismissed prompt asks again next time.
+fn settle(answer: Option<bool>, prompted_uri: &str, current_uri: Option<&str>) -> Settlement {
+    if current_uri != Some(prompted_uri) {
+        return Settlement::DenyOnce;
+    }
+    match answer {
+        Some(true) => Settlement::Allow,
+        Some(false) => Settlement::DenyAndRemember,
+        None => Settlement::DenyOnce,
+    }
+}
+
+fn remember_deny(path: &Path, scoped: String) {
+    match super::load_permissions(path) {
+        Ok(mut saved) => {
+            saved.insert(scoped, false);
+            super::save_permissions(path, &saved);
+        }
+        Err(error) => log::warn!("Keeping {}: {error}", path.display()),
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn deny_keeps_damaged_file() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("permissions.json");
+        let damaged = b"{\"https://a.example|camera\": fal";
+        std::fs::write(&path, damaged).unwrap();
+        remember_deny(&path, "https://a.example|microphone".into());
+        assert_eq!(std::fs::read(&path).unwrap(), damaged);
+    }
+
+    #[test]
+    fn answer_applies_to_prompted_page_only() {
+        let page = "https://a.example/call";
+        assert_eq!(settle(Some(true), page, Some(page)), Settlement::Allow);
+        assert_eq!(
+            settle(Some(false), page, Some(page)),
+            Settlement::DenyAndRemember
+        );
+        assert_eq!(settle(None, page, Some(page)), Settlement::DenyOnce);
+        for current in [
+            Some("https://a.example/other"),
+            Some("https://b.example/call"),
+            None,
+        ] {
+            assert_eq!(settle(Some(true), page, current), Settlement::DenyOnce);
+        }
+    }
+
     #[test]
     fn permission_scope_includes_scheme_host_and_port() {
         let key = scoped_key("https://example.com/a", "camera");

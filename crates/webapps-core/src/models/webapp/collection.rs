@@ -8,14 +8,6 @@ pub struct WebAppCollection {
 }
 
 impl WebAppCollection {
-    pub fn load_from_json(json_data: &[serde_json::Value]) -> Self {
-        let webapps = json_data
-            .iter()
-            .filter_map(|value| serde_json::from_value(value.clone()).ok())
-            .collect();
-        Self { webapps }
-    }
-
     pub fn filter_by_text(&self, query: &str) -> Vec<&WebApp> {
         if query.is_empty() {
             return self.webapps.iter().collect();
@@ -57,15 +49,14 @@ impl WebAppCollection {
     /// preserves the invariant. Entries with an empty `app_file` (not yet
     /// installed) are never collapsed together.
     pub fn add(&mut self, webapp: WebApp) {
-        if !webapp.app_file.is_empty() {
-            if let Some(existing) = self
+        if !webapp.app_file.is_empty()
+            && let Some(existing) = self
                 .webapps
                 .iter_mut()
                 .find(|app| app.app_file == webapp.app_file)
-            {
-                *existing = webapp;
-                return;
-            }
+        {
+            *existing = webapp;
+            return;
         }
         self.webapps.push(webapp);
     }

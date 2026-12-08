@@ -16,7 +16,7 @@ Contracts the CI gates protect. Each line is enforced by a check listed in the r
 |---|---|
 | `cargo fmt --all -- --check` is clean | `rust-quality.yml` step "rustfmt" |
 | `cargo clippy --workspace --all-targets` is clean with `-D warnings` | `rust-quality.yml` step "clippy" |
-| Test suite is green: `cargo test --release --workspace --locked` | `rust-quality.yml` step "test" |
+| Test suite is green: `cargo test --workspace --locked` (debug profile: the `BIGLINUX_WEBAPPS_PREFIX` test prefix is read only there) | `rust-quality.yml` step "test" |
 | No file in `crates/**/*.rs` exceeds 700 LOC (soft cap 400) | review-time; no automated gate yet — proposal: `scripts/file-budget.sh` |
 
 ## Supply chain & licensing
@@ -34,9 +34,9 @@ Contracts the CI gates protect. Each line is enforced by a check listed in the r
 | `webapps-exec` only spawns browsers resolved via the whitelist in `webapps-core::browsers` (`find_def` + `BrowserDef`) | `webapps-exec/src/launch.rs` resolves only `native_paths`/`flatpak_app_id`; unit tests in `webapps-core/src/browsers.rs` |
 | Atomic write for persisted permissions: `tmp + rename`, never overwrite-in-place | `webapps-viewer/src/window/permissions/mod.rs::save_permissions` |
 | Viewer cookies persist via libsoup's **Text** jar, never `Sqlite` (which overflows expiries past 2038 and degrades `SameSite=None` to `Lax`) | `webapps-viewer/src/window/session.rs` sets `CookiePersistentStorage::Text`; rationale + round-trip tests in `window/cookie_migration.rs` |
-| A profile holding a legacy `webkit-cookies.db` is converted to the text jar before `set_persistent_storage`, so a package update never drops sessions | `webapps-viewer/src/window/cookie_migration.rs::migrate_legacy_cookie_jar`; 10 unit tests incl. `round_trips_cookies_through_both_backends` |
-| Inter-process file locking via an exclusive advisory lock (`fs2::FileExt::lock_exclusive`) on `WebappsLock` for any write transaction | `webapps-manager/src/service/repository.rs::WebappsLock` |
-| All shell-quoted desktop-file `Exec=` lines pass `desktop::sanitize::sanitize_exec_arg` | unit tests in `webapps-core/src/desktop/sanitize.rs` (6 cases) |
+| A profile holding a legacy `webkit-cookies.db` is converted to the text jar before `set_persistent_storage`, so a package update never drops sessions | `webapps-viewer/src/window/cookie_migration.rs::migrate_legacy_cookie_jar`; unit tests incl. `round_trips_cookies_through_both_backends` |
+| Inter-process file locking via an exclusive advisory lock (std `File::lock`, flock on Linux) on `WebappsLock` for any write transaction | `webapps-manager/src/service/repository.rs::WebappsLock` |
+| Every `Exec=` field is double-quoted and passes `desktop::sanitize::sanitize_desktop_field`; browser ids hold only `[A-Za-z0-9._-]` | unit tests in `webapps-core/src/desktop/sanitize.rs`, `browser_id_charset_is_enforced`, `shell_syntax_browser_id_refused` |
 
 ## Resource lifecycle
 
@@ -59,7 +59,7 @@ Contracts the CI gates protect. Each line is enforced by a check listed in the r
 | invariant | enforced by |
 |---|---|
 | Every icon-only `Button` has an accessible name via `update_property(accessible::Property::Label, …)` | review-time; live AT-SPI walk in CI not yet wired |
-| Destructive actions are never the default response in `adw::AlertDialog` | manual review; `list.rs:197` sets default_response = "cancel" |
+| Destructive actions are never the default response in `adw::AlertDialog` | manual review; `window/list.rs::handle_delete` sets the default response to cancel |
 | Toast announcements use `adw::ToastOverlay` (role=status) for transient state | enforced by widget choice |
 
 ## Performance budgets

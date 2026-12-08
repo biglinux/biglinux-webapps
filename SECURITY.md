@@ -28,12 +28,12 @@ Include: affected version, reproduction steps, impact, suggested fix (optional).
 
 ## In scope
 
-- WebView sandbox flags (no host filesystem access, no node integration)
+- WebView settings: page scripts read the clipboard only after the person allows it and open windows only from a gesture; web and mail links open in the system browser or mail client, a link to another app's scheme opens only after the person confirms, and local files never leave the webapp
 - Per-app profile dir isolation (cookies, storage, cache scoped per webapp)
-- URL validation against allowlist scheme (`https://`, no `file://`, no `javascript:`)
+- URL validation: `http://`, `https://` and local `file://` webapps; any other input gets `https://` prefixed
 - Atomic JSON profile/state write via tmp-file + `rename` (crash-mid-rename safe; `crates/webapps-viewer/src/window/permissions/mod.rs`, `crates/webapps-manager/src/service/repository.rs`)
-- Icon download path canonicalization (no traversal into XDG dirs)
-- Subprocess argv terminator on launcher invocations
+- Downloaded icons are written under generated names (`icon_<n>.<ext>`) in a per-detection cache dir; imported archive icons must be single path components
+- Launcher `Exec=` lines: every field double-quoted and sanitized; browser ids limited to `[A-Za-z0-9._-]`
 
 ## Out of scope
 
@@ -44,7 +44,7 @@ Include: affected version, reproduction steps, impact, suggested fix (optional).
 
 ## Disclosure
 
-Coordinated. CVE requested when applicable. Credit in CHANGELOG + release notes. 90-day default embargo unless severity dictates faster public.
+Coordinated. CVE requested when applicable. Credit in the release notes. 90-day default embargo unless severity dictates faster public.
 
 ## Security-relevant invariants
 
@@ -55,7 +55,7 @@ See `INVARIANTS.md` for the enforced contract (subprocess argv, path canonicaliz
 | Threat | Mitigation |
 |--------|-----------|
 | Spoofing | URL scheme allowlist, per-app origin pinning |
-| Tampering | atomic tmp+rename writes; exclusive advisory lock (`fs2::FileExt::lock_exclusive` on `webapps.json.lock`) across every read-modify-write transaction |
+| Tampering | atomic tmp+rename writes; exclusive advisory lock (std `File::lock` on `webapps.json.lock`) across every read-modify-write transaction |
 | Repudiation | logs via `log` + `env_logger` |
 | Information disclosure | per-app profile dir isolation |
 | DoS | favicon/manifest fetch size + timeout caps (`crates/webapps-manager/src/favicon/download.rs`) |

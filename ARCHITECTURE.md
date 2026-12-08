@@ -17,7 +17,7 @@ toolkit-free core, two GUI binaries, and a small `exec` launcher.
   icon}.rs`, `config.rs`, `i18n.rs`. No GTK. Used by every other crate.
 - `crates/webapps-exec/` — binary `big-webapps-exec`: minimal launcher invoked
   from generated `.desktop` files. Modules: `launch.rs` (Firefox via `exec()`,
-  Chromium via `spawn()`), `wayland.rs` (icon-swap workaround), `icon.rs`.
+  Chromium via `spawn()`), `icon.rs`.
 - `crates/webapps-manager/` — binary `big-webapps-gui` + lib: Relm4 + classic
   GTK manager UI. `service/` (CRUD, repository with flock, migration,
   icons, browser detect, welcome), `relm4_window/` (typed list +
@@ -57,8 +57,8 @@ Welcome? --no--> List(load) --create-->  Dialog(new)   --validate+save--> List
 
 - Manager `ui_async.rs` wraps `glib::MainContext::spawn_local` for favicon
   fetches, browser detection, and icon resolution.
-- `favicon/` performs capped blocking HTTP through `big_os_kit::http_client`
-  inside `glib` IO threads to avoid blocking the GTK main loop.
+- `favicon/` performs capped blocking HTTP through the crate's
+  `http_client.rs` (ureq) on worker threads, never on the GTK main loop.
 - All Relm4 components run on the main context; no background tokio runtime.
 - Viewer downloads/permissions hook into WebKit asynchronous callbacks; user
   consent is awaited via `adw::AlertDialog` futures.
@@ -69,14 +69,13 @@ Welcome? --no--> List(load) --create-->  Dialog(new)   --validate+save--> List
 
 | Site | Argv invariant |
 |------|----------------|
-| `webapps-exec/launch.rs:37` `Command::new(<browser>)` then `.exec()` | Firefox-family. Replaces process image. Browser binary resolved from `webapps-core::browsers` whitelist; profile path argv-quoted, never shell-expanded. Env: `XAPP_FORCE_GTKWINDOW_ICON`, `MOZ_APP_REMOTINGNAME`. |
-| `webapps-exec/launch.rs:61` `Command::new(<browser>).spawn()` | Chromium-family. Same whitelist gate. `--class=` / `--user-data-dir=` constructed from sanitized `app_id`. |
-| `webapps-exec/launch.rs:80` `Command::new("flatpak").args(["override","--user","--filesystem=…",app_id])` | Flatpak grant only. `--filesystem` value is the runtime profile dir; never user-controlled. |
-| `webapps-core/desktop/paths.rs:122` `Command::new("update-desktop-database")` | Refresh `xdg` DB after install/remove. No user argv. |
-| `webapps-core/desktop/paths.rs:145` `Command::new("dconf").args(*args)` | `args` is a `&'static [&str]` literal (`write` / `read`). No user input on argv. |
-| `webapps-manager/service/browser.rs:26` `Command::new("flatpak").args(["list","--app","--columns=application"])` | Static argv. Stdout parsed for app IDs. |
-| `webapps-manager/service/browser.rs:62` `Command::new("xdg-settings").args(["get","default-web-browser"])` | Static argv. |
-| `webapps-manager/service/browser.rs:71` `Command::new("xdg-mime").args(…)` | Static argv only; no user strings. |
+| `webapps-exec/launch.rs` `firefox`: `host_command(<browser>)` then `.exec()` | Firefox-family. Replaces process image. Browser binary resolved from `webapps-core::browsers` whitelist; profile path argv-quoted, never shell-expanded. Env: `XAPP_FORCE_GTKWINDOW_ICON`. |
+| `webapps-exec/launch.rs` `chromium`: `SubprocessSpec` spawn | Chromium-family. Same whitelist gate. `--class=` / `--user-data-dir=` constructed from sanitized `app_id`. |
+| `webapps-exec/launch.rs` `grant_flatpak_access`: `flatpak override --user --filesystem=… <app_id>` | Flatpak grant only. `--filesystem` value is the runtime profile dir; never user-controlled. |
+| `webapps-core/desktop/paths.rs` `refresh_desktop_database`: `update-desktop-database` | Refresh `xdg` DB after install/remove. No user argv. |
+| `webapps-manager/service/browser/flatpak.rs`: `flatpak list --app --columns=application` | Static argv. Stdout parsed for app IDs. |
+| `webapps-manager/service/browser.rs`: `xdg-settings get default-web-browser` | Static argv. |
+| `webapps-manager/service/browser.rs`: `xdg-mime query default x-scheme-handler/http` | Static argv only; no user strings. |
 
 Invariant: every browser path passed to `Command::new` must resolve through
 `webapps-core::browsers::BrowserDef` (whitelist). Direct user-supplied
@@ -86,8 +85,10 @@ executables are rejected at validation time (INVARIANTS — security).
 
 - Browser whitelist: `webapps-exec` refuses any browser not declared in
   `webapps-core::browsers`. No shell, no `system()`.
-- Desktop file safety: `desktop::sanitize::sanitize_exec_arg` quotes every
-  field interpolated into `Exec=` (6 unit cases in `sanitize.rs`).
+- Desktop file safety: every field interpolated into `Exec=` is double-quoted
+  and passes `desktop::sanitize::sanitize_desktop_field`, except the viewer's
+  `--app-id`, which `desktop::paths::viewer_app_id` builds from `[a-z0-9_]`
+  only; browser ids hold only `[A-Za-z0-9._-]`.
 - Persisted data: catalog JSON write is `tmp + rename`; permissions store
   follows the same pattern (`window/permissions/mod.rs::save_permissions`).
 - Inter-process locking: `WebappsLock` (`flock(LOCK_EX)`) protects every
@@ -115,9 +116,10 @@ executables are rejected at validation time (INVARIANTS — security).
 
 `pkgbuild/PKGBUILD`: declares `pkgname=biglinux-webapps`, depends on
 `gtk4`, `libadwaita`, `webkitgtk-6.0`, `xdg-utils`, `desktop-file-utils`;
-makedepends on `rust`, `cargo`, `gettext`. Local-source detection prefers
-the workspace checkout (`BIGLINUX_WEBAPPS_LOCAL_SOURCE` env, or `Cargo.toml +
-crates/ + biglinux-webapps/` next to the PKGBUILD) over the git fallback.
+makedepends on `rust`, `cargo`, `gettext`, `rsync`. Local-source detection
+prefers the workspace checkout (`BIGLINUX_WEBAPPS_LOCAL_SOURCE` env, or
+`Cargo.toml + crates/ + biglinux-webapps/` next to the PKGBUILD) over the git
+fallback.
 Installs three binaries (`big-webapps-exec`, `big-webapps-gui`,
 `big-webapps-viewer`), the `biglinux-webapps/` resource tree
 (profile CSS/JS, icons, desktop templates), and compiled `.mo` catalogs.

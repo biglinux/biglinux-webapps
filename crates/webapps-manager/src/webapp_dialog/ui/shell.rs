@@ -3,9 +3,6 @@ use gettextrs::gettext;
 use gtk4 as gtk;
 use libadwaita as adw;
 
-use crate::geometry;
-
-const DIALOG_GEOMETRY: &str = "webapp-dialog.json";
 const DIALOG_DEFAULT_WIDTH: i32 = 720;
 const DIALOG_DEFAULT_HEIGHT: i32 = 640;
 
@@ -24,17 +21,15 @@ pub(super) fn build_dialog_shell(is_new: bool) -> DialogShell {
     } else {
         gettext("Edit WebApp")
     };
-    let dialog = adw::Dialog::builder().title(&dialog_title).build();
-    geometry::bind_adw_dialog(
-        &dialog,
-        DIALOG_GEOMETRY,
-        DIALOG_DEFAULT_WIDTH,
-        DIALOG_DEFAULT_HEIGHT,
-    );
+    let dialog = adw::Dialog::builder()
+        .title(&dialog_title)
+        .content_width(DIALOG_DEFAULT_WIDTH)
+        .content_height(DIALOG_DEFAULT_HEIGHT)
+        .build();
 
     let outer = gtk::Box::new(gtk::Orientation::Vertical, 0);
 
-    // HeaderBar: Cancel on the left, Save on the right — matches Adwaita dialog
+    // HeaderBar: Cancel on the left, Save on the right; matches Adwaita dialog
     // patterns used in Contacts, Calendar and Files.
     let header = adw::HeaderBar::new();
     header.set_show_start_title_buttons(false);

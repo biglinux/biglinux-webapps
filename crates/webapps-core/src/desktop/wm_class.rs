@@ -4,15 +4,11 @@ use super::paths::viewer_app_id;
 
 pub(super) fn derive_wm_class(webapp: &WebApp) -> String {
     match webapp.app_mode {
-        AppMode::App => {
-            // Must match the GTK application_id set by the viewer
-            // (`br.com.biglinux.webapp.{viewer_app_id}`), so Wayland compositors
-            // can associate the window with this desktop entry — otherwise the
-            // taskbar falls back to displaying the raw app_id and a generic icon.
-            format!("br.com.biglinux.webapp.{}", viewer_app_id(webapp))
-        }
+        // The viewer's GTK application id, so Wayland compositors can map its
+        // window to this desktop entry and its icon.
+        AppMode::App => viewer_application_id(&viewer_app_id(webapp)),
         // Chromium-family browsers (Brave/Chrome/Edge/Vivaldi/Chromium) ignore
-        // `--class` when picking the xdg-shell `app_id` on Wayland — they
+        // `--class` when picking the xdg-shell `app_id` on Wayland; they
         // synthesize their own from the binary name, URL, and profile dir.
         // We mirror that synthesis here so `StartupWMClass` and the `.desktop`
         // filename both match what GNOME Shell actually sees, letting it
@@ -26,7 +22,40 @@ pub(super) fn derive_wm_class(webapp: &WebApp) -> String {
     }
 }
 
-/// Canonical `.desktop` filename for a browser-mode webapp — the same string
+/// GLib refuses an application id longer than this.
+const MAX_APPLICATION_ID: usize = 255;
+
+/// The viewer's GApplication id for `app_id`, valid by GLib's rules for every input:
+/// an element may hold only ASCII letters, digits, `_` and `-` and must not start
+/// with a digit, which a host such as `9gag.com` or an IP address would, and the
+/// id holds at most 255 characters; a longer one keeps its start and a hash of
+/// the whole id, so two long ids stay distinct.
+pub fn viewer_application_id(app_id: &str) -> String {
+    const PREFIX: &str = "br.com.biglinux.webapp.";
+    let mut element: String = app_id
+        .chars()
+        .map(|c| {
+            if c.is_ascii_alphanumeric() || c == '_' || c == '-' {
+                c
+            } else {
+                '_'
+            }
+        })
+        .collect();
+    // One character stays free for the `_` a leading digit needs.
+    let room = MAX_APPLICATION_ID - PREFIX.len() - 1;
+    if element.len() > room {
+        let hash = format!("_{:016x}", super::paths::identity_hash(app_id));
+        element.truncate(room - hash.len());
+        element.push_str(&hash);
+    }
+    if element.is_empty() || element.starts_with(|c: char| c.is_ascii_digit()) {
+        element.insert(0, '_');
+    }
+    format!("{PREFIX}{element}")
+}
+
+/// Canonical `.desktop` filename for a browser-mode webapp; the same string
 /// as the synthesized Wayland `app_id`, suffixed with `.desktop`. Matching the
 /// filename to the running window's `app_id` lets GNOME Shell resolve the
 /// window to this entry directly (its primary lookup), bypassing the
@@ -56,10 +85,10 @@ pub fn chromium_browser_app_id(short: &str, url: &str, profile: &str) -> String 
 
 /// Chromium's compiled browser process name, which prefixes its Wayland app ID.
 pub(super) fn chromium_short_name(browser_id: &str) -> String {
-    if let Some(definition) = crate::browsers::find_def(browser_id) {
-        if !definition.wm_class_prefix.is_empty() {
-            return definition.wm_class_prefix.clone();
-        }
+    if let Some(definition) = crate::browsers::find_def(browser_id)
+        && !definition.wm_class_prefix.is_empty()
+    {
+        return definition.wm_class_prefix.clone();
     }
 
     let lower = browser_id.to_lowercase();

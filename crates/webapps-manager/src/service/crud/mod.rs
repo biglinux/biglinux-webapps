@@ -6,8 +6,12 @@ mod operations;
 mod profile_files;
 mod validation;
 
-pub use operations::{create_webapp, delete_all_webapps, delete_webapp, update_webapp};
-pub use profile_files::{generate_app_file, profile_shared};
+pub(super) use cleanup::PROGRAM_ENTRIES;
+pub(super) use operations::keep_default_profile;
+pub use operations::{
+    ProfileInUse, create_webapp, delete_all_webapps, delete_webapp, update_webapp,
+};
+pub use profile_files::profile_shared;
 pub use validation::validate_custom_profile_name;
 
 #[cfg(test)]

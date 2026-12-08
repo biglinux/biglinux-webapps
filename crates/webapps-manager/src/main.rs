@@ -20,7 +20,12 @@ fn main() {
         style::install_manager_css();
     });
 
+    // A second launch activates the running instance; show its window.
     app.connect_activate(|app| {
+        if let Some(window) = app.active_window() {
+            window.present();
+            return;
+        }
         window::build(app);
     });
 

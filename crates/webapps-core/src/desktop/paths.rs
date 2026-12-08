@@ -1,14 +1,8 @@
-use std::fs;
 use std::path::PathBuf;
-
-use anyhow::Result;
 
 use crate::config;
 use crate::models::WebApp;
 use crate::subprocess::SubprocessSpec;
-
-use super::builder::generate_desktop_entry;
-
 pub fn desktop_file_id(url: &str) -> String {
     let Ok(parsed) = url::Url::parse(url) else {
         return "webapp".into();
@@ -25,11 +19,7 @@ pub fn desktop_file_id(url: &str) -> String {
         id.push_str(&path_id);
     }
 
-    if id.is_empty() {
-        "webapp".into()
-    } else {
-        id
-    }
+    if id.is_empty() { "webapp".into() } else { id }
 }
 
 pub fn legacy_host_desktop_file_id(url: &str) -> String {
@@ -51,7 +41,7 @@ pub fn viewer_desktop_filename(url: &str) -> String {
     )
 }
 
-fn identity_hash(value: &str) -> u64 {
+pub(super) fn identity_hash(value: &str) -> u64 {
     value.bytes().fold(0xcbf29ce484222325_u64, |hash, byte| {
         (hash ^ u64::from(byte)).wrapping_mul(0x100000001b3)
     })
@@ -95,35 +85,6 @@ pub fn desktop_file_path(webapp: &WebApp) -> PathBuf {
         .unwrap_or_else(|| viewer_desktop_filename(&webapp.app_url));
 
     config::applications_dir().join(filename)
-}
-
-pub fn install_desktop_entry(webapp: &WebApp) -> Result<()> {
-    let path = desktop_file_path(webapp);
-    if let Some(parent) = path.parent() {
-        fs::create_dir_all(parent)?;
-    }
-    let content = generate_desktop_entry(webapp);
-    crate::storage::write_atomic(&path, content.as_bytes())?;
-    log::info!("Installed desktop entry: {}", path.display());
-    Ok(())
-}
-
-pub fn remove_desktop_entry(webapp: &WebApp) -> Result<()> {
-    let path = desktop_file_path(webapp);
-    if path.exists() {
-        fs::remove_file(&path)?;
-        log::info!("Removed desktop entry: {}", path.display());
-    }
-    Ok(())
-}
-
-pub fn remove_desktop_file(filename: &str) -> Result<()> {
-    let path = config::applications_dir().join(filename);
-    if path.exists() {
-        fs::remove_file(&path)?;
-        log::info!("Removed old desktop entry: {}", path.display());
-    }
-    Ok(())
 }
 
 pub fn refresh_desktop_database() {

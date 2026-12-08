@@ -10,14 +10,10 @@
 //! big-webapps-exec filename=<file> <browser-id> \
 //!     --class=<class> --profile-directory=<profile> --app=<url>
 //! ```
-//!
-//! X11 and Wayland are both supported. The Wayland desktop-file icon-swap
-//! workaround is applied automatically when `XDG_SESSION_TYPE=wayland`.
 mod icon;
 mod launch;
-mod wayland;
 
-use std::process;
+use std::process::ExitCode;
 
 const USAGE: &str = "Usage: big-webapps-exec filename=<file> <browser-id> \
     --class=<class> --profile-directory=<profile> --app=<url>";
@@ -26,11 +22,14 @@ const USAGE: &str = "Usage: big-webapps-exec filename=<file> <browser-id> \
 // Entry point
 // ---------------------------------------------------------------------------
 
-fn main() {
-    let args = parse_args().unwrap_or_else(|e| {
-        eprintln!("big-webapps-exec: {e}\n{USAGE}");
-        process::exit(1);
-    });
+fn main() -> ExitCode {
+    let args = match parse_args() {
+        Ok(args) => args,
+        Err(error) => {
+            eprintln!("big-webapps-exec: {error}\n{USAGE}");
+            return ExitCode::FAILURE;
+        }
+    };
 
     // Normalize icon (non-fatal: launch proceeds even if icon handling fails)
     let icon = icon::normalize(&args.filename).unwrap_or_default();
@@ -46,17 +45,21 @@ fn main() {
     );
 
     // Grant Flatpak filesystem access to this browser's data directory
-    if is_flatpak {
-        if let Some(app_id) = def.and_then(|d| d.flatpak_app_id.as_deref()) {
-            launch::grant_flatpak_access(&args.browser, app_id);
-        }
+    if is_flatpak && let Some(app_id) = def.and_then(|d| d.flatpak_app_id.as_deref()) {
+        launch::grant_flatpak_access(&args.browser, app_id);
     }
 
-    if is_firefox {
-        // exec() replaces this process — the function never returns
-        launch::firefox(&args, &args.browser, def, &icon, is_flatpak);
+    let launched = if is_firefox {
+        launch::firefox(&args, &args.browser, def, &icon, is_flatpak).map(|never| match never {})
     } else {
-        launch::chromium(&args, &args.browser, def, is_flatpak);
+        launch::chromium(&args, &args.browser, def, is_flatpak)
+    };
+    match launched {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(error) => {
+            eprintln!("big-webapps-exec: {error}");
+            ExitCode::FAILURE
+        }
     }
 }
 
@@ -66,7 +69,7 @@ fn main() {
 
 /// Parsed arguments from the `.desktop` `Exec=` line.
 pub struct Args {
-    /// Desktop file name (e.g. `"Gmail-BigWebApp1.desktop"`).
+    /// Desktop file name (e.g. `"brave-mail.google.com__-Default.desktop"`).
     pub filename: String,
     /// Browser identifier (e.g. `"brave"`, `"flatpak-firefox"`).
     pub browser: String,

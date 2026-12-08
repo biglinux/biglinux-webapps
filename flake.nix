@@ -41,11 +41,14 @@
               lockFile = ./Cargo.lock;
             };
 
+            # The test prefix (BIGLINUX_WEBAPPS_PREFIX) is read only in debug builds.
+            checkType = "debug";
+
             nativeBuildInputs = buildDeps;
             buildInputs = runtimeDeps;
 
             preFixup = ''
-              gappsWrapperArgs+=(--prefix PATH : ${pkgs.lib.makeBinPath [ pkgs._7zz pkgs.imagemagick pkgs.desktop-file-utils pkgs.xdg-utils ]})
+              gappsWrapperArgs+=(--prefix PATH : ${pkgs.lib.makeBinPath [ pkgs._7zz pkgs.desktop-file-utils pkgs.xdg-utils ]})
             '';
 
             # Compile message catalogs before install.

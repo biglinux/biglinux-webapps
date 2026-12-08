@@ -12,7 +12,7 @@ use gtk4 as gtk;
 use libadwaita as adw;
 
 use relm4::ComponentController;
-use webapps_core::models::{AppMode, BrowserId, WebApp, WebAppCollection};
+use webapps_core::models::{AppMode, BrowserCollection, BrowserId, WebApp, WebAppCollection};
 use webapps_core::templates::default_registry;
 
 use crate::platform::dialogs;
@@ -64,13 +64,24 @@ pub(super) fn populate_list(context: &WindowContext) {
     });
 }
 
-pub(super) fn open_add_dialog(context: &WindowContext) {
-    let mut new_app = WebApp::default();
-    new_app.app_file = service::generate_app_file(&new_app.browser, &new_app.app_url);
-    if let Some(default_browser) = context.browsers.borrow().default_browser() {
-        new_app.browser = default_browser.browser_id.clone();
+/// A new webapp opens in the default browser; with no external browser
+/// installed, the internal browser is the one left.
+fn assign_default_browser(app: &mut WebApp, browsers: &BrowserCollection) {
+    match browsers.default_browser() {
+        Some(browser) => app.browser = browser.browser_id.clone(),
+        None => {
+            app.browser = BrowserId::VIEWER.to_string();
+            app.app_mode = AppMode::App;
+        }
     }
+}
 
+pub(super) fn open_add_dialog(context: &WindowContext) {
+    open_new_webapp_dialog(context, WebApp::default());
+}
+
+fn open_new_webapp_dialog(context: &WindowContext, mut new_app: WebApp) {
+    assign_default_browser(&mut new_app, &context.browsers.borrow());
     let after_save = context.clone();
     webapp_dialog::show(
         &*context.window,
@@ -96,24 +107,7 @@ pub(super) fn open_template_gallery(context: &WindowContext) {
         if let Some(tpl) = default_registry().get(&template_id) {
             new_app.apply_template(tpl);
         }
-        if let Some(default_browser) = context.browsers.borrow().default_browser() {
-            new_app.browser = default_browser.browser_id.clone();
-        }
-        new_app.app_file = service::generate_app_file(&new_app.browser, &new_app.app_url);
-
-        let after_save = context.clone();
-        webapp_dialog::show(
-            &*context.window,
-            new_app,
-            context.browsers.clone(),
-            true,
-            move |result| {
-                if result.saved {
-                    refresh_and_render(&after_save);
-                    after_save.show_toast(&gettext("WebApp created successfully"));
-                }
-            },
-        );
+        open_new_webapp_dialog(&context, new_app);
     });
 }
 
@@ -158,7 +152,6 @@ pub(super) fn handle_browser_change(context: WindowContext, app: &WebApp) {
                 }
             }
             let updated = app_cell.borrow().clone();
-            let after_change = after_change.clone();
             ui_async::run_with_result(
                 move || service::update_webapp(&updated),
                 move |result| match result {
@@ -178,6 +171,7 @@ pub(super) fn handle_browser_change(context: WindowContext, app: &WebApp) {
 
 pub(super) fn handle_delete(context: WindowContext, app: &WebApp) {
     let dialog = dialogs::confirm_dialog(
+        &*context.window,
         &gettext("Remove WebApp?"),
         &format!("{}\n{}", app.app_name, app.app_url),
         &gettext("Cancel"),
@@ -187,9 +181,10 @@ pub(super) fn handle_delete(context: WindowContext, app: &WebApp) {
     );
 
     let delete_profile = Rc::new(RefCell::new(false));
-    let has_profile = app.has_custom_profile();
-    let owns_profile = !service::profile_shared(app);
-    if has_profile && owns_profile {
+    // Only a browser-mode webapp keeps a named profile it can leave behind; an
+    // app-mode webapp's viewer data always goes with it.
+    let has_profile = app.app_mode == AppMode::Browser && app.has_custom_profile();
+    if has_profile && !service::profile_shared(app) {
         let check = gtk::CheckButton::with_label(&gettext("Also delete configuration folder"));
         let delete_profile_ref = delete_profile.clone();
         check.connect_toggled(move |button| {
@@ -199,25 +194,48 @@ pub(super) fn handle_delete(context: WindowContext, app: &WebApp) {
     }
 
     let app = app.clone();
-    let after_delete = context.clone();
-    dialog.connect_response(None, move |_, response| {
+    dialog.choose(move |response| {
         if response == "delete" {
             let should_delete_profile = *delete_profile.borrow();
             let app_for_worker = app.clone();
-            let after_delete = after_delete.clone();
             ui_async::run_with_result(
                 move || service::delete_webapp(&app_for_worker, should_delete_profile),
                 move |result| match result {
                     Ok(()) => {
-                        refresh_and_render(&after_delete);
-                        after_delete.show_toast(&gettext("WebApp removed"));
+                        refresh_and_render(&context);
+                        context.show_toast(&gettext("WebApp removed"));
                     }
                     Err(err) => {
-                        after_delete.show_toast(&format!("{}: {err}", gettext("Remove failed")));
+                        context.show_toast(&format!("{}: {err}", gettext("Remove failed")));
                     }
                 },
             );
         }
     });
-    dialog.present(Some(&*context.window));
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use webapps_core::models::Browser;
+
+    #[test]
+    fn no_external_browser_uses_viewer() {
+        let mut app = WebApp::default();
+        assign_default_browser(&mut app, &BrowserCollection::default());
+        assert!(app.browser_id().is_viewer());
+        assert_eq!(app.app_mode, AppMode::App);
+
+        let browsers = BrowserCollection {
+            browsers: vec![Browser {
+                browser_id: "brave".into(),
+                is_default: false,
+            }],
+            default_id: None,
+        };
+        let mut app = WebApp::default();
+        assign_default_browser(&mut app, &browsers);
+        assert_eq!(app.browser, "brave");
+        assert_eq!(app.app_mode, AppMode::Browser);
+    }
 }

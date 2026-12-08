@@ -1,14 +1,7 @@
-use crate::platform::theme;
-
 const CSS: &str = r#"
 /* App icon in list rows — soft rounded corners for a polished look */
 .webapp-icon {
     border-radius: 10px;
-}
-
-/* Empty-state icon is decorative; soften its presence */
-.empty-state-icon {
-    opacity: 0.72;
 }
 
 /* Segmented action bar on webapp rows — three buttons share a rounded
@@ -55,5 +48,5 @@ const CSS: &str = r#"
 "#;
 
 pub fn install_manager_css() {
-    theme::load_app_css(CSS);
+    big_gtk_kit::css::install(CSS, gtk4::STYLE_PROVIDER_PRIORITY_APPLICATION);
 }

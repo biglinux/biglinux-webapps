@@ -1,18 +1,17 @@
 use gtk4 as gtk;
 use libadwaita as adw;
 
-use crate::platform::tooltip;
 use adw::prelude::*;
 use gettextrs::gettext;
 use std::cell::RefCell;
 use std::rc::Rc;
-use webapps_core::templates::{default_registry, TemplateRegistry, WebAppTemplate};
+use webapps_core::templates::{TemplateRegistry, WebAppTemplate, default_registry};
 
-/// One-shot owning callback container — fires its inner closure at most once.
+/// One-shot owning callback container; fires its inner closure at most once.
 type OnceCallbackCell = Rc<RefCell<Option<Box<dyn FnOnce(String)>>>>;
 
 /// Show template gallery. Fires the callback at most once on the first
-/// selection — guards against the user double-activating a row before the
+/// selection; guards against the user double-activating a row before the
 /// modal closes, which would otherwise apply the template twice and clobber
 /// any edits made between the two invocations.
 pub fn show(parent: &impl IsA<gtk::Widget>, on_selected: impl FnOnce(String) + 'static) {
@@ -29,8 +28,9 @@ pub fn show(parent: &impl IsA<gtk::Widget>, on_selected: impl FnOnce(String) + '
 
     let dialog = adw::Dialog::builder()
         .title(gettext("Choose a Template"))
+        .content_width(600)
+        .content_height(500)
         .build();
-    crate::geometry::bind_adw_dialog(&dialog, "template-gallery.json", 600, 500);
 
     let toolbar = adw::ToolbarView::new();
     let header = adw::HeaderBar::new();
@@ -60,16 +60,18 @@ pub fn show(parent: &impl IsA<gtk::Widget>, on_selected: impl FnOnce(String) + '
     populate_all(&main_box, registry, &callback, &dialog);
 
     {
-        let mb = main_box.clone();
         let cb = callback.clone();
-        let d = dialog.clone();
+        let d = dialog.downgrade();
         search_entry.connect_search_changed(move |entry| {
+            let Some(d) = d.upgrade() else {
+                return;
+            };
             let query = entry.text().to_string();
-            clear_box(&mb);
+            clear_box(&main_box);
             if query.is_empty() {
-                populate_all(&mb, registry, &cb, &d);
+                populate_all(&main_box, registry, &cb, &d);
             } else {
-                populate_search(&mb, registry, &query, &cb, &d);
+                populate_search(&main_box, registry, &query, &cb, &d);
             }
         });
     }
@@ -152,7 +154,7 @@ fn add_category_section(
 ///
 /// The activatable widget is a real `gtk::Button` (not a bare activatable
 /// `FlowBoxChild`) so it is keyboard-reachable and AT-SPI exposes a click
-/// action — a `FlowBoxChild` alone would report `actions=[]`.
+/// action; a `FlowBoxChild` alone would report `actions=[]`.
 fn build_template_tile(
     tpl: &WebAppTemplate,
     callback: &Rc<dyn Fn(String)>,
@@ -188,22 +190,24 @@ fn build_template_tile(
         drm_icon.set_pixel_size(12);
         drm_icon.set_accessible_role(gtk::AccessibleRole::Presentation);
         drm_icon.add_css_class("dim-label");
-        tooltip::set(&drm_icon, &drm_hint);
+        drm_icon.set_tooltip_text(Some(&drm_hint));
         content.append(&drm_icon);
         accessible_name = format!("{} — {drm_hint}", tpl.name);
     }
 
     let button = gtk::Button::builder().child(&content).build();
     button.add_css_class("flat");
-    tooltip::set(&button, &tpl.url);
+    button.set_tooltip_text(Some(&tpl.url));
     button.update_property(&[gtk::accessible::Property::Label(&accessible_name)]);
 
     let cb = callback.clone();
     let tid = tpl.template_id.clone();
-    let d = dialog.clone();
+    let d = dialog.downgrade();
     button.connect_clicked(move |_| {
         cb(tid.clone());
-        d.close();
+        if let Some(d) = d.upgrade() {
+            d.close();
+        }
     });
 
     let child = gtk::FlowBoxChild::new();

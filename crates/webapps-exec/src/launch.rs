@@ -4,110 +4,77 @@
 //! session managers and taskbars track the correct PID.
 //! Chromium-family spawns the browser in the background and exits.
 
-use std::{os::unix::process::CommandExt, path::Path};
+use std::{convert::Infallible, os::unix::process::CommandExt, path::Path};
 
 use webapps_core::subprocess::SubprocessSpec;
 use webapps_core::{browsers::BrowserDef, config};
 
-use crate::{wayland, Args};
+use crate::Args;
 
-// ---------------------------------------------------------------------------
-// Public entry points
-// ---------------------------------------------------------------------------
-
-/// Launch a Firefox-like browser. Calls `exec()` — never returns normally.
+/// Launch a Firefox-like browser through `exec()`; returns only on failure.
 ///
 /// Sets up the per-webapp profile directory (userChrome.css + user.js) on
-/// first run, then replaces the current process with the browser. The Wayland
-/// `app_id` is pinned to the `.desktop` basename via `MOZ_APP_REMOTINGNAME` so
-/// the window carries the webapp icon and groups under its own taskbar entry.
+/// first run, then replaces the current process with the browser. `--name`
+/// sets the Wayland `app_id` to the `.desktop` basename, so the window carries
+/// the webapp icon and groups under its own taskbar entry.
 pub fn firefox(
     args: &Args,
     browser_id: &str,
     def: Option<&'static BrowserDef>,
     icon: &str,
     is_flatpak: bool,
-) -> ! {
+) -> Result<Infallible, String> {
     let profile_name = args.filename.trim_end_matches(".desktop");
     let profile_dir = config::profiles_dir()
         .join(browser_id)
         .join(profile_key(args));
 
     let previous = config::profiles_dir().join(browser_id).join(profile_name);
-    if let Err(error) = migrate_named_profile(&previous, &profile_dir) {
-        eprintln!("big-webapps-exec: cannot preserve Firefox profile: {error}");
-        std::process::exit(1);
-    }
+    migrate_named_profile(&previous, &profile_dir)
+        .map_err(|error| format!("cannot preserve Firefox profile: {error}"))?;
     setup_firefox_profile(&profile_dir);
 
-    // XApp accepts either a theme name or an absolute path here; pass the
-    // raw Icon= value through so the manager's absolute path (the common
-    // case after icon persistence at save time) is honored as-is.
-    let Some((program, prefix_args)) = base_spec(def, is_flatpak) else {
-        eprintln!(
-            "big-webapps-exec: refusing to launch {browser_id:?} — no registered \
-             native_paths/flatpak_app_id resolved. Defense-in-depth: not using \
-             browser_id as program name."
-        );
-        std::process::exit(1);
-    };
+    let (program, prefix_args) =
+        base_spec(def, is_flatpak).ok_or_else(|| unregistered_browser(browser_id))?;
     // Firefox must replace this process so session managers track the browser
     // PID, not the launcher.
     let mut cmd = config::host_command(&program);
+    // XApp takes a theme name or an absolute path, so the raw `Icon=` value
+    // passes through as is.
     cmd.args(&prefix_args)
         .env("XAPP_FORCE_GTKWINDOW_ICON", icon)
-        // Wayland taskbar icon + grouping: the compositor (KDE/GNOME) maps a
-        // window back to its `.desktop` (and thus its icon) only when the
-        // Wayland `app_id` equals the `.desktop` *basename*. Firefox sets the
-        // app_id from MOZ_APP_REMOTINGNAME (Mozilla bug 1859546; app_id must
-        // match the desktop name, bug 1826330), so it must be `profile_name`
-        // (= the installed `.desktop` basename), NOT the WM_CLASS. `--class`
-        // below still carries the WM_CLASS for X11 grouping/StartupWMClass.
-        .env("MOZ_APP_REMOTINGNAME", profile_name)
         .arg(format!("--class={}", args.class))
         .arg(format!("--name={profile_name}"))
         .arg("--profile")
         .arg(&profile_dir)
-        .arg("--no-remote")
         .arg(&args.url);
 
-    let err = cmd.exec(); // replaces the current process image
-    eprintln!("big-webapps-exec: exec failed: {err}");
-    std::process::exit(1)
+    Err(format!("exec failed: {}", cmd.exec()))
 }
 
 /// Launch a Chromium-family browser in the background.
-///
-/// On Wayland with a `-BigWebApp`-suffixed desktop file, performs the
-/// compositor icon-swap workaround before spawning the browser.
-pub fn chromium(args: &Args, browser_id: &str, def: Option<&'static BrowserDef>, is_flatpak: bool) {
-    let Some((program, cmd_args)) = build_chromium_spec(args, browser_id, def, is_flatpak) else {
-        eprintln!(
-            "big-webapps-exec: refusing to launch {browser_id:?} — no registered \
-             native_paths/flatpak_app_id resolved. Defense-in-depth: not using \
-             browser_id as program name."
-        );
-        return;
-    };
+pub fn chromium(
+    args: &Args,
+    browser_id: &str,
+    def: Option<&'static BrowserDef>,
+    is_flatpak: bool,
+) -> Result<(), String> {
+    let (program, cmd_args) = build_chromium_spec(args, browser_id, def, is_flatpak)
+        .ok_or_else(|| unregistered_browser(browser_id))?;
 
-    let spawn = move || {
-        if let Err(e) = SubprocessSpec::builder()
-            .program(program.as_str())
-            .on_host()
-            .args(&cmd_args)
-            .build()
-            .spawn_detached()
-        {
-            eprintln!("big-webapps-exec: failed to spawn browser: {e}");
-        }
-    };
+    SubprocessSpec::builder()
+        .program(program.as_str())
+        .on_host()
+        .args(&cmd_args)
+        .build()
+        .spawn_detached()
+        .map_err(|error| format!("failed to spawn browser: {error}"))
+}
 
-    let session = std::env::var("XDG_SESSION_TYPE").unwrap_or_default();
-    if args.filename.contains("-BigWebApp") && session == "wayland" {
-        wayland::swap_and_launch(&args.filename, spawn);
-    } else {
-        spawn();
-    }
+/// Neither an installed `native_paths` entry nor a `flatpak_app_id` resolved, and
+/// the id itself never becomes the program name.
+fn unregistered_browser(browser_id: &str) -> String {
+    format!("no installed program is registered for browser {browser_id:?}")
 }
 
 /// Grant a Flatpak app access to the webapp's data directory.
@@ -131,10 +98,6 @@ pub fn grant_flatpak_access(browser_id: &str, app_id: &str) {
         eprintln!("big-webapps-exec: flatpak override failed: {e}");
     }
 }
-
-// ---------------------------------------------------------------------------
-// Helpers
-// ---------------------------------------------------------------------------
 
 /// Create a per-webapp Firefox profile with the webapp appearance CSS/JS.
 ///
@@ -174,7 +137,7 @@ fn copy_profile_file(src: &Path, dst: &Path) {
 /// name. If `def` does not resolve a known program (registered
 /// `flatpak_app_id` for Flatpak, or an existing `native_paths` entry
 /// for native), the function returns `None`. The caller must reject
-/// the launch — passing `browser_id` to `Command::new` would let a
+/// the launch; passing `browser_id` to `Command::new` would let a
 /// malicious or stale registry entry control the executed binary.
 fn base_spec(def: Option<&BrowserDef>, is_flatpak: bool) -> Option<(String, Vec<String>)> {
     if is_flatpak {
@@ -241,6 +204,27 @@ fn migrate_named_profile(previous: &Path, destination: &Path) -> std::io::Result
 #[cfg(test)]
 mod profile_tests {
     use super::*;
+    /// Guards: security refusal: a browser id never becomes the program name.
+    #[test]
+    fn unresolved_browser_has_no_program() {
+        let unregistered = BrowserDef {
+            id: "missing".into(),
+            display_name: "Missing".into(),
+            native_paths: vec!["/nonexistent/bin/missing".into()],
+            wm_class_prefix: String::new(),
+            desktop_pattern: String::new(),
+            desktop_aliases: Vec::new(),
+            firefox_like: false,
+            flatpak_app_id: None,
+            flatpak_id: None,
+            legacy_flatpak_ids: Vec::new(),
+        };
+        assert!(base_spec(None, false).is_none());
+        assert!(base_spec(None, true).is_none());
+        assert!(base_spec(Some(&unregistered), false).is_none());
+        assert!(base_spec(Some(&unregistered), true).is_none());
+    }
+
     #[test]
     fn custom_profiles_share_a_name_and_default_profiles_remain_isolated() {
         let mut args = Args {

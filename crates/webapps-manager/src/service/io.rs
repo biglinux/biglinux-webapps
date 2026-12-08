@@ -11,6 +11,11 @@ use super::{create_webapp, try_load_webapps};
 /// Max size per extracted file from import zip → prevent decompression bombs
 const MAX_EXTRACTED_FILE_BYTES: u64 = 50 * 1024 * 1024; // 50 MB
 
+/// Writes every saved webapp and its icon into a zip at `zip_path`; returns
+/// `"no_webapps"` when there is nothing to export and `"ok"` otherwise.
+///
+/// # Errors
+/// Fails when the registry cannot be read, an icon cannot be copied, or 7z fails.
 pub fn export_webapps(zip_path: &Path) -> Result<String> {
     let mut col = try_load_webapps()?;
     if col.webapps.is_empty() {
@@ -30,7 +35,18 @@ pub fn export_webapps(zip_path: &Path) -> Result<String> {
             .and_then(|s| s.to_str())
             .unwrap_or("png");
         let relative = format!("icons/{index}.{extension}");
-        fs::copy(icon_path, stage.path().join(&relative)).context("Export saved icon")?;
+        // A missing icon costs that webapp its picture, not the whole backup;
+        // any other copy failure stops the export.
+        match fs::copy(icon_path, stage.path().join(&relative)) {
+            Ok(_) => {}
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+                log::warn!("Exporting {} without its icon: {error}", app.app_name);
+                app.app_icon.clear();
+                app.app_icon_url.clear();
+                continue;
+            }
+            Err(error) => return Err(error).context("Export saved icon"),
+        }
         app.app_icon = relative.clone();
         app.app_icon_url = relative;
     }
@@ -53,6 +69,11 @@ pub fn export_webapps(zip_path: &Path) -> Result<String> {
     Ok("ok".into())
 }
 
+/// Creates each webapp of the archive at `zip_path`; returns `(imported, skipped)`.
+///
+/// # Errors
+/// Fails when the archive cannot be listed or read, its manifest is not valid JSON, or
+/// it exceeds the entry, size or webapp count caps.
 pub fn import_webapps(zip_path: &Path) -> Result<(usize, usize)> {
     let manifest = read_archive_entry_to_string(zip_path, "webapps.json", MAX_EXTRACTED_FILE_BYTES)
         .context("Read webapps.json from import archive")?;
@@ -136,17 +157,14 @@ pub fn import_webapps(zip_path: &Path) -> Result<(usize, usize)> {
             new_app.app_icon = restored.to_string_lossy().into_owned();
             new_app.app_icon_url = new_app.app_icon.clone();
         }
-        if let Err(e) = create_webapp(&new_app) {
-            return Err(e).with_context(|| {
-                format!(
-                    "Import {} after {imported} successful entries",
-                    new_app.app_name
-                )
-            });
-        } else {
-            seen.insert(dedupe_key);
-            imported += 1;
-        }
+        create_webapp(&new_app).with_context(|| {
+            format!(
+                "Import {} after {imported} successful entries",
+                new_app.app_name
+            )
+        })?;
+        seen.insert(dedupe_key);
+        imported += 1;
     }
 
     Ok((imported, duplicates))

@@ -49,7 +49,7 @@ pub struct BrowserDef {
     pub legacy_flatpak_ids: Vec<String>,
 }
 
-/// Embedded default — used when the system file is absent (dev builds, CI, etc.).
+/// Embedded default, used when the system file is absent (dev builds, CI, etc.).
 /// Path is relative to this source file: 3 levels up → workspace root.
 const DEFAULT_TOML: &str =
     include_str!("../../../biglinux-webapps/usr/share/biglinux-webapps/browsers.toml");
@@ -58,24 +58,25 @@ static BROWSER_DEFS: OnceLock<Vec<BrowserDef>> = OnceLock::new();
 
 /// Return the loaded browser definitions (loaded once per process via [`OnceLock`]).
 ///
-/// Reads from `SYSTEM_PATH` first; falls back to the embedded default on any
-/// read or parse error, and logs a warning.
+/// Reads `<share>/biglinux-webapps/browsers.toml` first; falls back to the
+/// embedded default when it is absent, and with a warning when it cannot be read
+/// or parsed.
 pub fn browser_defs() -> &'static [BrowserDef] {
     BROWSER_DEFS.get_or_init(load_browser_defs)
 }
 
 /// Find a definition by native `id`, `flatpak_id`, or any `legacy_flatpak_ids` entry.
 pub fn find_def(browser_id: &str) -> Option<&'static BrowserDef> {
-    browser_defs().iter().find(|d| {
+    find_in(browser_defs(), browser_id)
+}
+
+fn find_in<'a>(defs: &'a [BrowserDef], browser_id: &str) -> Option<&'a BrowserDef> {
+    defs.iter().find(|d| {
         d.id == browser_id
             || d.flatpak_id.as_deref() == Some(browser_id)
             || d.legacy_flatpak_ids.iter().any(|lid| lid == browser_id)
     })
 }
-
-// ---------------------------------------------------------------------------
-// Internal helpers
-// ---------------------------------------------------------------------------
 
 #[derive(Deserialize)]
 struct Root {
@@ -88,16 +89,21 @@ fn parse_defs(src: &str) -> Result<Vec<BrowserDef>, toml::de::Error> {
 
 fn load_browser_defs() -> Vec<BrowserDef> {
     let path = crate::config::share_dir().join("biglinux-webapps/browsers.toml");
-    let content = std::fs::read_to_string(&path).unwrap_or_default();
-    if !content.is_empty() {
-        match parse_defs(&content) {
+    match std::fs::read_to_string(&path) {
+        Ok(content) => match parse_defs(&content) {
             Ok(defs) => return defs,
-            Err(e) => {
-                log::warn!("Failed to parse browser definitions: {e}; using embedded defaults")
-            }
-        }
+            Err(e) => log::warn!(
+                "Failed to parse {}: {e}; using embedded defaults",
+                path.display()
+            ),
+        },
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+        Err(e) => log::warn!(
+            "Cannot read {}: {e}; using embedded defaults",
+            path.display()
+        ),
     }
-    // Embedded copy is guaranteed valid — panic only if a developer breaks the file
+    // Embedded copy is guaranteed valid; panic only if a developer breaks the file
     parse_defs(DEFAULT_TOML).expect("embedded browsers.toml must be valid TOML")
 }
 
@@ -116,14 +122,7 @@ mod tests {
             "google-chrome-unstable",
             "flatpak-chrome",
         ] {
-            let browser = definitions
-                .iter()
-                .find(|browser| {
-                    browser.id == id
-                        || browser.flatpak_id.as_deref() == Some(id)
-                        || browser.legacy_flatpak_ids.iter().any(|alias| alias == id)
-                })
-                .unwrap();
+            let browser = find_in(&definitions, id).unwrap();
             assert_eq!(browser.wm_class_prefix, "chrome", "{id}");
             assert_eq!(
                 crate::desktop::chromium_browser_app_id(
@@ -152,16 +151,8 @@ mod tests {
             ("flatpak-firefox", "org.mozilla.firefox"),
             ("flatpak-librewolf", "io.gitlab.librewolf-community"),
         ] {
-            let definition = definitions
-                .iter()
-                .find(|definition| {
-                    definition.flatpak_id.as_deref() == Some(id)
-                        || definition
-                            .legacy_flatpak_ids
-                            .iter()
-                            .any(|alias| alias == id)
-                })
-                .unwrap_or_else(|| panic!("Missing browser {id}"));
+            let definition =
+                find_in(&definitions, id).unwrap_or_else(|| panic!("Missing browser {id}"));
             assert_eq!(definition.flatpak_app_id.as_deref(), Some(app_id));
         }
     }
@@ -261,13 +252,6 @@ mod tests {
     #[test]
     fn find_def_by_flatpak_id() {
         let defs = parse_defs(DEFAULT_TOML).unwrap();
-        let found = defs
-            .iter()
-            .find(|d| d.flatpak_id.as_deref() == Some("flatpak-firefox"));
-        assert!(
-            found.is_some(),
-            "flatpak-firefox must resolve to a definition"
-        );
-        assert_eq!(found.unwrap().id, "firefox");
+        assert_eq!(find_in(&defs, "flatpak-firefox").unwrap().id, "firefox");
     }
 }

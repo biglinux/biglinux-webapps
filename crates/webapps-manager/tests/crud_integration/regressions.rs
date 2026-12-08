@@ -44,7 +44,7 @@ fn editing_legacy_flatpak_entries_keeps_launchers_and_profiles() {
             b"existing session"
         );
         let desktop = fs::read_to_string(config::applications_dir().join(filename)).unwrap();
-        assert!(desktop.contains(&format!(" {id} ")));
+        assert!(desktop.contains(&format!(" \"{id}\" ")));
     }
 }
 
@@ -241,14 +241,18 @@ fn failed_migration_restores_desktops_and_remains_retryable() {
     fs::create_dir(&second).unwrap();
     assert_eq!(webapps_manager::service::regenerate_app_mode_desktops(), 0);
     assert_eq!(fs::read(&first).unwrap(), b"original desktop bytes");
-    assert!(!config::data_dir()
-        .join(".desktop-wmclass-aligned-v3")
-        .exists());
+    assert!(
+        !config::data_dir()
+            .join(".desktop-wmclass-aligned-v5")
+            .exists()
+    );
     fs::remove_dir(&second).unwrap();
     assert_eq!(webapps_manager::service::regenerate_app_mode_desktops(), 2);
-    assert!(config::data_dir()
-        .join(".desktop-wmclass-aligned-v3")
-        .is_file());
+    assert!(
+        config::data_dir()
+            .join(".desktop-wmclass-aligned-v5")
+            .is_file()
+    );
     assert_eq!(webapps_manager::service::regenerate_app_mode_desktops(), 0);
 }
 
@@ -336,22 +340,209 @@ fn desktop_launch_preserves_profile_spaces_and_literal_url_percentages() {
         .replace("big-webapps-exec", &launcher.to_string_lossy());
     let desktop = root.join("argument-test.desktop");
     fs::write(&desktop, entry).unwrap();
-    assert!(std::process::Command::new("gio")
-        .arg("launch")
-        .arg(&desktop)
-        .status()
-        .unwrap()
-        .success());
+    assert!(
+        std::process::Command::new("gio")
+            .arg("launch")
+            .arg(&desktop)
+            .status()
+            .unwrap()
+            .success()
+    );
     let deadline = std::time::Instant::now() + std::time::Duration::from_secs(3);
     while !captured.exists() {
         assert!(std::time::Instant::now() < deadline, "Launcher did not run");
         std::thread::sleep(std::time::Duration::from_millis(5));
     }
     let arguments = fs::read_to_string(captured).unwrap();
-    assert!(arguments
-        .lines()
-        .any(|arg| arg == "--profile-directory=Work Profile"));
-    assert!(arguments
-        .lines()
-        .any(|arg| arg == "--app=https://example.com/a%20b?q=%25"));
+    assert!(
+        arguments
+            .lines()
+            .any(|arg| arg == "--profile-directory=Work Profile")
+    );
+    assert!(
+        arguments
+            .lines()
+            .any(|arg| arg == "--app=https://example.com/a%20b?q=%25")
+    );
+}
+
+#[test]
+#[serial]
+fn deleting_icons_host_keeps_icon_store() {
+    let _sandbox = XdgSandbox::new();
+    let icon_source = config::data_dir().join("source.png");
+    fs::create_dir_all(config::data_dir()).unwrap();
+    fs::write(&icon_source, b"\x89PNG\r\n").unwrap();
+    let mut kept = make_app("Kept", "https://example.com/kept");
+    kept.app_icon = icon_source.to_string_lossy().into_owned();
+    webapps_manager::service::create_webapp(&kept).unwrap();
+    let favicon_cache = config::cache_dir().join("favicons");
+    fs::create_dir_all(&favicon_cache).unwrap();
+
+    for (name, url) in [("Icons", "http://icons/"), ("Favicons", "http://favicons/")] {
+        webapps_manager::service::create_webapp(&make_app(name, url)).unwrap();
+        let doomed = webapps_manager::service::load_webapps()
+            .webapps
+            .into_iter()
+            .find(|app| app.app_name == name)
+            .unwrap();
+        webapps_manager::service::delete_webapp(&doomed, false).unwrap();
+    }
+
+    let saved = webapps_manager::service::load_webapps();
+    assert!(std::path::Path::new(&saved.webapps[0].app_icon).is_file());
+    assert!(favicon_cache.is_dir());
+}
+
+/// Guards: security refusal: an imported browser id never reaches Exec= as shell syntax.
+#[test]
+#[serial]
+fn shell_syntax_browser_id_refused() {
+    let _sandbox = XdgSandbox::new();
+    let mut app = make_browser_app("Injected", "https://example.com/");
+    app.browser = "brave;touch pwned;".into();
+    app.app_file.clear();
+    assert!(webapps_manager::service::create_webapp(&app).is_err());
+    assert!(webapps_manager::service::load_webapps().webapps.is_empty());
+    let launchers = fs::read_dir(config::applications_dir())
+        .map(|entries| entries.count())
+        .unwrap_or(0);
+    assert_eq!(launchers, 0);
+}
+
+#[test]
+#[serial]
+fn url_edit_keeps_default_profile() {
+    let _sandbox = XdgSandbox::new();
+    // Closed local ports: the redirect lookup fails fast and keeps the URL.
+    let mut app = make_browser_app("Chat", "http://127.0.0.1:9/chat");
+    app.app_file.clear();
+    webapps_manager::service::create_webapp(&app).unwrap();
+    let saved = webapps_manager::service::load_webapps().webapps.remove(0);
+    let profile = |file: &str| {
+        config::profiles_dir()
+            .join("brave")
+            .join(file.trim_end_matches(".desktop"))
+    };
+    fs::create_dir_all(profile(&saved.app_file)).unwrap();
+    fs::write(profile(&saved.app_file).join("Cookies"), b"session").unwrap();
+
+    let mut edited = saved.clone();
+    edited.app_url = "http://127.0.0.1:9/chat/v2".into();
+    webapps_manager::service::update_webapp(&edited).unwrap();
+
+    let renamed = webapps_manager::service::load_webapps().webapps.remove(0);
+    assert_ne!(renamed.app_file, saved.app_file);
+    assert_eq!(
+        fs::read(profile(&renamed.app_file).join("Cookies")).unwrap(),
+        b"session"
+    );
+    assert!(!profile(&saved.app_file).exists());
+}
+
+/// Guards: persisted data: a browser keeps writing to the path it opened, so a
+/// profile moved under it splits its cookies and sessions between two folders.
+#[test]
+#[serial]
+fn url_edit_waits_for_open_profile() {
+    let _sandbox = XdgSandbox::new();
+    let mut app = make_browser_app("Chat", "http://127.0.0.1:9/chat");
+    app.app_file.clear();
+    webapps_manager::service::create_webapp(&app).unwrap();
+    let saved = webapps_manager::service::load_webapps().webapps.remove(0);
+    let profile = config::profiles_dir()
+        .join("brave")
+        .join(saved.app_file.trim_end_matches(".desktop"));
+    fs::create_dir_all(&profile).unwrap();
+    let lock = profile.join("SingletonLock");
+    std::os::unix::fs::symlink("host-2", &lock).unwrap();
+    let cookies = fs::File::create(profile.join("Cookies")).unwrap();
+
+    let mut edited = saved.clone();
+    edited.app_url = "http://127.0.0.1:9/chat/v2".into();
+    let error = webapps_manager::service::update_webapp(&edited).unwrap_err();
+    assert!(
+        error.is::<webapps_manager::service::ProfileInUse>(),
+        "{error:#}"
+    );
+    assert!(lock.is_symlink());
+    assert_eq!(
+        webapps_manager::service::load_webapps()
+            .webapps
+            .remove(0)
+            .app_file,
+        saved.app_file
+    );
+
+    // A killed browser leaves its lock behind with nothing open under the profile.
+    drop(cookies);
+    webapps_manager::service::update_webapp(&edited).unwrap();
+    assert!(!profile.exists());
+}
+
+#[test]
+#[serial]
+fn export_survives_missing_icon() {
+    let _sandbox = XdgSandbox::new();
+    let source = config::data_dir().join("source.png");
+    fs::create_dir_all(config::data_dir()).unwrap();
+    fs::write(&source, b"icon").unwrap();
+    let mut app = make_app("Lost", "https://example.com/lost");
+    app.app_icon = source.to_string_lossy().into_owned();
+    webapps_manager::service::create_webapp(&app).unwrap();
+    let saved = webapps_manager::service::load_webapps().webapps.remove(0);
+    fs::remove_file(&saved.app_icon).unwrap();
+
+    let archive = config::cache_dir().join("backup.zip");
+    webapps_manager::service::export_webapps(&archive).unwrap();
+    webapps_manager::service::delete_all_webapps().unwrap();
+    assert_eq!(
+        webapps_manager::service::import_webapps(&archive).unwrap(),
+        (1, 0)
+    );
+}
+
+/// Guards: persisted format: launchers written while templates declared file
+/// types offered "Open with" for files the webapp then dropped.
+#[test]
+#[serial]
+fn regenerated_launchers_drop_file_types() {
+    let _sandbox = XdgSandbox::new();
+    let registry = config::data_dir().join("webapps.json");
+    fs::create_dir_all(registry.parent().unwrap()).unwrap();
+    fs::write(
+        &registry,
+        serde_json::to_vec(&serde_json::json!([
+            {
+                "browser": "brave", "app_name": "Sheets", "app_mode": "browser",
+                "app_file": "brave-sheets.google.com__-Default.desktop",
+                "app_url": "https://sheets.google.com/", "mime_types": "text/csv;"
+            },
+            {
+                "browser": BrowserId::VIEWER, "app_name": "Docs", "app_mode": "app",
+                "app_file": "biglinux-webapp-docsgooglecom.desktop",
+                "app_url": "https://docs.google.com/", "mime_types": "text/plain;",
+                "url_schemes": "mailto;"
+            }
+        ]))
+        .unwrap(),
+    )
+    .unwrap();
+
+    assert_eq!(
+        webapps_manager::service::regenerate_browser_mode_desktops(),
+        1
+    );
+    assert_eq!(webapps_manager::service::regenerate_app_mode_desktops(), 1);
+
+    for app in webapps_manager::service::try_load_webapps()
+        .unwrap()
+        .webapps
+    {
+        let launcher = fs::read_to_string(config::applications_dir().join(&app.app_file)).unwrap();
+        assert!(!launcher.contains("MimeType="), "{launcher}");
+        assert!(!launcher.contains("%f"), "{launcher}");
+    }
+    let saved = fs::read_to_string(&registry).unwrap();
+    assert!(!saved.contains("mime_types"), "{saved}");
 }

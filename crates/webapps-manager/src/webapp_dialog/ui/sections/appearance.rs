@@ -3,7 +3,7 @@ use gettextrs::gettext;
 use gtk4 as gtk;
 use libadwaita as adw;
 
-use webapps_core::models::WebApp;
+use webapps_core::models::{AppCategory, WebApp};
 
 use crate::platform::info_row::{InfoRow, InfoRowSpec};
 
@@ -39,7 +39,12 @@ pub(crate) fn build_appearance_section(webapp: &WebApp) -> AppearanceSection {
         "Detected icon candidates",
     ))]);
 
-    let category_model = gtk::StringList::new(CATEGORIES);
+    let labels: Vec<String> = CATEGORIES
+        .iter()
+        .map(|category| AppCategory::parse(category).label())
+        .collect();
+    let category_model =
+        gtk::StringList::new(&labels.iter().map(String::as_str).collect::<Vec<_>>());
     let category_row = adw::ComboRow::builder()
         .title(gettext("Category"))
         .model(&category_model)

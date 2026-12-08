@@ -57,6 +57,12 @@ pub(super) fn migrate_legacy_cookie_jar(data_dir: &Path, text_store: &Path) {
     }
 
     match convert_jar(&legacy_db, text_store) {
+        // libsoup reads a locked or damaged jar as empty; retiring it then would
+        // strand its sessions, so it stays for the next launch.
+        Ok(0) => log::info!(
+            "No cookies read from {}; keeping it for the next launch",
+            legacy_db.display()
+        ),
         Ok(count) => {
             log::info!(
                 "Migrated {count} cookie(s) from {} to the text jar",
@@ -273,6 +279,7 @@ mod tests {
         // Nothing was imported, so the profile must still read as unmigrated
         // rather than being written off.
         assert_eq!(cookie_count(&text_store(&tmp)), 0);
+        assert!(should_migrate(&legacy_db(&tmp), &text_store(&tmp)));
     }
 
     #[test]

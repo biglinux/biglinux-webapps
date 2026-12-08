@@ -34,7 +34,7 @@ pub(super) fn setup_shortcuts(
     window_actions::register_close_action(window, &app);
     zoom_actions::register_zoom_actions(window, &app, webview);
     webview_actions::register_devtools_action(window, &app, webview);
-    window_actions::register_url_focus_action(window, &app, url_bar, url_entry, webview);
+    window_actions::register_url_focus_action(window, &app, toolbar, url_bar, url_entry, webview);
     register_shortcuts_window(window, &app);
 }
 

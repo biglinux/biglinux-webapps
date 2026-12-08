@@ -1,5 +1,5 @@
 [workspace]
-resolver = "2"
+resolver = "3"
 members = [
     "crates/webapps-core",
     "crates/webapps-exec",
@@ -9,14 +9,16 @@ members = [
 
 [workspace.package]
 version = "4.0.6"
-edition = "2021"
-rust-version = "1.95"
+edition = "2024"
+rust-version = "1.100"
 license = "GPL-3.0-or-later"
 repository = "https://github.com/biglinux/biglinux-webapps"
 
 [workspace.dependencies]
+# The shared BigLinux GTK kit, at one revision of its published repository.
+big-gtk-kit = { git = "https://github.com/biglinux/big-gtk-kit", rev = "de6ae1f919f2dd124c4af143b93a828934fac897" }
 gtk4 = { version = "0.11", features = ["v4_22"] }
-libadwaita = { version = "0.9", features = ["v1_9"] }
+libadwaita = { version = "0.9", features = ["v1_9", "gtk_v4_22"] }
 webkit6 = { version = "0.6", features = ["v2_50"] }
 glib = { package = "glib", version = "0.22" }
 gio = { package = "gio", version = "0.22" }
@@ -27,20 +29,20 @@ serde_json = "1"
 log = "0.4"
 env_logger = { version = "0.11", default-features = false, features = ["auto-color", "regex"] }
 anyhow = "1"
-dirs = "6"
+dirs = "7"
 clap = { version = "4", features = ["derive"] }
 # `gzip`: CDNs serve `manifest.json` with `Content-Encoding: gzip` whether or not
 # the client advertises it (Google Cloud Storage stores it pre-compressed and
-# replays the header). Without this feature reqwest hands the raw deflate stream
+# replays the header). Without this feature ureq hands the raw deflate stream
 # to `serde_json`, every manifest parse fails, and the high-resolution icon set
-# those manifests declare is never seen — the launcher falls back to a 32 px
+# those manifests declare is never seen: the launcher falls back to a 32 px
 # favicon. Decoding also happens before the read cap, so the cap still bounds
-# decompressed bytes.
-reqwest = { version = "0.12", default-features = false, features = ["native-tls", "blocking", "gzip"] }
-scraper = "0.26"
+# decompressed bytes. `native-tls`: the system OpenSSL and its trust store.
+ureq = { version = "3", default-features = false, features = ["native-tls-no-default", "gzip"] }
+scraper = "0.29"
 url = "2"
 gettextrs = { package = "gettext-rs", version = "0.8", features = ["gettext-system"] }
-toml = "0.8"
+toml = "1"
 tempfile = "3"
 
 [profile.release]
@@ -53,3 +55,38 @@ codegen-units = 1
 # section is valid; per-crate ignores live in each crate's Cargo.toml).
 [workspace.metadata.cargo-machete]
 ignored = []
+
+[workspace.lints.rust]
+deprecated = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"
+exit = "deny"
+undocumented_unsafe_blocks = "deny"
+unnecessary_safety_comment = "deny"
+unwrap_used = "deny"
+allow_attributes_without_reason = "deny"
+unused_result_ok = "warn"
+significant_drop_in_scrutinee = "warn"
+unchecked_time_subtraction = "warn"
+read_zero_byte_vec = "warn"
+path_buf_push_overwrite = "warn"
+debug_assert_with_mut_call = "warn"
+unused_peekable = "warn"
+redundant_clone = "warn"
+implicit_clone = "warn"
+cloned_instead_of_copied = "warn"
+inefficient_to_string = "warn"
+unnecessary_join = "warn"
+manual_instant_elapsed = "warn"
+large_futures = "warn"
+cast_lossless = "warn"
+non_std_lazy_statics = "warn"
+missing_errors_doc = "warn"
+missing_panics_doc = "warn"
+ignore_without_reason = "warn"
+should_panic_without_expect = "warn"
+redundant_test_prefix = "warn"

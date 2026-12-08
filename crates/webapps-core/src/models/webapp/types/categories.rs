@@ -1,4 +1,5 @@
-use anyhow::{bail, Result};
+use anyhow::{Result, bail};
+use gettextrs::gettext;
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum AppCategory {
@@ -51,6 +52,26 @@ impl AppCategory {
         }
     }
 
+    /// The name a person reads; launchers and the registry keep [`Self::as_str`].
+    pub fn label(&self) -> String {
+        match self {
+            Self::Webapps => gettext("WebApps"),
+            Self::Network => gettext("Internet"),
+            Self::Office => gettext("Office"),
+            Self::Development => gettext("Development"),
+            Self::Graphics => gettext("Graphics"),
+            Self::AudioVideo => gettext("Audio & Video"),
+            Self::Game => gettext("Games"),
+            Self::Utility => gettext("Utilities"),
+            Self::System => gettext("System"),
+            Self::Education => gettext("Education"),
+            Self::Science => gettext("Science"),
+            Self::Custom(value) => value.clone(),
+        }
+    }
+
+    /// # Errors
+    /// Fails when the category is empty or holds `;`, the desktop-file list separator.
     pub fn validate(&self) -> Result<()> {
         let value = self.as_str();
         if value.is_empty() {
@@ -125,6 +146,8 @@ impl CategoryList {
         }
     }
 
+    /// # Errors
+    /// Fails on the first category that [`AppCategory::validate`] refuses.
     pub fn validate(&self) -> Result<()> {
         for category in &self.categories {
             category.validate()?;

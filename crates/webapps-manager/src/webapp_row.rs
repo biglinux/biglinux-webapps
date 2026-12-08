@@ -94,8 +94,9 @@ fn read_icon(icon_ref: &str, target: i32) -> (String, Option<Raster>) {
             target,
         );
         let cache = CACHE.get_or_init(|| Mutex::new(HashMap::new()));
-        if let Some(raster) = cache.lock().ok()?.get(&key).cloned() {
-            return Some(raster);
+        let cached = cache.lock().ok()?.get(&key).cloned();
+        if cached.is_some() {
+            return cached;
         }
         let pixbuf = gdk_pixbuf::Pixbuf::from_file_at_scale(&path, target, target, true).ok()?;
         let raster = Raster {

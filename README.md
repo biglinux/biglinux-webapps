@@ -1,6 +1,8 @@
 # BigLinux WebApps
 
-A modern GTK4 tool to create and manage webapps, supporting multiple browsers while detecting icons and titles automatically. Integrate your favorite web applications into your desktop environment.
+Turn websites into desktop apps with their own launcher, icon and browser profile.
+
+![WebApps Manager listing webapps grouped by category, each with its browser, edit and remove buttons](https://github.com/user-attachments/assets/b2a23dfe-e761-43d3-87cf-78d3aeea939a)
 
 ## Features
 
@@ -22,13 +24,9 @@ A modern GTK4 tool to create and manage webapps, supporting multiple browsers wh
 
 ## Screenshots
 
-![webapps07](https://github.com/user-attachments/assets/58e75c37-e93a-4b5f-a696-7990bf005286)
+![Edit WebApp dialog with URL, name, icon, category and browser](https://github.com/user-attachments/assets/7c6759c9-3abd-465a-92b3-53bb71450f36)
 
-![webapps08](https://github.com/user-attachments/assets/00aff0ad-7b3c-49ff-a363-9ef76f3ef233)
-
-![webapps05](https://github.com/user-attachments/assets/b2a23dfe-e761-43d3-87cf-78d3aeea939a)
-
-![webapps06](https://github.com/user-attachments/assets/7c6759c9-3abd-465a-92b3-53bb71450f36)
+![Welcome dialog explaining what webapps are](https://github.com/user-attachments/assets/58e75c37-e93a-4b5f-a696-7990bf005286)
 
 
 ## Installation
@@ -70,11 +68,10 @@ Requires `msgfmt` from gettext. System-installed files are unchanged.
 Other binaries: `big-webapps-viewer` (WebKit window), `big-webapps-exec`
 (launcher shim).
 
-## For contributors and AI agents
+## For contributors
 
 Start here before editing the tree:
 
-- `AGENTS.md` — crate/binary map, build/test/lint commands, where to edit.
 - `ARCHITECTURE.md` — async boundaries, subprocess argv table, data flow.
 - `INVARIANTS.md` — enforced contracts and their CI gate.
 - `SECURITY.md` — threat model, reporting channel.
@@ -85,8 +82,8 @@ The committed quality gate is `.github/workflows/rust-quality.yml`
 
 ## Dependencies
 
-- gtk4 (>= 4.10)
-- libadwaita-1 (>= 1.6)
+- gtk4 (>= 4.22)
+- libadwaita-1 (>= 1.9)
 - webkitgtk-6.0 (>= 2.50)
 - gettext
 - openssl
@@ -113,7 +110,7 @@ Translations use gettext. Source catalogs live in `po/`.
 **Adding a new language** (`xx` = locale code):
 
 ```bash
-cp po/en.po po/xx.po
+msginit --input=po/biglinux-webapps.pot --locale=xx --output-file=po/xx.po
 # edit xx.po with your translations
 ```
 
