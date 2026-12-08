@@ -86,8 +86,9 @@ executables are rejected at validation time (INVARIANTS — security).
 - Browser whitelist: `webapps-exec` refuses any browser not declared in
   `webapps-core::browsers`. No shell, no `system()`.
 - Desktop file safety: every field interpolated into `Exec=` is double-quoted
-  and passes `desktop::sanitize::sanitize_desktop_field`; browser ids hold only
-  `[A-Za-z0-9._-]`.
+  and passes `desktop::sanitize::sanitize_desktop_field`, except the viewer's
+  `--app-id`, which `desktop::paths::viewer_app_id` builds from `[a-z0-9_]`
+  only; browser ids hold only `[A-Za-z0-9._-]`.
 - Persisted data: catalog JSON write is `tmp + rename`; permissions store
   follows the same pattern (`window/permissions/mod.rs::save_permissions`).
 - Inter-process locking: `WebappsLock` (`flock(LOCK_EX)`) protects every
