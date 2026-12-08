@@ -327,10 +327,8 @@ fn app_mode_migration_leaves_program_folders() {
     let _sandbox = XdgSandbox::new();
     let mut app = make_app("Icons", "http://icons/board");
     app.app_file = "biglinux-webapp-icons_board.desktop".to_string();
-    webapps_manager::service::save_webapps(&WebAppCollection {
-        webapps: vec![app.clone()],
-    })
-    .expect("save collection");
+    webapps_manager::service::save_webapps(&WebAppCollection { webapps: vec![app] })
+        .expect("save collection");
     let icons = config::data_dir().join("icons");
     fs::create_dir_all(&icons).expect("icon store");
     fs::write(icons.join("other.png"), b"icon").expect("icon");
