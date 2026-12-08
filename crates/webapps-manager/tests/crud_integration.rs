@@ -319,6 +319,29 @@ fn app_mode_migration_moves_storage_when_identity_already_changed() {
     assert!(config::cache_dir().join(&new_id).exists());
 }
 
+/// Guards: persisted data: the icon store and favicon cache sit beside the viewer
+/// folders, and a host named like them gives a legacy id that names them.
+#[test]
+#[serial]
+fn app_mode_migration_leaves_program_folders() {
+    let _sandbox = XdgSandbox::new();
+    let mut app = make_app("Icons", "http://icons/board");
+    app.app_file = "biglinux-webapp-icons_board.desktop".to_string();
+    webapps_manager::service::save_webapps(&WebAppCollection {
+        webapps: vec![app.clone()],
+    })
+    .expect("save collection");
+    let icons = config::data_dir().join("icons");
+    fs::create_dir_all(&icons).expect("icon store");
+    fs::write(icons.join("other.png"), b"icon").expect("icon");
+
+    assert_eq!(webapps_manager::service::regenerate_app_mode_desktops(), 1);
+    assert_eq!(
+        fs::read(icons.join("other.png")).expect("icon kept"),
+        b"icon"
+    );
+}
+
 #[test]
 #[serial]
 fn app_mode_migration_keeps_shared_legacy_viewer_storage() {

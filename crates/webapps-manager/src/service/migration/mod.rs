@@ -195,6 +195,7 @@ fn migrate_viewer_storage(
     let old_id = desktop::legacy_host_desktop_file_id(&app.app_url);
     let new_id = desktop::viewer_app_id(app);
     if old_id == new_id
+        || super::crud::PROGRAM_ENTRIES.contains(&old_id.as_str())
         || apps
             .iter()
             .filter(|other| {
