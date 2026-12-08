@@ -211,7 +211,9 @@ fn profile_open(profile: &Path) -> bool {
 }
 
 /// Whether a process holds a file under `dir`; other users' descriptors cannot be
-/// read and do not count. Without a readable `/proc` the answer is yes.
+/// read and do not count. Without a readable `/proc` the answer is yes. Inside the
+/// Flatpak sandbox `/proc` lists only the sandbox's processes, so a host browser
+/// goes unseen there.
 fn file_open_under(dir: &Path) -> bool {
     let Ok(processes) = fs::read_dir("/proc") else {
         return true;
