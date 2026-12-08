@@ -51,7 +51,8 @@ sudo pacman -S biglinux-webapps
 
 ## License
 
-GPL-3.0-or-later
+Distributed under the GNU General Public License, version 3 or later
+(`GPL-3.0-or-later`). See [LICENSE](LICENSE) for the full text.
 
 ## Building from source
 
