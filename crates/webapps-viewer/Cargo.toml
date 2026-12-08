@@ -5,12 +5,14 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
+repository.workspace = true
 
 [[bin]]
 name = "big-webapps-viewer"
 path = "src/main.rs"
 
 [dependencies]
+big-gtk-kit.workspace = true
 webapps-core = { path = "../webapps-core" }
 gtk4.workspace = true
 libadwaita.workspace = true

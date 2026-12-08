@@ -1,4 +1,3 @@
-use crate::platform::tooltip;
 use adw::prelude::*;
 use gettextrs::gettext;
 use gtk4 as gtk;
@@ -18,10 +17,7 @@ pub(crate) fn build_website_section(webapp: &WebApp) -> WebsiteSection {
         .text(&webapp.app_url)
         .build();
     let detect_button = gtk::Button::with_label(&gettext("Detect"));
-    tooltip::set(
-        &detect_button,
-        &gettext("Detect name and icon from website"),
-    );
+    detect_button.set_tooltip_text(Some(&gettext("Detect name and icon from website")));
     detect_button.set_valign(gtk::Align::Center);
     url_row.add_suffix(&detect_button);
 

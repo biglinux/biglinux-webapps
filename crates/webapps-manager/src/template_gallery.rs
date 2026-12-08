@@ -1,7 +1,6 @@
 use gtk4 as gtk;
 use libadwaita as adw;
 
-use crate::platform::tooltip;
 use adw::prelude::*;
 use gettextrs::gettext;
 use std::cell::RefCell;
@@ -191,14 +190,14 @@ fn build_template_tile(
         drm_icon.set_pixel_size(12);
         drm_icon.set_accessible_role(gtk::AccessibleRole::Presentation);
         drm_icon.add_css_class("dim-label");
-        tooltip::set(&drm_icon, &drm_hint);
+        drm_icon.set_tooltip_text(Some(&drm_hint));
         content.append(&drm_icon);
         accessible_name = format!("{} — {drm_hint}", tpl.name);
     }
 
     let button = gtk::Button::builder().child(&content).build();
     button.add_css_class("flat");
-    tooltip::set(&button, &tpl.url);
+    button.set_tooltip_text(Some(&tpl.url));
     button.update_property(&[gtk::accessible::Property::Label(&accessible_name)]);
 
     let cb = callback.clone();

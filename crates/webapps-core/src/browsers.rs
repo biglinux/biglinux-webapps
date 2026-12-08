@@ -49,7 +49,7 @@ pub struct BrowserDef {
     pub legacy_flatpak_ids: Vec<String>,
 }
 
-/// Embedded default; used when the system file is absent (dev builds, CI, etc.).
+/// Embedded default, used when the system file is absent (dev builds, CI, etc.).
 /// Path is relative to this source file: 3 levels up → workspace root.
 const DEFAULT_TOML: &str =
     include_str!("../../../biglinux-webapps/usr/share/biglinux-webapps/browsers.toml");
@@ -77,8 +77,6 @@ fn find_in<'a>(defs: &'a [BrowserDef], browser_id: &str) -> Option<&'a BrowserDe
             || d.legacy_flatpak_ids.iter().any(|lid| lid == browser_id)
     })
 }
-
-// Internal helpers
 
 #[derive(Deserialize)]
 struct Root {

@@ -21,7 +21,7 @@ pub(super) enum ImageFormat {
 
 impl ImageFormat {
     /// File extension to store the asset under. Matching the real container
-    /// matters because `desktop::persist_icon` derives the persisted icon's
+    /// matters because `desktop::icon_destination` derives the persisted icon's
     /// extension from the cached filename; a JPEG saved as `.png` would be
     /// copied to `Icon=/…/webapp-foo.png`, leaving a lie in the `.desktop`.
     pub(super) fn extension(self) -> &'static str {

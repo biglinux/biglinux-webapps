@@ -131,7 +131,12 @@ pub(crate) fn setup_save_handler(
                             save_button.set_sensitive(true);
                         }
                         cancel_button.set_sensitive(true);
-                        reveal_save_error(&dialog, &gettext("Failed to save webapp"));
+                        let message = if err.is::<service::ProfileInUse>() {
+                            gettext("Close this webapp before changing its address")
+                        } else {
+                            gettext("Failed to save webapp")
+                        };
+                        reveal_save_error(&dialog, &message);
                     }
                 }
             },

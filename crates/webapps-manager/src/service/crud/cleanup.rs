@@ -26,7 +26,7 @@ pub(super) fn cleanup_viewer_data(
 /// Entries the program keeps beside the per-app viewer directories: the persisted
 /// icons in the data dir and the favicon cache. A legacy id derived from a host
 /// such as `icons` names them too.
-const PROGRAM_ENTRIES: &[&str] = &["icons", "favicons"];
+pub(in crate::service) const PROGRAM_ENTRIES: &[&str] = &["icons", "favicons"];
 
 fn cleanup_viewer_data_for_id(
     webapp: &WebApp,

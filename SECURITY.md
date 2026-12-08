@@ -28,7 +28,7 @@ Include: affected version, reproduction steps, impact, suggested fix (optional).
 
 ## In scope
 
-- WebView settings: page scripts cannot read the clipboard or open windows without a gesture; a link to another app's scheme opens only after the person confirms, and local files never leave the webapp
+- WebView settings: page scripts read the clipboard only after the person allows it and open windows only from a gesture; web and mail links open in the system browser or mail client, a link to another app's scheme opens only after the person confirms, and local files never leave the webapp
 - Per-app profile dir isolation (cookies, storage, cache scoped per webapp)
 - URL validation: `http://`, `https://` and local `file://` webapps; any other input gets `https://` prefixed
 - Atomic JSON profile/state write via tmp-file + `rename` (crash-mid-rename safe; `crates/webapps-viewer/src/window/permissions/mod.rs`, `crates/webapps-manager/src/service/repository.rs`)
@@ -55,7 +55,7 @@ See `INVARIANTS.md` for the enforced contract (subprocess argv, path canonicaliz
 | Threat | Mitigation |
 |--------|-----------|
 | Spoofing | URL scheme allowlist, per-app origin pinning |
-| Tampering | atomic tmp+rename writes; exclusive advisory lock (`fs4` `FileExt::lock` on `webapps.json.lock`) across every read-modify-write transaction |
+| Tampering | atomic tmp+rename writes; exclusive advisory lock (std `File::lock` on `webapps.json.lock`) across every read-modify-write transaction |
 | Repudiation | logs via `log` + `env_logger` |
 | Information disclosure | per-app profile dir isolation |
 | DoS | favicon/manifest fetch size + timeout caps (`crates/webapps-manager/src/favicon/download.rs`) |

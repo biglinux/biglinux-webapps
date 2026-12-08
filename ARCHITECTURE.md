@@ -17,7 +17,7 @@ toolkit-free core, two GUI binaries, and a small `exec` launcher.
   icon}.rs`, `config.rs`, `i18n.rs`. No GTK. Used by every other crate.
 - `crates/webapps-exec/` — binary `big-webapps-exec`: minimal launcher invoked
   from generated `.desktop` files. Modules: `launch.rs` (Firefox via `exec()`,
-  Chromium via `spawn()`), `wayland.rs` (icon-swap workaround), `icon.rs`.
+  Chromium via `spawn()`), `icon.rs`.
 - `crates/webapps-manager/` — binary `big-webapps-gui` + lib: Relm4 + classic
   GTK manager UI. `service/` (CRUD, repository with flock, migration,
   icons, browser detect, welcome), `relm4_window/` (typed list +
@@ -69,7 +69,7 @@ Welcome? --no--> List(load) --create-->  Dialog(new)   --validate+save--> List
 
 | Site | Argv invariant |
 |------|----------------|
-| `webapps-exec/launch.rs` `firefox`: `host_command(<browser>)` then `.exec()` | Firefox-family. Replaces process image. Browser binary resolved from `webapps-core::browsers` whitelist; profile path argv-quoted, never shell-expanded. Env: `XAPP_FORCE_GTKWINDOW_ICON`, `MOZ_APP_REMOTINGNAME`. |
+| `webapps-exec/launch.rs` `firefox`: `host_command(<browser>)` then `.exec()` | Firefox-family. Replaces process image. Browser binary resolved from `webapps-core::browsers` whitelist; profile path argv-quoted, never shell-expanded. Env: `XAPP_FORCE_GTKWINDOW_ICON`. |
 | `webapps-exec/launch.rs` `chromium`: `SubprocessSpec` spawn | Chromium-family. Same whitelist gate. `--class=` / `--user-data-dir=` constructed from sanitized `app_id`. |
 | `webapps-exec/launch.rs` `grant_flatpak_access`: `flatpak override --user --filesystem=… <app_id>` | Flatpak grant only. `--filesystem` value is the runtime profile dir; never user-controlled. |
 | `webapps-core/desktop/paths.rs` `refresh_desktop_database`: `update-desktop-database` | Refresh `xdg` DB after install/remove. No user argv. |
@@ -86,8 +86,9 @@ executables are rejected at validation time (INVARIANTS — security).
 - Browser whitelist: `webapps-exec` refuses any browser not declared in
   `webapps-core::browsers`. No shell, no `system()`.
 - Desktop file safety: every field interpolated into `Exec=` is double-quoted
-  and passes `desktop::sanitize::sanitize_desktop_field`; browser ids hold only
-  `[A-Za-z0-9._-]`.
+  and passes `desktop::sanitize::sanitize_desktop_field`, except the viewer's
+  `--app-id`, which `desktop::paths::viewer_app_id` builds from `[a-z0-9_]`
+  only; browser ids hold only `[A-Za-z0-9._-]`.
 - Persisted data: catalog JSON write is `tmp + rename`; permissions store
   follows the same pattern (`window/permissions/mod.rs::save_permissions`).
 - Inter-process locking: `WebappsLock` (`flock(LOCK_EX)`) protects every
