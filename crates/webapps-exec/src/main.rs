@@ -10,12 +10,8 @@
 //! big-webapps-exec filename=<file> <browser-id> \
 //!     --class=<class> --profile-directory=<profile> --app=<url>
 //! ```
-//!
-//! X11 and Wayland are both supported. The Wayland desktop-file icon-swap
-//! workaround is applied automatically when `XDG_SESSION_TYPE=wayland`.
 mod icon;
 mod launch;
-mod wayland;
 
 use std::process::ExitCode;
 
@@ -49,10 +45,8 @@ fn main() -> ExitCode {
     );
 
     // Grant Flatpak filesystem access to this browser's data directory
-    if is_flatpak {
-        if let Some(app_id) = def.and_then(|d| d.flatpak_app_id.as_deref()) {
-            launch::grant_flatpak_access(&args.browser, app_id);
-        }
+    if is_flatpak && let Some(app_id) = def.and_then(|d| d.flatpak_app_id.as_deref()) {
+        launch::grant_flatpak_access(&args.browser, app_id);
     }
 
     let launched = if is_firefox {
@@ -75,7 +69,7 @@ fn main() -> ExitCode {
 
 /// Parsed arguments from the `.desktop` `Exec=` line.
 pub struct Args {
-    /// Desktop file name (e.g. `"Gmail-BigWebApp1.desktop"`).
+    /// Desktop file name (e.g. `"brave-mail.google.com__-Default.desktop"`).
     pub filename: String,
     /// Browser identifier (e.g. `"brave"`, `"flatpak-firefox"`).
     pub browser: String,

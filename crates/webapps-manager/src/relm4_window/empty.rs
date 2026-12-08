@@ -4,7 +4,7 @@ use gettextrs::gettext;
 use libadwaita as adw;
 use relm4::gtk;
 
-use crate::platform::status_page::{build_empty_state, EmptyStateSpec};
+use crate::platform::status_page::{EmptyStateSpec, build_empty_state};
 
 /// Build the manager's empty-state spec.
 ///

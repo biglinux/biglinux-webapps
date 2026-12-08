@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-webapps\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/biglinux-webapps/issues\n"
-"POT-Creation-Date: 2026-11-28 09:15+0000\n"
+"POT-Creation-Date: 2026-12-07 23:51+0000\n"
 "PO-Revision-Date: 2026-10-03 09:25+0000\n"
 "Last-Translator: Codex (AI-assisted translation review)\n"
 "Language-Team: it\n"
@@ -20,15 +20,15 @@ msgstr ""
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/browser_dialog.py, line: 50
-#: crates/webapps-manager/src/browser_dialog.rs:38
+#: crates/webapps-manager/src/browser_dialog.rs
 msgid "Select Browser"
 msgstr "Seleziona browser"
 
-#: crates/webapps-manager/src/browser_dialog.rs:71
+#: crates/webapps-manager/src/browser_dialog.rs
 msgid "Auto-hide headerbar"
 msgstr "Nascondi automaticamente la barra dell'intestazione"
 
-#: crates/webapps-manager/src/browser_dialog.rs:73
+#: crates/webapps-manager/src/browser_dialog.rs
 msgid "Hide the titlebar; reveal it by moving the cursor to the top edge."
 msgstr ""
 "Nasconde la barra del titolo; riportala spostando il cursore sul bordo "
@@ -40,13 +40,12 @@ msgstr ""
 #
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
-#: crates/webapps-manager/src/browser_dialog.rs:151
-#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:38
-#: crates/webapps-manager/src/window/actions/remove_all.rs:25
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:147
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:205
-#: crates/webapps-manager/src/window/list.rs:180
-#: crates/webapps-viewer/src/window/navigation/webview.rs:137
+#: crates/webapps-manager/src/browser_dialog.rs
+#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs
+#: crates/webapps-manager/src/window/actions/remove_all.rs
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
+#: crates/webapps-manager/src/window/list.rs
+#: crates/webapps-viewer/src/window/navigation/webview.rs
 msgid "Cancel"
 msgstr "Annulla"
 
@@ -60,11 +59,11 @@ msgstr "Annulla"
 # webapps/usr/share/biglinux/webapps/webapps/ui/browser_dialog.py, line: 173
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 638
-#: crates/webapps-manager/src/browser_dialog.rs:152
+#: crates/webapps-manager/src/browser_dialog.rs
 msgid "OK"
 msgstr "OK"
 
-#: crates/webapps-manager/src/browser_dialog.rs:217
+#: crates/webapps-manager/src/browser_dialog.rs
 msgid ""
 "Embedded browser with better system integration. May not work on all "
 "websites."
@@ -72,7 +71,7 @@ msgstr ""
 "Browser integrato con migliore integrazione col sistema. Potrebbe non "
 "funzionare su tutti i siti web."
 
-#: crates/webapps-manager/src/browser_dialog.rs:219
+#: crates/webapps-manager/src/browser_dialog.rs
 msgid ""
 "Unavailable: this site requires DRM, which the internal browser does not "
 "support."
@@ -82,19 +81,18 @@ msgstr ""
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/browser_dialog.py, line: 50
-#: crates/webapps-manager/src/browser_dialog.rs:222
-#: crates/webapps-manager/src/webapp_dialog/handlers/fields.rs:216
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:67
+#: crates/webapps-manager/src/browser_dialog.rs
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs
 msgid "Internal Browser"
 msgstr "Browser interno"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
-#: crates/webapps-manager/src/relm4_window/empty.rs:14
+#: crates/webapps-manager/src/relm4_window/empty.rs
 msgid "No WebApps yet"
 msgstr "Nessuna WebApp ancora"
 
-#: crates/webapps-manager/src/relm4_window/empty.rs:16
+#: crates/webapps-manager/src/relm4_window/empty.rs
 msgid "Turn any website into a desktop app. Press Add to get started."
 msgstr ""
 "Trasforma qualsiasi sito web in un'app desktop. Premi Aggiungi per iniziare."
@@ -107,143 +105,141 @@ msgstr ""
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 101
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 109
-#: crates/webapps-manager/src/relm4_window/empty.rs:18
-#: crates/webapps-manager/src/window/ui.rs:41
-#: crates/webapps-manager/src/window/ui.rs:42
+#: crates/webapps-manager/src/relm4_window/empty.rs
+#: crates/webapps-manager/src/window/component.rs
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Add WebApp"
 msgstr "Aggiungi WebApp"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
-#: crates/webapps-manager/src/relm4_window/empty.rs:24
-#, fuzzy
-#| msgid "No WebApps yet"
+#: crates/webapps-manager/src/relm4_window/empty.rs
 msgid "No WebApps Match"
-msgstr "Nessuna WebApp ancora"
+msgstr "Nessuna WebApp corrispondente"
 
-#: crates/webapps-manager/src/relm4_window/empty.rs:25
+#: crates/webapps-manager/src/relm4_window/empty.rs
 msgid "Try a different name or address."
-msgstr ""
+msgstr "Prova con un altro nome o indirizzo."
 
-#: crates/webapps-manager/src/relm4_window/list.rs:176
-#, fuzzy
-#| msgid "{} results"
+#: crates/webapps-manager/src/relm4_window/list.rs
 msgid "{} result"
 msgid_plural "{} results"
-msgstr[0] "{} risultati"
+msgstr[0] "{} risultato"
 msgstr[1] "{} risultati"
 
-#: crates/webapps-manager/src/relm4_window/row.rs:118
+#: crates/webapps-manager/src/relm4_window/row.rs
 msgid "Change browser"
 msgstr "Cambia browser"
 
-#: crates/webapps-manager/src/relm4_window/row.rs:129
+#: crates/webapps-manager/src/relm4_window/row.rs
 msgid "Edit"
 msgstr "Modifica"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 353
-#: crates/webapps-manager/src/relm4_window/row.rs:140
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:207
-#: crates/webapps-manager/src/window/list.rs:182
+#: crates/webapps-manager/src/relm4_window/row.rs
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
+#: crates/webapps-manager/src/window/list.rs
 msgid "Remove"
 msgstr "Rimuovi"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 27
-#: crates/webapps-manager/src/relm4_window/shell_spec.rs:12
-#: crates/webapps-manager/src/window/actions/about.rs:15
+#: crates/webapps-manager/src/relm4_window/shell_spec.rs
+#: crates/webapps-manager/src/window/actions/about.rs
 msgid "WebApps Manager"
 msgstr "Gestore WebApp"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/template_gallery.py, line: 50
-#: crates/webapps-manager/src/template_gallery.rs:31
+#: crates/webapps-manager/src/template_gallery.rs
 msgid "Choose a Template"
 msgstr "Scegli un modello"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/template_gallery.py, line: 56
-#: crates/webapps-manager/src/template_gallery.rs:39
+#: crates/webapps-manager/src/template_gallery.rs
 msgid "Search templates..."
 msgstr "Cerca modelli..."
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/template_gallery.py, line: 63
-#: crates/webapps-manager/src/template_gallery.rs:42
+#: crates/webapps-manager/src/template_gallery.rs
 msgid "Search templates"
 msgstr "Cerca modelli"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/template_gallery.py, line: 96
-#: crates/webapps-manager/src/template_gallery.rs:109
+#: crates/webapps-manager/src/template_gallery.rs
 msgid "No templates found"
 msgstr "Nessun modello trovato"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/template_gallery.py, line: 94
-#: crates/webapps-manager/src/template_gallery.rs:117
+#: crates/webapps-manager/src/template_gallery.rs
 msgid "Search Results"
 msgstr "Risultati di ricerca"
 
-#: crates/webapps-manager/src/template_gallery.rs:189
+#: crates/webapps-manager/src/template_gallery.rs
 msgid "Requires external browser (DRM)"
 msgstr "Richiede browser esterno (DRM)"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:77
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs
 msgid "Enter a name"
-msgstr ""
+msgstr "Inserisci un nome"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:79
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs
 msgid "Enter a valid web address"
-msgstr ""
+msgstr "Inserisci un indirizzo web valido"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 264
-#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:84
-#, fuzzy
-#| msgid "Profile Name"
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs
 msgid "Enter a profile name"
-msgstr "Nome del profilo"
+msgstr "Inserisci un nome di profilo"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:86
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs
 msgid "A profile name cannot be . or .. or contain /"
-msgstr ""
+msgstr "Un nome di profilo non può essere . o .. né contenere /"
+
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs
+msgid "Close this webapp before changing its address"
+msgstr "Chiudi questa WebApp prima di cambiarne l’indirizzo"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 445
-#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs:134
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs
 msgid "Failed to save webapp"
 msgstr "Impossibile salvare la WebApp"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:88
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs
 msgid "Could not reach the site to detect its name and icon."
-msgstr ""
+msgstr "Impossibile raggiungere il sito per rilevarne nome e icona."
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:114
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs
 msgid "Icon candidate {n}"
 msgstr "Icona candidata {n}"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:121
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs
 msgid "Recommended icon"
 msgstr "Icona consigliata"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:145
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs
 msgid "No icon with sufficient quality found (minimum 64 × 64 px)."
 msgstr ""
 "Non è stata trovata un’icona di qualità sufficiente (minimo 64 × 64 px)."
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:187
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs
 msgid "Select Icon"
 msgstr "Seleziona icona"
 
-#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs:189
+#: crates/webapps-manager/src/webapp_dialog/handlers/media.rs
 msgid "Images"
 msgstr "Immagini"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 290
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs:21
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs
 msgid "Application Icon"
 msgstr "Icona dell'applicazione"
 
@@ -255,38 +251,43 @@ msgstr "Icona dell'applicazione"
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 179
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 240
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs:27
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:33
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs
 msgid "Select"
 msgstr "Seleziona"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs:39
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs
 msgid "Detected icon candidates"
 msgstr "Icone candidate rilevate"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 221
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs:49
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/appearance.rs
 msgid "Category"
 msgstr "Categoria"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 226
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:25
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs
 msgid "Browser"
 msgstr "Browser"
 
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs
+msgid "Internal Browser, which cannot play this site's protected media"
+msgstr ""
+"Browser interno, che non può riprodurre i contenuti protetti di questo sito"
+
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:77
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs
 msgid "Use named profile"
 msgstr "Usa un profilo denominato"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:79
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs
 msgid ""
 "By default, each webapp is isolated. A name shares sessions with webapps "
 "using the same browser and profile."
@@ -297,25 +298,25 @@ msgstr ""
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 264
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs:88
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/behavior.rs
 msgid "Profile Name"
 msgstr "Nome del profilo"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 152
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs:17
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs
 msgid "URL"
 msgstr "URL"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 156
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs:20
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs
 msgid "Detect"
 msgstr "Rileva"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 157
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs:23
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs
 msgid "Detect name and icon from website"
 msgstr "Rileva nome e icona dal sito web"
 
@@ -323,12 +324,12 @@ msgstr "Rileva nome e icona dal sito web"
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 166
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 480
-#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs:29
+#: crates/webapps-manager/src/webapp_dialog/ui/sections/website.rs
 msgid "Name"
 msgstr "Nome"
 
-#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:20
-#: crates/webapps-manager/src/window/shortcuts_window.rs:19
+#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs
+#: crates/webapps-manager/src/window/shortcuts_window.rs
 msgid "New WebApp"
 msgstr "Nuova WebApp"
 
@@ -340,7 +341,7 @@ msgstr "Nuova WebApp"
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 46
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 101
-#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:22
+#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs
 msgid "Edit WebApp"
 msgstr "Modifica WebApp"
 
@@ -350,13 +351,13 @@ msgstr "Modifica WebApp"
 #
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
-#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:39
+#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs
 msgid "Save"
 msgstr "Salva"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 336
-#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs:54
+#: crates/webapps-manager/src/webapp_dialog/ui/shell.rs
 msgid "Loading…"
 msgstr "Caricamento…"
 
@@ -364,17 +365,17 @@ msgstr "Caricamento…"
 # webapps/usr/share/biglinux/webapps/webapps/ui/welcome_dialog.py, line: 22
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/welcome_dialog.py, line: 94
-#: crates/webapps-manager/src/welcome_dialog.rs:22
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Welcome to WebApps Manager"
 msgstr "Benvenuto nel gestore WebApp"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/welcome_dialog.py, line: 152
-#: crates/webapps-manager/src/welcome_dialog.rs:23
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Let's Start"
 msgstr "Iniziamo"
 
-#: crates/webapps-manager/src/welcome_dialog.rs:35
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid ""
 "WebApps run your favorite websites in their own dedicated window, for a "
 "focused, app-like experience."
@@ -382,91 +383,89 @@ msgstr ""
 "Le WebApp aprono i tuoi siti preferiti in finestre dedicate, per aiutarti a "
 "concentrarti e usarli come applicazioni."
 
-#: crates/webapps-manager/src/welcome_dialog.rs:48
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Benefits"
 msgstr "Vantaggi"
 
-#: crates/webapps-manager/src/welcome_dialog.rs:53
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Focus"
 msgstr "Concentrazione"
 
-#: crates/webapps-manager/src/welcome_dialog.rs:54
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Work without the distractions of other browser tabs"
 msgstr "Lavora senza le distrazioni di altre schede del browser"
 
-#: crates/webapps-manager/src/welcome_dialog.rs:58
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Desktop Integration"
 msgstr "Integrazione con il desktop"
 
-#: crates/webapps-manager/src/welcome_dialog.rs:59
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Quick access from your application menu"
 msgstr "Accesso rapido dal menu delle applicazioni"
 
-#: crates/webapps-manager/src/welcome_dialog.rs:63
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Isolated Profiles"
 msgstr "Profili isolati"
 
-#: crates/webapps-manager/src/welcome_dialog.rs:64
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Each webapp can have its own cookies and settings"
 msgstr "Ogni webapp può avere i propri cookie e impostazioni"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/welcome_dialog.py, line: 141
-#: crates/webapps-manager/src/welcome_dialog.rs:70
+#: crates/webapps-manager/src/welcome_dialog.rs
 msgid "Don't show this again"
 msgstr "Non mostrare più"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 62
-#: crates/webapps-manager/src/window/actions/import_export.rs:15
-#: crates/webapps-manager/src/window/ui.rs:99
+#: crates/webapps-manager/src/window/actions/import_export.rs
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Import WebApps"
 msgstr "Importa WebApp"
 
-#: crates/webapps-manager/src/window/actions/import_export.rs:16
+#: crates/webapps-manager/src/window/actions/import_export.rs
 msgid "ZIP files"
 msgstr "File ZIP"
 
-#: crates/webapps-manager/src/window/actions/import_export.rs:27
+#: crates/webapps-manager/src/window/actions/import_export.rs
 msgid "Import failed"
 msgstr "Importazione fallita"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 61
-#: crates/webapps-manager/src/window/actions/import_export.rs:40
-#: crates/webapps-manager/src/window/ui.rs:100
+#: crates/webapps-manager/src/window/actions/import_export.rs
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Export WebApps"
 msgstr "Esporta WebApp"
 
-#: crates/webapps-manager/src/window/actions/import_export.rs:51
+#: crates/webapps-manager/src/window/actions/import_export.rs
 msgid "Export failed"
 msgstr "Esportazione fallita"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 62
-#: crates/webapps-manager/src/window/actions/import_export.rs:62
-#, fuzzy
-#| msgid "Import WebApps"
+#: crates/webapps-manager/src/window/actions/import_export.rs
 msgid "Imported {count} WebApp."
 msgid_plural "Imported {count} WebApps."
-msgstr[0] "Importa WebApp"
-msgstr[1] "Importa WebApp"
+msgstr[0] "{count} WebApp importata."
+msgstr[1] "{count} WebApp importate."
 
-#: crates/webapps-manager/src/window/actions/import_export.rs:71
+#: crates/webapps-manager/src/window/actions/import_export.rs
 msgid "Skipped {count} duplicate."
 msgid_plural "Skipped {count} duplicates."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} duplicato ignorato."
+msgstr[1] "{count} duplicati ignorati."
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
-#: crates/webapps-manager/src/window/actions/import_export.rs:81
+#: crates/webapps-manager/src/window/actions/import_export.rs
 msgid "No WebApps"
 msgstr "Nessuna WebApp"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 166
-#: crates/webapps-manager/src/window/actions/import_export.rs:83
+#: crates/webapps-manager/src/window/actions/import_export.rs
 msgid "WebApps exported successfully"
 msgstr "WebApp esportate con successo"
 
@@ -474,14 +473,14 @@ msgstr "WebApp esportate con successo"
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 68
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 389
-#: crates/webapps-manager/src/window/actions/remove_all.rs:23
-#: crates/webapps-manager/src/window/ui.rs:115
+#: crates/webapps-manager/src/window/actions/remove_all.rs
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Remove All WebApps"
 msgstr "Rimuovi tutte le WebApp"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 346
-#: crates/webapps-manager/src/window/actions/remove_all.rs:24
+#: crates/webapps-manager/src/window/actions/remove_all.rs
 msgid ""
 "Are you sure you want to remove all your WebApps? This action cannot be "
 "undone."
@@ -489,15 +488,15 @@ msgstr ""
 "Sei sicuro di voler rimuovere tutte le tue WebApp? Questa azione non può "
 "essere annullata."
 
-#: crates/webapps-manager/src/window/actions/remove_all.rs:27
+#: crates/webapps-manager/src/window/actions/remove_all.rs
 msgid "Continue"
 msgstr "Continua"
 
-#: crates/webapps-manager/src/window/actions/remove_all.rs:44
+#: crates/webapps-manager/src/window/actions/remove_all.rs
 msgid "Final Confirmation"
 msgstr "Conferma finale"
 
-#: crates/webapps-manager/src/window/actions/remove_all.rs:45
+#: crates/webapps-manager/src/window/actions/remove_all.rs
 msgid "Are you ABSOLUTELY sure you want to remove ALL your WebApps?"
 msgstr "Sei ASSOLUTAMENTE sicuro di voler rimuovere TUTTE le tue WebApp?"
 
@@ -507,31 +506,31 @@ msgstr "Sei ASSOLUTAMENTE sicuro di voler rimuovere TUTTE le tue WebApp?"
 #
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
-#: crates/webapps-manager/src/window/actions/remove_all.rs:46
+#: crates/webapps-manager/src/window/actions/remove_all.rs
 msgid "No, Cancel"
 msgstr "No, annulla"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 353
-#: crates/webapps-manager/src/window/actions/remove_all.rs:48
+#: crates/webapps-manager/src/window/actions/remove_all.rs
 msgid "Yes, Remove All"
 msgstr "Sì, rimuovi tutto"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443
-#: crates/webapps-manager/src/window/actions/remove_all.rs:68
+#: crates/webapps-manager/src/window/actions/remove_all.rs
 msgid "All WebApps have been removed"
 msgstr "Tutte le WebApp sono state rimosse."
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 445
-#: crates/webapps-manager/src/window/actions/remove_all.rs:73
+#: crates/webapps-manager/src/window/actions/remove_all.rs
 msgid "Failed to remove all WebApps"
 msgstr "Impossibile rimuovere tutte le WebApp"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 105
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:29
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid "No WebApps to remove"
 msgstr "Nessuna WebApp da rimuovere"
 
@@ -539,11 +538,11 @@ msgstr "Nessuna WebApp da rimuovere"
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 68
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 389
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:34
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid "Remove WebApps"
 msgstr "Rimuovi WebApp"
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:45
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid "Select the WebApps you want to remove. This cannot be undone."
 msgstr ""
 "Seleziona le WebApp che vuoi rimuovere. Questa azione non può essere "
@@ -557,20 +556,19 @@ msgstr ""
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 179
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 240
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:66
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:67
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid "Select all"
 msgstr "Seleziona tutto"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 353
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:148
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid "Remove Selected"
 msgstr "Rimuovi selezionate"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_row.py, line: 114
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:175
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid "Select at least one WebApp"
 msgstr "Seleziona almeno una WebApp"
 
@@ -578,22 +576,18 @@ msgstr "Seleziona almeno una WebApp"
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 68
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 389
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:194
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid "Remove Selected WebApps?"
 msgstr "Rimuovere le WebApp selezionate?"
 
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:196
-#, fuzzy
-#| msgid ""
-#| "This will remove {count} WebApps and their desktop entries. This cannot "
-#| "be undone."
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid ""
 "This will remove {count} WebApp and its desktop entry. This cannot be undone."
 msgid_plural ""
 "This will remove {count} WebApps and their desktop entries. This cannot be "
 "undone."
 msgstr[0] ""
-"Questo rimuoverà {count} WebApp e le relative voci desktop. Questa azione "
+"Questo rimuoverà {count} WebApp e la relativa voce desktop. Questa azione "
 "non può essere annullata."
 msgstr[1] ""
 "Questo rimuoverà {count} WebApp e le relative voci desktop. Questa azione "
@@ -601,47 +595,41 @@ msgstr[1] ""
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:238
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:246
-#, fuzzy
-#| msgid "{count} WebApps removed"
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid "{count} WebApp removed"
 msgid_plural "{count} WebApps removed"
-msgstr[0] "{count} WebApp rimosse"
+msgstr[0] "{count} WebApp rimossa"
 msgstr[1] "{count} WebApp rimosse"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443
-#: crates/webapps-manager/src/window/actions/remove_multiple.rs:252
-#, fuzzy
-#| msgid "{count} WebApps removed"
+#: crates/webapps-manager/src/window/actions/remove_multiple.rs
 msgid "{count} could not be removed"
 msgid_plural "{count} could not be removed"
-msgstr[0] "{count} WebApp rimosse"
-msgstr[1] "{count} WebApp rimosse"
+msgstr[0] "Impossibile rimuoverne {count}"
+msgstr[1] "Impossibile rimuoverne {count}"
 
-#: crates/webapps-manager/src/window/component.rs:88
+#: crates/webapps-manager/src/window/component.rs
 msgid "Detecting installed browsers…"
 msgstr "Rilevamento dei browser installati…"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 214
-#: crates/webapps-manager/src/window/list.rs:82
-#: crates/webapps-manager/src/window/list.rs:111
+#: crates/webapps-manager/src/window/list.rs
 msgid "WebApp created successfully"
 msgstr "WebApp creata con successo"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 257
-#: crates/webapps-manager/src/window/list.rs:129
+#: crates/webapps-manager/src/window/list.rs
 msgid "WebApp updated successfully"
 msgstr "WebApp aggiornata con successo"
 
-#: crates/webapps-manager/src/window/list.rs:164
+#: crates/webapps-manager/src/window/list.rs
 msgid "Browser changed"
 msgstr "Browser cambiato"
 
-#: crates/webapps-manager/src/window/list.rs:168
+#: crates/webapps-manager/src/window/list.rs
 msgid "Browser change failed"
 msgstr "Modifica del browser non riuscita"
 
@@ -649,7 +637,7 @@ msgstr "Modifica del browser non riuscita"
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 68
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 389
-#: crates/webapps-manager/src/window/list.rs:178
+#: crates/webapps-manager/src/window/list.rs
 msgid "Remove WebApp?"
 msgstr "Rimuovere la WebApp?"
 
@@ -659,87 +647,81 @@ msgstr "Rimuovere la WebApp?"
 #
 # #-#-#-#-#  biglinux-webapps-bash.pot (biglinux-webapps)  #-#-#-#-#
 #
-#: crates/webapps-manager/src/window/list.rs:191
+#: crates/webapps-manager/src/window/list.rs
 msgid "Also delete configuration folder"
 msgstr "Elimina anche la cartella di configurazione"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443
-#: crates/webapps-manager/src/window/list.rs:211
+#: crates/webapps-manager/src/window/list.rs
 msgid "WebApp removed"
 msgstr "WebApp rimossa"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 353
-#: crates/webapps-manager/src/window/list.rs:214
+#: crates/webapps-manager/src/window/list.rs
 msgid "Remove failed"
 msgstr "Rimozione non riuscita"
 
-#: crates/webapps-manager/src/window/shortcuts_window.rs:17
+#: crates/webapps-manager/src/window/shortcuts_window.rs
 msgid "General"
 msgstr "Generale"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/template_gallery.py, line: 94
-#: crates/webapps-manager/src/window/shortcuts_window.rs:20
+#: crates/webapps-manager/src/window/shortcuts_window.rs
 msgid "Search"
 msgstr "Cerca"
 
-#: crates/webapps-manager/src/window/shortcuts_window.rs:21
+#: crates/webapps-manager/src/window/shortcuts_window.rs
 msgid "Quit"
 msgstr "Esci"
 
-#: crates/webapps-manager/src/window/shortcuts_window.rs:22
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:39
+#: crates/webapps-manager/src/window/shortcuts_window.rs
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Show this dialog"
 msgstr "Mostra questa finestra"
 
-#: crates/webapps-manager/src/window/shortcuts_window.rs:25
-#: crates/webapps-manager/src/window/shortcuts_window.rs:31
-#: crates/webapps-manager/src/window/ui.rs:119
-#: crates/webapps-viewer/src/window/chrome.rs:101
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:44
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:52
+#: crates/webapps-manager/src/window/shortcuts_window.rs
+#: crates/webapps-manager/src/window/ui.rs
+#: crates/webapps-viewer/src/window/chrome.rs
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Keyboard Shortcuts"
 msgstr "Scorciatoie da tastiera"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 51
-#: crates/webapps-manager/src/window/ui.rs:36
-#: crates/webapps-manager/src/window/ui.rs:37
-#: crates/webapps-manager/src/window/ui.rs:66
-#: crates/webapps-manager/src/window/ui.rs:67
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Search WebApps"
 msgstr "Cerca WebApp"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 72
-#: crates/webapps-manager/src/window/ui.rs:40
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Add"
 msgstr "Aggiungi"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/webapp_dialog.py, line: 167
-#: crates/webapps-manager/src/window/ui.rs:47
-#: crates/webapps-manager/src/window/ui.rs:49
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Choose from templates"
 msgstr "Scegli tra i modelli"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 79
-#: crates/webapps-manager/src/window/ui.rs:58
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Main Menu"
 msgstr "Menu principale"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 65
-#: crates/webapps-manager/src/window/ui.rs:102
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Browse Applications Folder"
 msgstr "Sfoglia la cartella Applicazioni"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 66
-#: crates/webapps-manager/src/window/ui.rs:106
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Browse Profiles Folder"
 msgstr "Sfoglia la cartella Profili"
 
@@ -747,223 +729,217 @@ msgstr "Sfoglia la cartella Profili"
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 68
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 389
-#: crates/webapps-manager/src/window/ui.rs:112
+#: crates/webapps-manager/src/window/ui.rs
 msgid "Remove WebApps in Bulk"
 msgstr "Rimuovi WebApp in blocco"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 69
-#: crates/webapps-manager/src/window/ui.rs:120
+#: crates/webapps-manager/src/window/ui.rs
 msgid "About"
 msgstr "Informazioni"
 
-#: crates/webapps-viewer/src/window/chrome.rs:33
+#: crates/webapps-viewer/src/window/chrome.rs
 msgid "Back"
 msgstr "Indietro"
 
-#: crates/webapps-viewer/src/window/chrome.rs:34
+#: crates/webapps-viewer/src/window/chrome.rs
 msgid "Forward"
 msgstr "Avanti"
 
-#: crates/webapps-viewer/src/window/chrome.rs:35
+#: crates/webapps-viewer/src/window/chrome.rs
 msgid "Reload"
 msgstr "Ricarica"
 
-#: crates/webapps-viewer/src/window/chrome.rs:37
+#: crates/webapps-viewer/src/window/chrome.rs
 msgid "Fullscreen"
 msgstr "Schermo intero"
 
-#: crates/webapps-viewer/src/window/chrome.rs:51
+#: crates/webapps-viewer/src/window/chrome.rs
 msgid "Enter URL…"
 msgstr "Inserisci URL…"
 
 #. Placeholder text is not an accessible name; label it explicitly.
-#: crates/webapps-viewer/src/window/chrome.rs:56
+#: crates/webapps-viewer/src/window/chrome.rs
 msgid "Address"
 msgstr "Indirizzo"
 
-#: crates/webapps-viewer/src/window/chrome.rs:93
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:29
+#: crates/webapps-viewer/src/window/chrome.rs
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Zoom In"
 msgstr "Zoom avanti"
 
-#: crates/webapps-viewer/src/window/chrome.rs:94
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:30
+#: crates/webapps-viewer/src/window/chrome.rs
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Zoom Out"
 msgstr "Zoom indietro"
 
-#: crates/webapps-viewer/src/window/chrome.rs:95
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:31
+#: crates/webapps-viewer/src/window/chrome.rs
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Reset Zoom"
 msgstr "Reimposta zoom"
 
-#: crates/webapps-viewer/src/window/chrome.rs:97
+#: crates/webapps-viewer/src/window/chrome.rs
 msgid "Developer Tools"
 msgstr "Strumenti per sviluppatori"
 
-#: crates/webapps-viewer/src/window/chrome.rs:108
-#: crates/webapps-viewer/src/window/chrome.rs:109
+#: crates/webapps-viewer/src/window/chrome.rs
 msgid "Menu"
 msgstr "Menu"
 
-#: crates/webapps-viewer/src/window/context_menu.rs:28
+#: crates/webapps-viewer/src/window/context_menu.rs
 msgid "Open Link in Browser"
 msgstr "Apri link nel browser"
 
-#: crates/webapps-viewer/src/window/downloads/mod.rs:29
+#: crates/webapps-viewer/src/window/downloads/mod.rs
 msgid "Download Complete"
 msgstr "Download completato"
 
-#: crates/webapps-viewer/src/window/downloads/mod.rs:45
+#: crates/webapps-viewer/src/window/downloads/mod.rs
 msgid "Save File"
 msgstr "Salva file"
 
-#: crates/webapps-viewer/src/window/navigation/webview.rs:134
+#: crates/webapps-viewer/src/window/navigation/webview.rs
 msgid "Open in Another Application?"
-msgstr ""
+msgstr "Aprire in un'altra applicazione?"
 
-#: crates/webapps-viewer/src/window/navigation/webview.rs:139
+#: crates/webapps-viewer/src/window/navigation/webview.rs
 msgid "Open"
-msgstr ""
+msgstr "Apri"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:111
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "Camera Access"
 msgstr "Accesso alla fotocamera"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:112
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "This webapp wants to use your camera. Allow?"
 msgstr "Questa WebApp vuole usare la tua fotocamera. Consentire?"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:115
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "Microphone Access"
 msgstr "Accesso al microfono"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:116
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "This webapp wants to use your microphone. Allow?"
 msgstr "Questa WebApp vuole usare il tuo microfono. Consentire?"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:119
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "Location Access"
 msgstr "Accesso alla posizione"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:120
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "This webapp wants to access your location. Allow?"
 msgstr "Questa WebApp vuole accedere alla tua posizione. Consentire?"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:123
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "Clipboard Access"
 msgstr "Accesso agli appunti"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:124
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "This webapp wants to read from your clipboard. Allow?"
 msgstr "Questa WebApp vuole leggere dagli appunti. Consentire?"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:127
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "Permission Request"
 msgstr "Richiesta di autorizzazione"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:128
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "This webapp is requesting a special permission. Allow?"
 msgstr "Questa WebApp sta richiedendo un’autorizzazione speciale. Consentire?"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:137
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "Deny"
 msgstr "Nega"
 
-#: crates/webapps-viewer/src/window/permissions/mod.rs:139
+#: crates/webapps-viewer/src/window/permissions/mod.rs
 msgid "Allow"
 msgstr "Consenti"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:16
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Navigation"
 msgstr "Navigazione"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:18
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Focus address bar"
 msgstr "Porta il focus sulla barra degli indirizzi"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:19
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Reload page"
 msgstr "Ricarica pagina"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:20
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Go back"
 msgstr "Indietro"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:21
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Go forward"
 msgstr "Avanti"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:26
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "View"
 msgstr "Vista"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:28
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Toggle fullscreen"
 msgstr "Attiva/disattiva schermo intero"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:36
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Window"
 msgstr "Finestra"
 
-#: crates/webapps-viewer/src/window/shortcuts_window.rs:38
+#: crates/webapps-viewer/src/window/shortcuts_window.rs
 msgid "Close window"
 msgstr "Chiudi finestra"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/application.py, line: 145
-#: crates/webapps-core/src/models/webapp/types/categories.rs:58
-#, fuzzy
-#| msgid "No WebApps"
+#: crates/webapps-core/src/models/webapp/types/categories.rs
 msgid "WebApps"
-msgstr "Nessuna WebApp"
+msgstr "WebApp"
 
-#: crates/webapps-core/src/models/webapp/types/categories.rs:59
+#: crates/webapps-core/src/models/webapp/types/categories.rs
 msgid "Internet"
-msgstr ""
+msgstr "Internet"
 
-#: crates/webapps-core/src/models/webapp/types/categories.rs:60
+#: crates/webapps-core/src/models/webapp/types/categories.rs
 msgid "Office"
-msgstr ""
+msgstr "Ufficio"
 
-#: crates/webapps-core/src/models/webapp/types/categories.rs:61
-#, fuzzy
-#| msgid "Developer Tools"
+#: crates/webapps-core/src/models/webapp/types/categories.rs
 msgid "Development"
-msgstr "Strumenti per sviluppatori"
+msgstr "Sviluppo"
 
-#: crates/webapps-core/src/models/webapp/types/categories.rs:62
+#: crates/webapps-core/src/models/webapp/types/categories.rs
 msgid "Graphics"
-msgstr ""
+msgstr "Grafica"
 
-#: crates/webapps-core/src/models/webapp/types/categories.rs:63
+#: crates/webapps-core/src/models/webapp/types/categories.rs
 msgid "Audio & Video"
-msgstr ""
+msgstr "Audio e video"
 
-#: crates/webapps-core/src/models/webapp/types/categories.rs:64
+#: crates/webapps-core/src/models/webapp/types/categories.rs
 msgid "Games"
-msgstr ""
+msgstr "Giochi"
 
-#: crates/webapps-core/src/models/webapp/types/categories.rs:65
+#: crates/webapps-core/src/models/webapp/types/categories.rs
 msgid "Utilities"
-msgstr ""
+msgstr "Utilità"
 
-#: crates/webapps-core/src/models/webapp/types/categories.rs:66
+#: crates/webapps-core/src/models/webapp/types/categories.rs
 msgid "System"
-msgstr ""
+msgstr "Sistema"
 
-#: crates/webapps-core/src/models/webapp/types/categories.rs:67
+#: crates/webapps-core/src/models/webapp/types/categories.rs
 msgid "Education"
-msgstr ""
+msgstr "Istruzione"
 
-#: crates/webapps-core/src/models/webapp/types/categories.rs:68
+#: crates/webapps-core/src/models/webapp/types/categories.rs
 msgid "Science"
-msgstr ""
+msgstr "Scienza"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443
 #, fuzzy
-#~| msgid "{count} WebApps removed"
 #~ msgid "{count} WebApp removed."
 #~ msgid_plural "{count} WebApps removed."
 #~ msgstr[0] "{count} WebApp rimosse"

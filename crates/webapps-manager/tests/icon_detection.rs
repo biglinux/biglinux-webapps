@@ -9,8 +9,8 @@ use std::{
     io::{Read, Write},
     net::TcpListener,
     sync::{
-        atomic::{AtomicBool, Ordering},
         Arc,
+        atomic::{AtomicBool, Ordering},
     },
 };
 
@@ -81,7 +81,9 @@ fn response(mime: &str, bytes: impl Into<Vec<u8>>) -> (String, Vec<u8>) {
 #[serial]
 fn redirects_manifest_and_real_dimensions_select_native_high_resolution() {
     let cache = tempfile::tempdir().unwrap();
-    std::env::set_var("XDG_CACHE_HOME", cache.path());
+    // SAFETY: every test in this binary is #[serial], so no other test thread
+    // runs while the environment changes.
+    unsafe { std::env::set_var("XDG_CACHE_HOME", cache.path()) };
     let site = Site::new(HashMap::from([
         ("/", ("302 Found\r\nLocation: /web/index.html".into(), vec![])),
         ("/web/index.html", response("text/html", br#"<title>Spotify fixture</title><base href="/assets/"><link rel="manifest" href="manifest"><link rel="icon" sizes="2048x2048" href="tiny.png">"#.to_vec())),
@@ -107,7 +109,9 @@ fn redirects_manifest_and_real_dimensions_select_native_high_resolution() {
 #[serial]
 fn insufficient_or_corrupt_icons_produce_no_candidates() {
     let cache = tempfile::tempdir().unwrap();
-    std::env::set_var("XDG_CACHE_HOME", cache.path());
+    // SAFETY: every test in this binary is #[serial], so no other test thread
+    // runs while the environment changes.
+    unsafe { std::env::set_var("XDG_CACHE_HOME", cache.path()) };
     let site = Site::new(HashMap::from([
         ("/", response("text/html", br#"<title>Only tiny</title><link rel="icon" sizes="512x512" href="/tiny.png"><link rel="icon" href="/broken.png">"#.to_vec())),
         ("/tiny.png", response("image/png", png(48, 0x00ff00ff))),
@@ -119,6 +123,7 @@ fn insufficient_or_corrupt_icons_produce_no_candidates() {
 }
 
 #[test]
+#[serial]
 #[ignore = "Requires an isolated GTK display"]
 fn gtk_detection_preserves_edits_filters_candidates_and_saves_the_selected_icon() {
     use gtk4::prelude::*;
@@ -129,9 +134,13 @@ fn gtk_detection_preserves_edits_filters_candidates_and_saves_the_selected_icon(
     };
     use webapps_core::models::{AppMode, BrowserCollection, BrowserId, WebApp};
     let sandbox = tempfile::tempdir().unwrap();
-    std::env::set_var("XDG_DATA_HOME", sandbox.path().join("data"));
-    std::env::set_var("XDG_CONFIG_HOME", sandbox.path().join("config"));
-    std::env::set_var("XDG_CACHE_HOME", sandbox.path().join("cache"));
+    // SAFETY: every test in this binary is #[serial], so no other test thread
+    // runs while the environment changes.
+    unsafe {
+        std::env::set_var("XDG_DATA_HOME", sandbox.path().join("data"));
+        std::env::set_var("XDG_CONFIG_HOME", sandbox.path().join("config"));
+        std::env::set_var("XDG_CACHE_HOME", sandbox.path().join("cache"));
+    }
     libadwaita::init().unwrap();
     let site = Site::new(HashMap::from([
         ("/", response("text/html", br#"<title>Detected title</title><link rel="icon" href="/large.png"><link rel="icon" href="/tiny.png">"#.to_vec())),

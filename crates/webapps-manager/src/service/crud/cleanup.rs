@@ -26,7 +26,7 @@ pub(super) fn cleanup_viewer_data(
 /// Entries the program keeps beside the per-app viewer directories: the persisted
 /// icons in the data dir and the favicon cache. A legacy id derived from a host
 /// such as `icons` names them too.
-const PROGRAM_ENTRIES: &[&str] = &["icons", "favicons"];
+pub(in crate::service) const PROGRAM_ENTRIES: &[&str] = &["icons", "favicons"];
 
 fn cleanup_viewer_data_for_id(
     webapp: &WebApp,
@@ -47,28 +47,28 @@ fn cleanup_viewer_data_for_id(
     }
 
     let geometry_path = config::config_dir().join(format!("{app_id}.json"));
-    if let Err(err) = fs::remove_file(&geometry_path) {
-        if err.kind() != std::io::ErrorKind::NotFound {
-            log::warn!(
-                "Failed to remove geometry file {}: {err}",
-                geometry_path.display()
-            );
-        }
+    if let Err(err) = fs::remove_file(&geometry_path)
+        && err.kind() != std::io::ErrorKind::NotFound
+    {
+        log::warn!(
+            "Failed to remove geometry file {}: {err}",
+            geometry_path.display()
+        );
     }
     let data_dir = config::data_dir().join(app_id);
-    if let Err(err) = fs::remove_dir_all(&data_dir) {
-        if err.kind() != std::io::ErrorKind::NotFound {
-            log::warn!("Failed to remove viewer data {}: {err}", data_dir.display());
-        }
+    if let Err(err) = fs::remove_dir_all(&data_dir)
+        && err.kind() != std::io::ErrorKind::NotFound
+    {
+        log::warn!("Failed to remove viewer data {}: {err}", data_dir.display());
     }
     let cache_dir = config::cache_dir().join(app_id);
-    if let Err(err) = fs::remove_dir_all(&cache_dir) {
-        if err.kind() != std::io::ErrorKind::NotFound {
-            log::warn!(
-                "Failed to remove viewer cache {}: {err}",
-                cache_dir.display()
-            );
-        }
+    if let Err(err) = fs::remove_dir_all(&cache_dir)
+        && err.kind() != std::io::ErrorKind::NotFound
+    {
+        log::warn!(
+            "Failed to remove viewer cache {}: {err}",
+            cache_dir.display()
+        );
     }
 }
 
@@ -142,9 +142,9 @@ pub(super) fn cleanup_unused_icon(icon: &str, collection: &webapps_core::models:
     if path.parent() != Some(desktop::webapp_icons_dir().as_path()) {
         return;
     }
-    if let Err(err) = fs::remove_file(path) {
-        if err.kind() != std::io::ErrorKind::NotFound {
-            log::warn!("Remove unused icon {}: {err}", path.display());
-        }
+    if let Err(err) = fs::remove_file(path)
+        && err.kind() != std::io::ErrorKind::NotFound
+    {
+        log::warn!("Remove unused icon {}: {err}", path.display());
     }
 }

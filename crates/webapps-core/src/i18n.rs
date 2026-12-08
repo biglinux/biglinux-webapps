@@ -1,4 +1,4 @@
-use gettextrs::{bindtextdomain, setlocale, textdomain, LocaleCategory};
+use gettextrs::{LocaleCategory, bindtextdomain, setlocale, textdomain};
 
 const GETTEXT_DOMAIN: &str = "biglinux-webapps";
 

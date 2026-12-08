@@ -28,7 +28,6 @@ pub fn templates() -> Vec<WebAppTemplate> {
             generic_name: "Instant Messaging".into(),
             keywords: svec!["telegram", "chat", "messaging", "channels"],
             features: svec!["notifications"],
-            url_schemes: svec!["tg"],
             ..Default::default()
         },
         WebAppTemplate {

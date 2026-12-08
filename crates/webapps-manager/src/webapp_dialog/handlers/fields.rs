@@ -11,7 +11,7 @@ use webapps_core::templates::default_registry;
 
 use crate::browser_dialog;
 
-use super::super::ui::{DialogWidgets, CATEGORIES};
+use super::super::ui::{CATEGORIES, DialogWidgets, browser_label};
 use super::super::validation;
 
 pub(crate) fn setup_url_handler(
@@ -41,15 +41,20 @@ pub(crate) fn setup_url_handler(
             webapp.app_url = text.clone();
             let requires_drm = default_registry().requires_drm(&webapp.template_id, &text);
             drm_required.set(requires_drm);
-            if requires_drm && webapp.browser_id().is_viewer() {
-                if let Some(browser_id) = preferred_external_browser(&browsers.borrow()) {
-                    webapp.browser = browser_id;
-                    webapp.app_mode = AppMode::Browser;
-                }
+            if requires_drm
+                && webapp.browser_id().is_viewer()
+                && let Some(browser_id) = preferred_external_browser(&browsers.borrow())
+            {
+                webapp.browser = browser_id;
+                webapp.app_mode = AppMode::Browser;
             }
         }
         let selected_browser = webapp_cell.borrow().browser.clone();
-        update_browser_row_subtitle(&browser_row, &browsers.borrow(), &selected_browser);
+        browser_row.set_subtitle(&browser_label(
+            &selected_browser,
+            &browsers.borrow(),
+            drm_required.get(),
+        ));
         super::super::ui::update_browser_icon(&browser_icon, &webapp_cell.borrow());
         profile_row.set_visible(!webapp_cell.borrow().browser_id().is_viewer());
 
@@ -133,11 +138,11 @@ pub(crate) fn setup_browser_handler(
                     &selection.browser_id,
                     selection.auto_hide_headerbar,
                 );
-                update_browser_row_subtitle(
-                    &browser_row,
-                    &browsers.borrow(),
+                browser_row.set_subtitle(&browser_label(
                     &selection.browser_id,
-                );
+                    &browsers.borrow(),
+                    !allow_viewer,
+                ));
                 super::super::ui::update_browser_icon(&browser_icon, &webapp_cell.borrow());
                 profile_row.set_visible(selection.browser_id != BrowserId::VIEWER);
                 // A save error may name the profile row the internal browser hides.
@@ -156,6 +161,7 @@ pub(crate) fn setup_browser_handler(
 
 pub(crate) fn setup_profile_handlers(widgets: &DialogWidgets, webapp_cell: Rc<RefCell<WebApp>>) {
     let profile_entry = widgets.profile_entry.downgrade();
+    let dialog_ref = widgets.dialog.downgrade();
     let expansion_webapp = webapp_cell.clone();
     widgets
         .profile_row
@@ -168,6 +174,13 @@ pub(crate) fn setup_profile_handlers(widgets: &DialogWidgets, webapp_cell: Rc<Re
                 }
             } else {
                 expansion_webapp.borrow_mut().app_profile = "Default".into();
+                // The default profile needs no name, so an error about it goes.
+                if let Some(profile_entry) = profile_entry.upgrade() {
+                    super::lifecycle::clear_row_error(&profile_entry);
+                }
+                if let Some(dialog) = dialog_ref.upgrade() {
+                    super::lifecycle::hide_save_error(&dialog);
+                }
             }
         });
 
@@ -207,23 +220,7 @@ fn apply_browser_selection(
     }
 }
 
-fn update_browser_row_subtitle(
-    browser_row: &adw::ActionRow,
-    browsers: &BrowserCollection,
-    id: &str,
-) {
-    let label = if id == BrowserId::VIEWER {
-        gettextrs::gettext("Internal Browser")
-    } else {
-        browsers
-            .get_by_id(id)
-            .map(|b| b.display_name().to_string())
-            .unwrap_or_else(|| id.to_string())
-    };
-    browser_row.set_subtitle(&label);
-}
-
-fn preferred_external_browser(browsers: &BrowserCollection) -> Option<String> {
+pub(crate) fn preferred_external_browser(browsers: &BrowserCollection) -> Option<String> {
     browsers
         .default_browser()
         .filter(|browser| browser.browser_id != BrowserId::VIEWER)

@@ -15,21 +15,21 @@ pub(super) fn install_shortcuts(
     add_btn: &gtk::Button,
     search_btn: &gtk::ToggleButton,
 ) {
-    desktop::install_action(
+    let add_action = desktop::install_action(
         window,
         "add-webapp",
         clone!(
             #[weak]
             add_btn,
-            // GTK emits clicked on an insensitive button too; Add stays off
-            // until a browser is detected.
-            move || {
-                if add_btn.is_sensitive() {
-                    add_btn.emit_clicked();
-                }
-            }
+            move || add_btn.emit_clicked()
         ),
     );
+    // Add stays off until browser detection finishes; the action follows it, so the
+    // empty list's Add button and Ctrl+N are off too.
+    add_btn
+        .bind_property("sensitive", &add_action, "enabled")
+        .sync_create()
+        .build();
     app.set_accels_for_action("win.add-webapp", &["<Ctrl>n"]);
 
     desktop::install_action(

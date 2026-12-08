@@ -1,4 +1,4 @@
-use super::repository::{try_load_webapps, write_collection, WebappsLock};
+use super::repository::{WebappsLock, try_load_webapps, write_collection};
 use anyhow::{Context, Result};
 use std::{
     collections::BTreeMap,

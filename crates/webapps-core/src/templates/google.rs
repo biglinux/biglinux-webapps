@@ -1,4 +1,4 @@
-use super::registry::{FileHandler, WebAppTemplate};
+use super::registry::WebAppTemplate;
 
 macro_rules! svec {
     ($($s:literal),* $(,)?) => {
@@ -17,13 +17,6 @@ pub fn templates() -> Vec<WebAppTemplate> {
             comment: "Create and edit documents online".into(),
             generic_name: "Word Processor".into(),
             keywords: svec!["google", "docs", "document", "text"],
-            mime_types: svec![
-                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-                "application/msword",
-                "application/rtf",
-                "text/plain"
-            ],
-            file_handler: FileHandler::Upload,
             profile: "google".into(),
             ..Default::default()
         },
@@ -36,12 +29,6 @@ pub fn templates() -> Vec<WebAppTemplate> {
             comment: "Create and edit spreadsheets online".into(),
             generic_name: "Spreadsheet".into(),
             keywords: svec!["google", "sheets", "spreadsheet", "csv", "excel"],
-            mime_types: svec![
-                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                "application/vnd.ms-excel",
-                "text/csv"
-            ],
-            file_handler: FileHandler::Upload,
             profile: "google".into(),
             ..Default::default()
         },
@@ -54,11 +41,6 @@ pub fn templates() -> Vec<WebAppTemplate> {
             comment: "Create and edit presentations online".into(),
             generic_name: "Presentation".into(),
             keywords: svec!["google", "slides", "presentation", "powerpoint"],
-            mime_types: svec![
-                "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-                "application/vnd.ms-powerpoint"
-            ],
-            file_handler: FileHandler::Upload,
             profile: "google".into(),
             ..Default::default()
         },
@@ -84,7 +66,6 @@ pub fn templates() -> Vec<WebAppTemplate> {
             generic_name: "Email Client".into(),
             keywords: svec!["gmail", "email", "mail", "google"],
             features: svec!["notifications"],
-            url_schemes: svec!["mailto"],
             profile: "google".into(),
             ..Default::default()
         },

@@ -9,7 +9,7 @@ use anyhow::Result;
 use std::path::PathBuf;
 use std::time::Duration;
 
-use crate::http_client::{http_get_bytes_capped, RequestHeaders};
+use crate::http_client::{RequestHeaders, http_get_bytes_capped};
 use webapps_core::config;
 
 /// Hard cap on a fetched HTML page. Real pages are well under this; the cap

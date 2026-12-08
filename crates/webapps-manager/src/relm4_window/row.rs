@@ -13,8 +13,8 @@ use relm4::gtk;
 use webapps_core::models::{AppMode, Browser, WebApp};
 
 use crate::platform::info_row::{InfoRow, InfoRowSpec};
-use crate::platform::tooltip;
 use crate::webapp_row::load_icon;
+use big_gtk_kit::tooltip;
 
 /// Init payload for [`WebAppRowFactory`].
 #[derive(Debug, Clone)]
@@ -165,8 +165,7 @@ fn finalize_button(image: gtk::Image, label: &str) -> gtk::Button {
     image.set_accessible_role(gtk::AccessibleRole::Presentation);
     let button = gtk::Button::builder().child(&image).build();
     button.set_valign(gtk::Align::Center);
-    tooltip::set(&button, label);
-    button.update_property(&[gtk::accessible::Property::Label(label)]);
+    tooltip::name_control(&button, label);
     button
 }
 

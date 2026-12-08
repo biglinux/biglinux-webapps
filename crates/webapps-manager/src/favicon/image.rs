@@ -21,7 +21,7 @@ pub(super) enum ImageFormat {
 
 impl ImageFormat {
     /// File extension to store the asset under. Matching the real container
-    /// matters because `desktop::persist_icon` derives the persisted icon's
+    /// matters because `desktop::icon_destination` derives the persisted icon's
     /// extension from the cached filename; a JPEG saved as `.png` would be
     /// copied to `Icon=/…/webapp-foo.png`, leaving a lie in the `.desktop`.
     pub(super) fn extension(self) -> &'static str {
@@ -432,9 +432,11 @@ mod tests {
 
         // Units are stripped; only the ratio matters.
         let square_px = br#"<svg width="48px" height="48px"/>"#;
-        assert!(measure(square_px, ImageFormat::Svg)
-            .unwrap()
-            .is_square_ish());
+        assert!(
+            measure(square_px, ImageFormat::Svg)
+                .unwrap()
+                .is_square_ish()
+        );
 
         // A wide SVG banner must fail the icon gate just like a wide PNG one.
         let wide = br#"<svg width="1200" height="630"/>"#;
@@ -442,9 +444,11 @@ mod tests {
 
         // No width/height: fall back to the viewBox.
         let via_view_box = br#"<svg viewBox="0 0 1200 400" fill="none"/>"#;
-        assert!(!measure(via_view_box, ImageFormat::Svg)
-            .unwrap()
-            .is_square_ish());
+        assert!(
+            !measure(via_view_box, ImageFormat::Svg)
+                .unwrap()
+                .is_square_ish()
+        );
 
         // Neither present: assume square rather than discarding the candidate.
         let bare = br#"<svg xmlns="http://www.w3.org/2000/svg"><path/></svg>"#;

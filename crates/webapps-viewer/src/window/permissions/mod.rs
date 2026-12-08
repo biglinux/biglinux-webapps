@@ -92,10 +92,10 @@ pub(super) fn load_permissions(path: &Path) -> std::io::Result<HashMap<String, b
 }
 
 pub(super) fn save_permissions(path: &Path, perms: &HashMap<String, bool>) {
-    if let Ok(bytes) = serde_json::to_vec_pretty(perms) {
-        if let Err(error) = webapps_core::storage::write_atomic(path, &bytes) {
-            log::warn!("Save permissions: {error}");
-        }
+    if let Ok(bytes) = serde_json::to_vec_pretty(perms)
+        && let Err(error) = webapps_core::storage::write_atomic(path, &bytes)
+    {
+        log::warn!("Save permissions: {error}");
     }
 }
 
@@ -131,29 +131,24 @@ pub(super) fn prompt_permission<F: FnOnce(Option<bool>) + 'static>(
 
     // Deny is the cancel and default response; Allow is the suggested one.
     let dialog = dialogs::confirm_dialog_with_cancel_id(
+        window,
         &title,
         &body,
         "deny",
         &gettext("Deny"),
         "allow",
         &gettext("Allow"),
-        false,
     );
     dialog.set_response_appearance("allow", adw::ResponseAppearance::Suggested);
     dialog.set_close_response("dismiss");
 
-    let on_result = std::cell::RefCell::new(Some(on_result));
-    dialog.connect_response(None, move |_dlg, response| {
-        if let Some(callback) = on_result.borrow_mut().take() {
-            callback(match response {
-                "allow" => Some(true),
-                "deny" => Some(false),
-                _ => None,
-            });
-        }
+    dialog.choose(move |response| {
+        on_result(match response.as_str() {
+            "allow" => Some(true),
+            "deny" => Some(false),
+            _ => None,
+        });
     });
-
-    dialog.present(Some(window));
 }
 
 #[cfg(test)]

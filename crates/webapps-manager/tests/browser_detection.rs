@@ -31,7 +31,9 @@ impl Installation {
             .map(|(name, _)| (*name, std::env::var_os(name)))
             .collect();
         for (name, value) in settings {
-            std::env::set_var(name, value);
+            // SAFETY: every test in this binary is #[serial], so no other test
+            // thread runs while the environment changes.
+            unsafe { std::env::set_var(name, value) };
         }
         fs::create_dir_all(root.path().join("bin")).unwrap();
         let fixture = Self { root, previous };
@@ -54,9 +56,12 @@ impl Installation {
 impl Drop for Installation {
     fn drop(&mut self) {
         for (name, value) in &self.previous {
-            match value {
-                Some(value) => std::env::set_var(name, value),
-                None => std::env::remove_var(name),
+            // SAFETY: as in `Installation::new`, the test is #[serial].
+            unsafe {
+                match value {
+                    Some(value) => std::env::set_var(name, value),
+                    None => std::env::remove_var(name),
+                }
             }
         }
     }
@@ -119,7 +124,8 @@ fn missing_command_recovers_exported_launcher() {
 fn empty_command_output_recovers_xdg_user_installation() {
     let fixture = Installation::new();
     fixture.command("flatpak", "exit 0");
-    std::env::remove_var("FLATPAK_USER_DIR");
+    // SAFETY: as in `Installation::new`, the test is #[serial].
+    unsafe { std::env::remove_var("FLATPAK_USER_DIR") };
     fixture.deploy("data/flatpak", "io.gitlab.librewolf-community");
     assert_eq!(flatpak_ids(), ["flatpak-librewolf"]);
 }
@@ -195,10 +201,10 @@ fn gtk_lists_flatpak_installations_and_preserves_saved_selection() {
         if let Some(row) = widget.downcast_ref::<libadwaita::ActionRow>() {
             titles.push(row.title().to_string());
         }
-        if let Some(button) = widget.downcast_ref::<gtk4::Button>() {
-            if button.label().as_deref() == Some("OK") {
-                ok = Some(button.clone());
-            }
+        if let Some(button) = widget.downcast_ref::<gtk4::Button>()
+            && button.label().as_deref() == Some("OK")
+        {
+            ok = Some(button.clone());
         }
         let mut child = widget.first_child();
         while let Some(widget) = child {

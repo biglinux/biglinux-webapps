@@ -1,4 +1,4 @@
-use super::registry::{FileHandler, WebAppTemplate};
+use super::registry::WebAppTemplate;
 
 pub fn templates() -> Vec<WebAppTemplate> {
     vec![
@@ -14,16 +14,6 @@ pub fn templates() -> Vec<WebAppTemplate> {
                 .into_iter()
                 .map(Into::into)
                 .collect(),
-            mime_types: vec![
-                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-                "application/msword",
-                "application/rtf",
-                "text/rtf",
-            ]
-            .into_iter()
-            .map(Into::into)
-            .collect(),
-            file_handler: FileHandler::Upload,
             profile: "office365".into(),
             ..Default::default()
         },
@@ -39,16 +29,6 @@ pub fn templates() -> Vec<WebAppTemplate> {
                 .into_iter()
                 .map(Into::into)
                 .collect(),
-            mime_types: vec![
-                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                "application/vnd.ms-excel",
-                "text/csv",
-                "application/csv",
-            ]
-            .into_iter()
-            .map(Into::into)
-            .collect(),
-            file_handler: FileHandler::Upload,
             profile: "office365".into(),
             ..Default::default()
         },
@@ -71,14 +51,6 @@ pub fn templates() -> Vec<WebAppTemplate> {
             .into_iter()
             .map(Into::into)
             .collect(),
-            mime_types: vec![
-                "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-                "application/vnd.ms-powerpoint",
-            ]
-            .into_iter()
-            .map(Into::into)
-            .collect(),
-            file_handler: FileHandler::Upload,
             profile: "office365".into(),
             ..Default::default()
         },

@@ -1,5 +1,8 @@
 //! Binary entrypoint for the WebApp Viewer: parses CLI args (URL, window
 //! title, profile) and launches the WebKit-based viewer window.
+//!
+//! - `platform`: GTK building blocks (actions, dialogs, info rows).
+//! - `window`: the viewer window, its WebView session and its actions.
 
 mod platform;
 mod window;
@@ -32,8 +35,10 @@ struct Cli {
     #[arg(long)]
     auto_hide_headerbar: bool,
 
-    /// Files to open via upload
-    files: Vec<String>,
+    /// Files that launchers written by older versions still pass (`%f`); the
+    /// manager rewrites those launchers, and the viewer ignores the files.
+    #[arg(hide = true)]
+    _files: Vec<String>,
 }
 
 fn main() -> glib::ExitCode {

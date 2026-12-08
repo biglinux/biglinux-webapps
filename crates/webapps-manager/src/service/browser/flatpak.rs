@@ -49,10 +49,11 @@ fn installation_roots() -> Vec<PathBuf> {
     let user = std::env::var_os("FLATPAK_USER_DIR")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
-            if config::is_flatpak() && std::env::var_os("HOST_XDG_DATA_HOME").is_none() {
-                if let Some(home) = dirs::home_dir() {
-                    return home.join(".local/share/flatpak");
-                }
+            if config::is_flatpak()
+                && std::env::var_os("HOST_XDG_DATA_HOME").is_none()
+                && let Some(home) = dirs::home_dir()
+            {
+                return home.join(".local/share/flatpak");
             }
             config::host_data_dir().join("flatpak")
         });

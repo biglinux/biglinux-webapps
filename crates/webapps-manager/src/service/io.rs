@@ -157,17 +157,14 @@ pub fn import_webapps(zip_path: &Path) -> Result<(usize, usize)> {
             new_app.app_icon = restored.to_string_lossy().into_owned();
             new_app.app_icon_url = new_app.app_icon.clone();
         }
-        if let Err(e) = create_webapp(&new_app) {
-            return Err(e).with_context(|| {
-                format!(
-                    "Import {} after {imported} successful entries",
-                    new_app.app_name
-                )
-            });
-        } else {
-            seen.insert(dedupe_key);
-            imported += 1;
-        }
+        create_webapp(&new_app).with_context(|| {
+            format!(
+                "Import {} after {imported} successful entries",
+                new_app.app_name
+            )
+        })?;
+        seen.insert(dedupe_key);
+        imported += 1;
     }
 
     Ok((imported, duplicates))
