@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-webapps 4.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/biglinux-webapps/issues\n"
-"POT-Creation-Date: 2026-12-08 00:01+0000\n"
+"POT-Creation-Date: 2026-12-07 23:51+0000\n"
 "PO-Revision-Date: 2026-10-03 09:25+0000\n"
 "Last-Translator: Codex (AI-assisted translation review)\n"
 "Language-Team: Chinese (Taiwan)\n"
@@ -142,6 +142,10 @@ msgstr "請輸入設定檔名稱"
 #: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs
 msgid "A profile name cannot be . or .. or contain /"
 msgstr "設定檔名稱不能是 . 或 ..，也不能包含 /"
+
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs
+msgid "Close this webapp before changing its address"
+msgstr "請先關閉此 WebApp，再變更其網址"
 
 #: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs
 msgid "Failed to save webapp"
@@ -707,7 +711,6 @@ msgid "Science"
 msgstr "科學"
 
 #, fuzzy
-#~| msgid "{count} WebApps removed"
 #~ msgid "{count} WebApp removed."
 #~ msgid_plural "{count} WebApps removed."
 #~ msgstr[0] "已移除 {count} 個 WebApps"

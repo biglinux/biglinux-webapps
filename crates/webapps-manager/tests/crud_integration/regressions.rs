@@ -440,6 +440,46 @@ fn url_edit_keeps_default_profile() {
     assert!(!profile(&saved.app_file).exists());
 }
 
+/// Guards: persisted data: a browser keeps writing to the path it opened, so a
+/// profile moved under it splits its cookies and sessions between two folders.
+#[test]
+#[serial]
+fn url_edit_waits_for_open_profile() {
+    let _sandbox = XdgSandbox::new();
+    let mut app = make_browser_app("Chat", "http://127.0.0.1:9/chat");
+    app.app_file.clear();
+    webapps_manager::service::create_webapp(&app).unwrap();
+    let saved = webapps_manager::service::load_webapps().webapps.remove(0);
+    let profile = config::profiles_dir()
+        .join("brave")
+        .join(saved.app_file.trim_end_matches(".desktop"));
+    fs::create_dir_all(&profile).unwrap();
+    let lock = profile.join("SingletonLock");
+    std::os::unix::fs::symlink("host-2", &lock).unwrap();
+    let cookies = fs::File::create(profile.join("Cookies")).unwrap();
+
+    let mut edited = saved.clone();
+    edited.app_url = "http://127.0.0.1:9/chat/v2".into();
+    let error = webapps_manager::service::update_webapp(&edited).unwrap_err();
+    assert!(
+        error.is::<webapps_manager::service::ProfileInUse>(),
+        "{error:#}"
+    );
+    assert!(lock.is_symlink());
+    assert_eq!(
+        webapps_manager::service::load_webapps()
+            .webapps
+            .remove(0)
+            .app_file,
+        saved.app_file
+    );
+
+    // A killed browser leaves its lock behind with nothing open under the profile.
+    drop(cookies);
+    webapps_manager::service::update_webapp(&edited).unwrap();
+    assert!(!profile.exists());
+}
+
 #[test]
 #[serial]
 fn export_survives_missing_icon() {

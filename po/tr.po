@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: biglinux-webapps\n"
 "Report-Msgid-Bugs-To: https://github.com/biglinux/biglinux-webapps/issues\n"
-"POT-Creation-Date: 2026-12-08 00:01+0000\n"
+"POT-Creation-Date: 2026-12-07 23:51+0000\n"
 "PO-Revision-Date: 2026-10-03 09:25+0000\n"
 "Last-Translator: Codex (AI-assisted translation review)\n"
 "Language-Team: tr\n"
@@ -198,6 +198,10 @@ msgstr "Bir profil adı girin"
 #: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs
 msgid "A profile name cannot be . or .. or contain /"
 msgstr "Profil adı . veya .. olamaz ve / içeremez"
+
+#: crates/webapps-manager/src/webapp_dialog/handlers/lifecycle.rs
+msgid "Close this webapp before changing its address"
+msgstr "Adresini değiştirmeden önce bu web uygulamasını kapatın"
 
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 445
@@ -924,7 +928,6 @@ msgstr "Bilim"
 # File: biglinux-webapps/biglinux-
 # webapps/usr/share/biglinux/webapps/webapps/ui/main_window.py, line: 443
 #, fuzzy
-#~| msgid "{count} WebApps removed"
 #~ msgid "{count} WebApp removed."
 #~ msgid_plural "{count} WebApps removed."
 #~ msgstr[0] "{count} web uygulaması kaldırıldı"

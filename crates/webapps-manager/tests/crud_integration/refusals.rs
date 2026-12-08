@@ -173,7 +173,7 @@ fn migration_skips_only_colliding_launcher() {
 
 #[test]
 #[serial]
-fn migration_moves_default_profile() {
+fn migration_moves_default_profile_once_closed() {
     let _sandbox = XdgSandbox::new();
     let mut app = make_browser_app("Chat", "http://127.0.0.1:9/app");
     app.app_file = "a-BigWebApp1.desktop".into();
@@ -181,7 +181,19 @@ fn migration_moves_default_profile() {
     let old_profile = config::profiles_dir().join("brave/a-BigWebApp1");
     fs::create_dir_all(&old_profile).unwrap();
     fs::write(old_profile.join("Cookies"), b"session").unwrap();
+    std::os::unix::fs::symlink("host-2", old_profile.join("SingletonLock")).unwrap();
+    let cookies = fs::File::open(old_profile.join("Cookies")).unwrap();
 
+    // With the browser open the migration waits for the next start.
+    assert_eq!(
+        webapps_manager::service::migrate_browser_desktop_filenames(),
+        0
+    );
+    assert_eq!(
+        webapps_manager::service::load_webapps().webapps[0].app_file,
+        "a-BigWebApp1.desktop"
+    );
+    drop(cookies);
     assert_eq!(
         webapps_manager::service::migrate_browser_desktop_filenames(),
         1

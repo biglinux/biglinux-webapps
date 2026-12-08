@@ -6,6 +6,8 @@ mod shell;
 
 use std::fs;
 
+use anyhow::Context as _;
+
 use webapps_core::config;
 use webapps_core::desktop;
 use webapps_core::models::{AppMode, WebApp, WebAppCollection};
@@ -161,7 +163,8 @@ fn migrate_once(
             )?;
             if app.app_file != updated.app_file && !app.app_file.is_empty() {
                 transaction.remove(&config::applications_dir().join(&app.app_file))?;
-                super::crud::keep_default_profile(&mut transaction, app, &updated)?;
+                super::crud::keep_default_profile(&mut transaction, app, &updated)
+                    .with_context(|| format!("Keep the profile of {}", app.app_file))?;
             }
             if mode == Some(AppMode::App) {
                 migrate_viewer_storage(&updated, &snapshot, &mut transaction)?;
