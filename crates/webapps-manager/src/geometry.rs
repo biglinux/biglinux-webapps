@@ -37,6 +37,8 @@ pub fn load_geometry<W: IsA<gtk::Window>>(
 }
 
 /// Save the current geometry. Skips while the window is in fullscreen.
+// legacy: migrate to big_app_kit::window_size::keep_window_size; webapps does not depend on
+// big-app-kit yet.
 pub fn save_geometry<W: IsA<gtk::Window>>(window: &W, path: &Path) {
     let window = window.upcast_ref::<gtk::Window>();
     if window.is_fullscreen() {

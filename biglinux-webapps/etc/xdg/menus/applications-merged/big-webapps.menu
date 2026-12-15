@@ -9,9 +9,8 @@
         <Name>Webapps</Name>
         <Directory>big-webapps.directory</Directory>
         <Include>
-            <And>
-                <Category>Webapps</Category>
-            </And>
+            <Category>Webapps</Category>
+            <Category>X-Webapps</Category>
         </Include>
     </Menu>
 

@@ -22,6 +22,8 @@ pub(super) fn load_geometry(window: &adw::ApplicationWindow, config_path: &Path)
 }
 
 /// Save the window geometry. Skips while in fullscreen.
+// legacy: migrate to big_app_kit::window_size::keep_window_size; webapps does not depend on
+// big-app-kit yet.
 pub(super) fn save_geometry(window: &adw::ApplicationWindow, config_path: &Path) {
     if window.is_fullscreen() {
         return;

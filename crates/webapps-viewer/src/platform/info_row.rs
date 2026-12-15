@@ -19,7 +19,10 @@ impl InfoRowSpec {
 impl InfoRow {
     pub fn new(spec: InfoRowSpec) -> Self {
         Self {
-            row: adw::ActionRow::builder().title(spec.title).build(),
+            row: adw::ActionRow::builder()
+                .title(spec.title)
+                .use_markup(false)
+                .build(),
         }
     }
 

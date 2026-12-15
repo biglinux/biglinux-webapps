@@ -1,3 +1,5 @@
+// legacy: migrate to big_os_kit::subprocess::BigSubprocessSpec, which bounds the time and the
+// output; webapps-core does not depend on big-os-kit yet.
 use std::ffi::{OsStr, OsString};
 use std::io;
 use std::process::{Command, Output, Stdio};

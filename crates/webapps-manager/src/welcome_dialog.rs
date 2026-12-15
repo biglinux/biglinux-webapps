@@ -91,6 +91,7 @@ fn build_dialog() -> adw::AlertDialog {
 /// A single benefit line: symbolic icon + title + explanation.
 fn benefit_row(icon_name: &str, title: &str, subtitle: &str) -> adw::ActionRow {
     let row = adw::ActionRow::builder()
+        .use_markup(false)
         .title(title)
         .subtitle(subtitle)
         .build();
