@@ -387,6 +387,36 @@ fn migration_avoids_orphan_path_registered_as_profile() {
 
 #[test]
 #[serial]
+fn migration_replaces_a_dangling_destination_symlink() {
+    let _sandbox = XdgSandbox::new();
+    // exists() follows symlinks; a dangling one at the destination must be
+    // moved aside instead of making the rename fail.
+    let mut app = make_browser_app("Chat", "http://127.0.0.1:9/app");
+    app.app_profile = "Browser".into();
+    app.app_file = "brave-127.0.0.1__app-Default.desktop".into();
+    write_registry(&[app]);
+    let browser_dir = config::profiles_dir().join("brave");
+    let source = browser_dir.join("brave-127.0.0.1__app-Default");
+    let destination = browser_dir.join("brave-127.0.0.1__app-Browser");
+    fs::create_dir_all(&source).unwrap();
+    fs::write(source.join("Cookies"), b"session").unwrap();
+    std::os::unix::fs::symlink("missing-target", &destination).unwrap();
+
+    assert_eq!(
+        webapps_manager::service::migrate_browser_desktop_filenames(),
+        1
+    );
+    assert_eq!(fs::read(destination.join("Cookies")).unwrap(), b"session");
+    assert!(
+        fs::symlink_metadata(browser_dir.join("brave-127.0.0.1__app-Browser.orphan"))
+            .unwrap()
+            .file_type()
+            .is_symlink()
+    );
+}
+
+#[test]
+#[serial]
 fn migration_renames_webapps_sharing_a_custom_profile() {
     let _sandbox = XdgSandbox::new();
     // Shared custom profiles never move, so they must not block the rename.

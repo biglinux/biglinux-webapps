@@ -5,7 +5,7 @@ use super::{
 };
 use anyhow::{Context, Result, bail};
 use std::{
-    fs,
+    fs, io,
     path::{Path, PathBuf},
 };
 use webapps_core::{
@@ -187,7 +187,8 @@ pub(in crate::service) fn keep_default_profile(
     let stem = |webapp: &WebApp| webapp.app_file.trim_end_matches(".desktop").to_string();
     let profile = browser_dir.join(stem(previous));
     let destination = browser_dir.join(stem(app));
-    if profile_open(&profile) || (destination.exists() && profile_open(&destination)) {
+    let destination_exists = destination.symlink_metadata().is_ok();
+    if profile_open(&profile) || (destination_exists && profile_open(&destination)) {
         return Err(ProfileInUse.into());
     }
     if profile_rename_conflict(&transaction.collection.webapps, previous, app) {
@@ -195,8 +196,8 @@ pub(in crate::service) fn keep_default_profile(
     }
     // Without a source there is nothing to move: leaving the destination alone
     // keeps the launcher usable, while moving it aside would empty it.
-    if destination.exists() && profile.exists() {
-        let orphan = unused_orphan_path(&destination, &transaction.collection.webapps);
+    if destination_exists && profile.exists() {
+        let orphan = unused_orphan_path(&destination, &transaction.collection.webapps)?;
         transaction.rename_unclaimed(&destination, &orphan)?;
         log::warn!(
             "Moved unowned profile {} to {}",
@@ -249,8 +250,9 @@ pub(in crate::service) fn profile_rename_conflict(
 /// A sibling of `destination` free for the unowned profile, so nothing is
 /// overwritten. A dangling symlink counts as occupied (renaming onto it
 /// fails), and so does a registered profile path, whose directory may only
-/// appear on its first launch.
-fn unused_orphan_path(destination: &Path, webapps: &[WebApp]) -> PathBuf {
+/// appear on its first launch. Only a missing candidate is free: other lookup
+/// errors are propagated instead of being mistaken for an empty path.
+fn unused_orphan_path(destination: &Path, webapps: &[WebApp]) -> io::Result<PathBuf> {
     let parent = destination.parent().unwrap_or_else(|| Path::new(""));
     let name = destination
         .file_name()
@@ -267,8 +269,13 @@ fn unused_orphan_path(destination: &Path, webapps: &[WebApp]) -> PathBuf {
         let registered = webapps
             .iter()
             .any(|webapp| profile_dir(webapp) == candidate);
-        if candidate.symlink_metadata().is_err() && !registered {
-            return candidate;
+        let occupied = match candidate.symlink_metadata() {
+            Ok(_) => true,
+            Err(error) if error.kind() == io::ErrorKind::NotFound => registered,
+            Err(error) => return Err(error),
+        };
+        if !occupied {
+            return Ok(candidate);
         }
         index += 1;
     }

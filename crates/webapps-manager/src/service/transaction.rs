@@ -55,7 +55,9 @@ impl RegistryTransaction {
     }
 
     pub fn rename_unclaimed(&mut self, original: &Path, destination: &Path) -> Result<()> {
-        if !original.exists() || destination.exists() {
+        // symlink_metadata: a dangling symlink counts as present on both
+        // sides, so it is replaced (or kept) instead of failing the rename.
+        if original.symlink_metadata().is_err() || destination.symlink_metadata().is_ok() {
             return Ok(());
         }
         if let Some(parent) = destination.parent() {
