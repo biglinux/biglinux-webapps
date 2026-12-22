@@ -10,7 +10,7 @@ use std::{
 };
 use webapps_core::{
     desktop,
-    models::{AppMode, WebApp},
+    models::{AppMode, ProfileKind, WebApp},
 };
 
 /// # Errors
@@ -190,7 +190,15 @@ pub(in crate::service) fn keep_default_profile(
     if profile_open(&profile) || (destination.exists() && profile_open(&destination)) {
         return Err(ProfileInUse.into());
     }
-    if destination.exists() {
+    if profile_owned_elsewhere(&transaction.collection.webapps, previous, app) {
+        bail!(
+            "the browser profile {} belongs to another webapp",
+            destination.display()
+        );
+    }
+    // Without a source there is nothing to move: leaving the destination alone
+    // keeps the launcher usable, while moving it aside would empty it.
+    if destination.exists() && profile.exists() {
         let orphan = unused_orphan_path(&destination);
         transaction.rename_unclaimed(&destination, &orphan)?;
         log::warn!(
@@ -202,8 +210,35 @@ pub(in crate::service) fn keep_default_profile(
     transaction.rename_unclaimed(&profile, &destination)
 }
 
+/// Directory holding `webapp`'s browser data. Mirrors `big-webapps-exec`'s
+/// `profile_key`: sentinel profiles are keyed by the launcher stem, custom
+/// ones by their shared name.
+pub(in crate::service) fn profile_dir(webapp: &WebApp) -> PathBuf {
+    let browser_dir = webapps_core::config::profiles_dir().join(webapp.browser_id().as_str());
+    match webapp.profile_kind() {
+        ProfileKind::Custom(name) => browser_dir.join(name),
+        ProfileKind::Default | ProfileKind::Browser => {
+            browser_dir.join(webapp.app_file.trim_end_matches(".desktop"))
+        }
+    }
+}
+
+/// Whether a webapp other than `previous` already keys its browser data under
+/// `app`'s profile directory, so treating it as unowned would break that
+/// webapp (or silently share the two profiles).
+pub(in crate::service) fn profile_owned_elsewhere(
+    webapps: &[WebApp],
+    previous: &WebApp,
+    app: &WebApp,
+) -> bool {
+    let destination = profile_dir(app);
+    webapps
+        .iter()
+        .any(|other| other.app_file != previous.app_file && profile_dir(other) == destination)
+}
+
 /// A sibling of `destination` free for the unowned profile, so nothing is
-/// overwritten.
+/// overwritten. A dangling symlink counts as occupied: renaming onto it fails.
 fn unused_orphan_path(destination: &Path) -> PathBuf {
     let parent = destination.parent().unwrap_or_else(|| Path::new(""));
     let name = destination
@@ -218,7 +253,7 @@ fn unused_orphan_path(destination: &Path) -> PathBuf {
             format!(".orphan-{index}")
         };
         let candidate = parent.join(format!("{name}{suffix}"));
-        if !candidate.exists() {
+        if candidate.symlink_metadata().is_err() {
             return candidate;
         }
         index += 1;

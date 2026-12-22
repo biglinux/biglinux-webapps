@@ -146,7 +146,12 @@ fn migrate_once(
                     .webapps
                     .iter()
                     .any(|other| other.app_file == updated.app_file)
-                    || config::applications_dir().join(&updated.app_file).exists())
+                    || config::applications_dir().join(&updated.app_file).exists()
+                    || super::crud::profile_owned_elsewhere(
+                        &transaction.collection.webapps,
+                        app,
+                        &updated,
+                    ))
             {
                 log::warn!(
                     "Keeping {} as is: {} is already taken",

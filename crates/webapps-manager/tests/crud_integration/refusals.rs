@@ -236,6 +236,98 @@ fn migration_moves_profile_around_an_unowned_destination() {
 
 #[test]
 #[serial]
+fn migration_keeps_destination_when_source_profile_is_absent() {
+    let _sandbox = XdgSandbox::new();
+    // Nothing to move: the destination must not be pushed aside.
+    let mut app = make_browser_app("Chat", "http://127.0.0.1:9/app");
+    app.app_profile = "Browser".into();
+    app.app_file = "brave-127.0.0.1__app-Default.desktop".into();
+    write_registry(&[app]);
+    let browser_dir = config::profiles_dir().join("brave");
+    let destination = browser_dir.join("brave-127.0.0.1__app-Browser");
+    fs::create_dir_all(&destination).unwrap();
+    fs::write(destination.join("stale"), b"orphan").unwrap();
+
+    webapps_manager::service::migrate_browser_desktop_filenames();
+    assert_eq!(fs::read(destination.join("stale")).unwrap(), b"orphan");
+    let orphans = fs::read_dir(&browser_dir)
+        .unwrap()
+        .flatten()
+        .filter(|entry| entry.file_name().to_string_lossy().contains(".orphan"))
+        .count();
+    assert_eq!(orphans, 0);
+}
+
+#[test]
+#[serial]
+fn migration_skips_profile_owned_by_another_webapp() {
+    let _sandbox = XdgSandbox::new();
+    // A custom profile name can equal another launcher's stem; moving it
+    // aside would break the webapp that owns it.
+    let mut chat = make_browser_app("Chat", "http://127.0.0.1:9/app");
+    chat.app_profile = "Browser".into();
+    chat.app_file = "brave-127.0.0.1__app-Default.desktop".into();
+    let mut owner = make_browser_app("Owner", "http://127.0.0.1:9/owner");
+    owner.app_profile = "brave-127.0.0.1__app-Browser".into();
+    owner.app_file = "owner-launcher.desktop".into();
+    write_registry(&[chat, owner]);
+    let browser_dir = config::profiles_dir().join("brave");
+    fs::create_dir_all(browser_dir.join("brave-127.0.0.1__app-Default")).unwrap();
+    fs::create_dir_all(browser_dir.join("brave-127.0.0.1__app-Browser")).unwrap();
+    fs::write(
+        browser_dir.join("brave-127.0.0.1__app-Browser/Cookies"),
+        b"owner",
+    )
+    .unwrap();
+
+    webapps_manager::service::migrate_browser_desktop_filenames();
+    let webapps = webapps_manager::service::load_webapps().webapps;
+    let chat = webapps.iter().find(|app| app.app_name == "Chat").unwrap();
+    assert_eq!(chat.app_file, "brave-127.0.0.1__app-Default.desktop");
+    assert_eq!(
+        fs::read(browser_dir.join("brave-127.0.0.1__app-Browser/Cookies")).unwrap(),
+        b"owner"
+    );
+}
+
+#[test]
+#[serial]
+fn migration_avoids_a_dangling_orphan_symlink() {
+    let _sandbox = XdgSandbox::new();
+    // exists() follows symlinks, so a dangling one must still count as taken.
+    let mut app = make_browser_app("Chat", "http://127.0.0.1:9/app");
+    app.app_profile = "Browser".into();
+    app.app_file = "brave-127.0.0.1__app-Default.desktop".into();
+    write_registry(&[app]);
+    let browser_dir = config::profiles_dir().join("brave");
+    let source = browser_dir.join("brave-127.0.0.1__app-Default");
+    let destination = browser_dir.join("brave-127.0.0.1__app-Browser");
+    fs::create_dir_all(&source).unwrap();
+    fs::write(source.join("Cookies"), b"session").unwrap();
+    fs::create_dir_all(&destination).unwrap();
+    fs::write(destination.join("stale"), b"orphan").unwrap();
+    let dangling = browser_dir.join("brave-127.0.0.1__app-Browser.orphan");
+    std::os::unix::fs::symlink("missing-target", &dangling).unwrap();
+
+    assert_eq!(
+        webapps_manager::service::migrate_browser_desktop_filenames(),
+        1
+    );
+    assert!(
+        fs::symlink_metadata(&dangling)
+            .unwrap()
+            .file_type()
+            .is_symlink()
+    );
+    assert_eq!(fs::read(destination.join("Cookies")).unwrap(), b"session");
+    assert_eq!(
+        fs::read(browser_dir.join("brave-127.0.0.1__app-Browser.orphan-1/stale")).unwrap(),
+        b"orphan"
+    );
+}
+
+#[test]
+#[serial]
 fn migration_moves_default_profile_once_closed() {
     let _sandbox = XdgSandbox::new();
     let mut app = make_browser_app("Chat", "http://127.0.0.1:9/app");
