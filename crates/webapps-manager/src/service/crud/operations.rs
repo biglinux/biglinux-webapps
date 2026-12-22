@@ -197,6 +197,16 @@ pub(in crate::service) fn keep_default_profile(
     // Without a source there is nothing to move: leaving the destination alone
     // keeps the launcher usable, while moving it aside would empty it.
     if destination_exists && profile.exists() {
+        // A source that resolves to the destination (a symlinked profile) must
+        // not archive it: the source would dangle and the final rename would
+        // leave a self-referential link with the session stranded in .orphan.
+        let resolves_to_same = fs::canonicalize(&profile)
+            .ok()
+            .zip(fs::canonicalize(&destination).ok())
+            .is_some_and(|(source, destination)| source == destination);
+        if resolves_to_same {
+            return Ok(());
+        }
         let orphan = unused_orphan_path(&destination, &transaction.collection.webapps)?;
         transaction.rename_unclaimed(&destination, &orphan)?;
         log::warn!(
