@@ -190,16 +190,13 @@ pub(in crate::service) fn keep_default_profile(
     if profile_open(&profile) || (destination.exists() && profile_open(&destination)) {
         return Err(ProfileInUse.into());
     }
-    if profile_owned_elsewhere(&transaction.collection.webapps, previous, app) {
-        bail!(
-            "the browser profile {} belongs to another webapp",
-            destination.display()
-        );
+    if profile_rename_conflict(&transaction.collection.webapps, previous, app) {
+        bail!("the browser profile belongs to another webapp");
     }
     // Without a source there is nothing to move: leaving the destination alone
     // keeps the launcher usable, while moving it aside would empty it.
     if destination.exists() && profile.exists() {
-        let orphan = unused_orphan_path(&destination);
+        let orphan = unused_orphan_path(&destination, &transaction.collection.webapps);
         transaction.rename_unclaimed(&destination, &orphan)?;
         log::warn!(
             "Moved unowned profile {} to {}",
@@ -223,23 +220,37 @@ pub(in crate::service) fn profile_dir(webapp: &WebApp) -> PathBuf {
     }
 }
 
-/// Whether a webapp other than `previous` already keys its browser data under
-/// `app`'s profile directory, so treating it as unowned would break that
-/// webapp (or silently share the two profiles).
-pub(in crate::service) fn profile_owned_elsewhere(
+/// Whether `path` is another webapp's browser data directory. Shared custom
+/// profiles mean a path can have several owners; `previous` is excluded
+/// because its own directory is the source of the rename.
+fn profile_owned_elsewhere(webapps: &[WebApp], previous: &WebApp, path: &Path) -> bool {
+    webapps
+        .iter()
+        .any(|other| other.app_file != previous.app_file && profile_dir(other) == path)
+}
+
+/// Whether renaming `previous`'s launcher to `app` would move a profile that
+/// another webapp keys its data under, as source or destination. Only
+/// launcher-keyed profiles move, so shared custom profiles never conflict.
+pub(in crate::service) fn profile_rename_conflict(
     webapps: &[WebApp],
     previous: &WebApp,
     app: &WebApp,
 ) -> bool {
+    if !shares_default_profile(previous, app) {
+        return false;
+    }
+    let source = profile_dir(previous);
     let destination = profile_dir(app);
-    webapps
-        .iter()
-        .any(|other| other.app_file != previous.app_file && profile_dir(other) == destination)
+    profile_owned_elsewhere(webapps, previous, &destination)
+        || (source.exists() && profile_owned_elsewhere(webapps, previous, &source))
 }
 
 /// A sibling of `destination` free for the unowned profile, so nothing is
-/// overwritten. A dangling symlink counts as occupied: renaming onto it fails.
-fn unused_orphan_path(destination: &Path) -> PathBuf {
+/// overwritten. A dangling symlink counts as occupied (renaming onto it
+/// fails), and so does a registered profile path, whose directory may only
+/// appear on its first launch.
+fn unused_orphan_path(destination: &Path, webapps: &[WebApp]) -> PathBuf {
     let parent = destination.parent().unwrap_or_else(|| Path::new(""));
     let name = destination
         .file_name()
@@ -253,7 +264,10 @@ fn unused_orphan_path(destination: &Path) -> PathBuf {
             format!(".orphan-{index}")
         };
         let candidate = parent.join(format!("{name}{suffix}"));
-        if candidate.symlink_metadata().is_err() {
+        let registered = webapps
+            .iter()
+            .any(|webapp| profile_dir(webapp) == candidate);
+        if candidate.symlink_metadata().is_err() && !registered {
             return candidate;
         }
         index += 1;

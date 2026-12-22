@@ -328,6 +328,94 @@ fn migration_avoids_a_dangling_orphan_symlink() {
 
 #[test]
 #[serial]
+fn migration_skips_profile_shared_as_source() {
+    let _sandbox = XdgSandbox::new();
+    // Another webapp can own the source stem as its custom profile; moving it
+    // would take that webapp's session away.
+    let mut chat = make_browser_app("Chat", "http://127.0.0.1:9/app");
+    chat.app_profile = "Browser".into();
+    chat.app_file = "brave-127.0.0.1__app-Default.desktop".into();
+    let mut owner = make_browser_app("Owner", "http://127.0.0.1:9/owner");
+    owner.app_profile = "brave-127.0.0.1__app-Default".into();
+    owner.app_file = "owner-launcher.desktop".into();
+    write_registry(&[chat, owner]);
+    let browser_dir = config::profiles_dir().join("brave");
+    let source = browser_dir.join("brave-127.0.0.1__app-Default");
+    fs::create_dir_all(&source).unwrap();
+    fs::write(source.join("Cookies"), b"shared").unwrap();
+
+    webapps_manager::service::migrate_browser_desktop_filenames();
+    let webapps = webapps_manager::service::load_webapps().webapps;
+    let chat = webapps.iter().find(|app| app.app_name == "Chat").unwrap();
+    assert_eq!(chat.app_file, "brave-127.0.0.1__app-Default.desktop");
+    assert_eq!(fs::read(source.join("Cookies")).unwrap(), b"shared");
+}
+
+#[test]
+#[serial]
+fn migration_avoids_orphan_path_registered_as_profile() {
+    let _sandbox = XdgSandbox::new();
+    // A registered custom profile owns its path even before the directory
+    // exists; archiving into it would hand our data to that webapp.
+    let mut chat = make_browser_app("Chat", "http://127.0.0.1:9/app");
+    chat.app_profile = "Browser".into();
+    chat.app_file = "brave-127.0.0.1__app-Default.desktop".into();
+    let mut owner = make_browser_app("Owner", "http://127.0.0.1:9/owner");
+    owner.app_profile = "brave-127.0.0.1__app-Browser.orphan".into();
+    owner.app_file = "owner-launcher.desktop".into();
+    write_registry(&[chat, owner]);
+    let browser_dir = config::profiles_dir().join("brave");
+    let source = browser_dir.join("brave-127.0.0.1__app-Default");
+    let destination = browser_dir.join("brave-127.0.0.1__app-Browser");
+    fs::create_dir_all(&source).unwrap();
+    fs::write(source.join("Cookies"), b"session").unwrap();
+    fs::create_dir_all(&destination).unwrap();
+    fs::write(destination.join("stale"), b"orphan").unwrap();
+
+    webapps_manager::service::migrate_browser_desktop_filenames();
+    assert_eq!(fs::read(destination.join("Cookies")).unwrap(), b"session");
+    assert!(
+        !browser_dir
+            .join("brave-127.0.0.1__app-Browser.orphan")
+            .exists()
+    );
+    assert_eq!(
+        fs::read(browser_dir.join("brave-127.0.0.1__app-Browser.orphan-1/stale")).unwrap(),
+        b"orphan"
+    );
+}
+
+#[test]
+#[serial]
+fn migration_renames_webapps_sharing_a_custom_profile() {
+    let _sandbox = XdgSandbox::new();
+    // Shared custom profiles never move, so they must not block the rename.
+    let mut first = make_browser_app("First", "http://127.0.0.1:9/a");
+    first.app_profile = "Work".into();
+    first.app_file = "first-old.desktop".into();
+    let mut second = make_browser_app("Second", "http://127.0.0.1:9/b");
+    second.app_profile = "Work".into();
+    second.app_file = "second-old.desktop".into();
+    write_registry(&[first, second]);
+
+    assert_eq!(
+        webapps_manager::service::migrate_browser_desktop_filenames(),
+        2
+    );
+    let webapps = webapps_manager::service::load_webapps().webapps;
+    let files: Vec<&str> = webapps.iter().map(|app| app.app_file.as_str()).collect();
+    assert!(
+        files.contains(&"brave-127.0.0.1__a-Work.desktop"),
+        "{files:?}"
+    );
+    assert!(
+        files.contains(&"brave-127.0.0.1__b-Work.desktop"),
+        "{files:?}"
+    );
+}
+
+#[test]
+#[serial]
 fn migration_moves_default_profile_once_closed() {
     let _sandbox = XdgSandbox::new();
     let mut app = make_browser_app("Chat", "http://127.0.0.1:9/app");

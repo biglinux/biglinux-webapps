@@ -10,7 +10,7 @@ pub(super) use cleanup::PROGRAM_ENTRIES;
 pub use operations::{
     ProfileInUse, create_webapp, delete_all_webapps, delete_webapp, update_webapp,
 };
-pub(super) use operations::{keep_default_profile, profile_owned_elsewhere};
+pub(super) use operations::{keep_default_profile, profile_rename_conflict};
 pub use profile_files::profile_shared;
 pub use validation::validate_custom_profile_name;
 

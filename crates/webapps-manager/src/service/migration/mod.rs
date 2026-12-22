@@ -147,7 +147,7 @@ fn migrate_once(
                     .iter()
                     .any(|other| other.app_file == updated.app_file)
                     || config::applications_dir().join(&updated.app_file).exists()
-                    || super::crud::profile_owned_elsewhere(
+                    || super::crud::profile_rename_conflict(
                         &transaction.collection.webapps,
                         app,
                         &updated,
