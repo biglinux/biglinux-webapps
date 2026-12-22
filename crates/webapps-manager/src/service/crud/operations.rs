@@ -4,10 +4,13 @@ use super::{
     validation::validate_webapp,
 };
 use anyhow::{Context, Result, bail};
-use std::{fs, path::Path};
+use std::{
+    fs, io,
+    path::{Path, PathBuf},
+};
 use webapps_core::{
     desktop,
-    models::{AppMode, WebApp},
+    models::{AppMode, ProfileKind, WebApp},
 };
 
 /// # Errors
@@ -168,27 +171,134 @@ impl std::error::Error for ProfileInUse {}
 /// Default and Browser profiles live under the launcher's name (big-webapps-exec
 /// keys them by the `.desktop` stem), so a renamed launcher takes its profile
 /// along; a different browser cannot read it and starts fresh.
+///
+/// An unowned directory already sitting at the destination is moved aside
+/// (`.orphan`) instead of blocking the move: keeping both copies would leave
+/// the renamed launcher reading the stale one and the person logged out.
 pub(in crate::service) fn keep_default_profile(
     transaction: &mut RegistryTransaction,
     previous: &WebApp,
     app: &WebApp,
 ) -> Result<()> {
-    if app.app_mode != AppMode::Browser
-        || previous.app_mode != AppMode::Browser
-        || app.browser != previous.browser
-        || app.has_custom_profile()
-        || previous.has_custom_profile()
-    {
+    if !shares_default_profile(previous, app) {
         return Ok(());
     }
     let browser_dir = webapps_core::config::profiles_dir().join(app.browser_id().as_str());
     let stem = |webapp: &WebApp| webapp.app_file.trim_end_matches(".desktop").to_string();
     let profile = browser_dir.join(stem(previous));
     let destination = browser_dir.join(stem(app));
-    if !destination.exists() && profile_open(&profile) {
+    let destination_exists = destination.symlink_metadata().is_ok();
+    if profile_open(&profile) || (destination_exists && profile_open(&destination)) {
         return Err(ProfileInUse.into());
     }
+    if profile_rename_conflict(&transaction.collection.webapps, previous, app) {
+        bail!("the browser profile belongs to another webapp");
+    }
+    // Without a source there is nothing to move: leaving the destination alone
+    // keeps the launcher usable, while moving it aside would empty it.
+    if destination_exists && profile.exists() {
+        // A source that resolves to the destination (a symlinked profile) must
+        // not archive it: the source would dangle and the final rename would
+        // leave a self-referential link with the session stranded in .orphan.
+        let resolves_to_same = fs::canonicalize(&profile)
+            .ok()
+            .zip(fs::canonicalize(&destination).ok())
+            .is_some_and(|(source, destination)| source == destination);
+        if resolves_to_same {
+            return Ok(());
+        }
+        let orphan = unused_orphan_path(&destination, &transaction.collection.webapps)?;
+        transaction.rename_unclaimed(&destination, &orphan)?;
+        log::warn!(
+            "Moved unowned profile {} to {}",
+            destination.display(),
+            orphan.display()
+        );
+    }
     transaction.rename_unclaimed(&profile, &destination)
+}
+
+/// Directory holding `webapp`'s browser data. Mirrors `big-webapps-exec`'s
+/// `profile_key`: sentinel profiles are keyed by the launcher stem, custom
+/// ones by their shared name.
+pub(in crate::service) fn profile_dir(webapp: &WebApp) -> PathBuf {
+    let browser_dir = webapps_core::config::profiles_dir().join(webapp.browser_id().as_str());
+    match webapp.profile_kind() {
+        ProfileKind::Custom(name) => browser_dir.join(name),
+        ProfileKind::Default | ProfileKind::Browser => {
+            browser_dir.join(webapp.app_file.trim_end_matches(".desktop"))
+        }
+    }
+}
+
+/// Whether `path` is another webapp's browser data directory. Shared custom
+/// profiles mean a path can have several owners; `previous` is excluded
+/// because its own directory is the source of the rename.
+fn profile_owned_elsewhere(webapps: &[WebApp], previous: &WebApp, path: &Path) -> bool {
+    webapps
+        .iter()
+        .any(|other| other.app_file != previous.app_file && profile_dir(other) == path)
+}
+
+/// Whether renaming `previous`'s launcher to `app` would move a profile that
+/// another webapp keys its data under, as source or destination. Only
+/// launcher-keyed profiles move, so shared custom profiles never conflict.
+pub(in crate::service) fn profile_rename_conflict(
+    webapps: &[WebApp],
+    previous: &WebApp,
+    app: &WebApp,
+) -> bool {
+    if !shares_default_profile(previous, app) {
+        return false;
+    }
+    let source = profile_dir(previous);
+    let destination = profile_dir(app);
+    profile_owned_elsewhere(webapps, previous, &destination)
+        || (source.exists() && profile_owned_elsewhere(webapps, previous, &source))
+}
+
+/// A sibling of `destination` free for the unowned profile, so nothing is
+/// overwritten. A dangling symlink counts as occupied (renaming onto it
+/// fails), and so does a registered profile path, whose directory may only
+/// appear on its first launch. Only a missing candidate is free: other lookup
+/// errors are propagated instead of being mistaken for an empty path.
+fn unused_orphan_path(destination: &Path, webapps: &[WebApp]) -> io::Result<PathBuf> {
+    let parent = destination.parent().unwrap_or_else(|| Path::new(""));
+    let name = destination
+        .file_name()
+        .unwrap_or_default()
+        .to_string_lossy();
+    let mut index = 0;
+    loop {
+        let suffix = if index == 0 {
+            ".orphan".to_string()
+        } else {
+            format!(".orphan-{index}")
+        };
+        let candidate = parent.join(format!("{name}{suffix}"));
+        let registered = webapps
+            .iter()
+            .any(|webapp| profile_dir(webapp) == candidate);
+        let occupied = match candidate.symlink_metadata() {
+            Ok(_) => true,
+            Err(error) if error.kind() == io::ErrorKind::NotFound => registered,
+            Err(error) => return Err(error),
+        };
+        if !occupied {
+            return Ok(candidate);
+        }
+        index += 1;
+    }
+}
+
+/// Whether both launchers key their profile under the same browser directory,
+/// so renaming one to the other also renames its profile.
+fn shares_default_profile(previous: &WebApp, app: &WebApp) -> bool {
+    app.app_mode == AppMode::Browser
+        && previous.app_mode == AppMode::Browser
+        && app.browser == previous.browser
+        && !app.has_custom_profile()
+        && !previous.has_custom_profile()
 }
 
 /// A browser moved off its open profile keeps writing to the old path and splits the

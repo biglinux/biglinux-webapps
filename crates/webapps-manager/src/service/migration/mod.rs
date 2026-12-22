@@ -59,8 +59,12 @@ const ICON_PERSIST_MIGRATION_MARKER: &str = ".desktop-icon-persisted-v1";
 /// to the host browser's taskbar group. v2 additionally pre-follows redirects
 /// (Spotify → `/intl-pt/` on pt-BR locale) so the prediction matches the
 /// post-redirect app_id Brave actually emits. This marker records that the
-/// one-shot rename to the canonical scheme has run.
-const BROWSER_FILENAME_MIGRATION_MARKER: &str = ".desktop-filename-chromium-v3";
+/// one-shot rename to the canonical scheme has run. v4 reruns it for entries
+/// launched with `--profile-directory=Browser`: their basename still carried
+/// the `Default` suffix, so the running window's app_id matched no entry and
+/// Plasma grouped every webapp under one generic Wayland icon. The rename
+/// carries the launcher-keyed profile directory along, so sessions survive.
+const BROWSER_FILENAME_MIGRATION_MARKER: &str = ".desktop-filename-chromium-v4";
 
 pub fn migrate_legacy_desktops() -> usize {
     let json_path = webapps_json_path();
@@ -142,7 +146,12 @@ fn migrate_once(
                     .webapps
                     .iter()
                     .any(|other| other.app_file == updated.app_file)
-                    || config::applications_dir().join(&updated.app_file).exists())
+                    || config::applications_dir().join(&updated.app_file).exists()
+                    || super::crud::profile_rename_conflict(
+                        &transaction.collection.webapps,
+                        app,
+                        &updated,
+                    ))
             {
                 log::warn!(
                     "Keeping {} as is: {} is already taken",

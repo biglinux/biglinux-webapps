@@ -1,0 +1,17 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Version=1.0
+Terminal=false
+Type=Application
+Name=WhatsApp
+Exec=big-webapps-exec filename="brave-web.whatsapp.com__-Browser.desktop" brave --class="brave-web.whatsapp.com__-Browser" --profile-directory=Browser --app="https://web.whatsapp.com"
+Icon=webapp-whatsapp
+StartupWMClass=brave-web.whatsapp.com__-Browser
+Categories=Webapps;
+StartupNotify=false
+
+Actions=SoftwareRender;
+
+[Desktop Action SoftwareRender]
+Name=Software Render
+Exec=SoftwareRender big-webapps-exec filename="brave-web.whatsapp.com__-Browser.desktop" brave --class="brave-web.whatsapp.com__-Browser" --profile-directory=Browser --app="https://web.whatsapp.com"
