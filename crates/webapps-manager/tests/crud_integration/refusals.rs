@@ -196,6 +196,46 @@ fn migration_matches_the_profile_suffix_chromium_reports() {
 
 #[test]
 #[serial]
+fn migration_moves_profile_around_an_unowned_destination() {
+    let _sandbox = XdgSandbox::new();
+    // A leftover profile at the destination must not strand the launcher's
+    // real profile: it is moved aside and the session follows the launcher.
+    let mut app = make_browser_app("Chat", "http://127.0.0.1:9/app");
+    app.app_profile = "Browser".into();
+    app.app_file = "brave-127.0.0.1__app-Default.desktop".into();
+    write_registry(&[app]);
+    let browser_dir = config::profiles_dir().join("brave");
+    let source = browser_dir.join("brave-127.0.0.1__app-Default");
+    let destination = browser_dir.join("brave-127.0.0.1__app-Browser");
+    fs::create_dir_all(&source).unwrap();
+    fs::write(source.join("Cookies"), b"session").unwrap();
+    fs::create_dir_all(&destination).unwrap();
+    fs::write(destination.join("stale"), b"orphan").unwrap();
+
+    assert_eq!(
+        webapps_manager::service::migrate_browser_desktop_filenames(),
+        1
+    );
+    let mut webapps = webapps_manager::service::load_webapps().webapps;
+    assert_eq!(
+        webapps.remove(0).app_file,
+        "brave-127.0.0.1__app-Browser.desktop"
+    );
+    assert_eq!(fs::read(destination.join("Cookies")).unwrap(), b"session");
+    let mut orphans: Vec<_> = fs::read_dir(&browser_dir)
+        .unwrap()
+        .flatten()
+        .filter(|entry| entry.file_name().to_string_lossy().contains(".orphan"))
+        .collect();
+    assert_eq!(orphans.len(), 1);
+    assert_eq!(
+        fs::read(orphans.remove(0).path().join("stale")).unwrap(),
+        b"orphan"
+    );
+}
+
+#[test]
+#[serial]
 fn migration_moves_default_profile_once_closed() {
     let _sandbox = XdgSandbox::new();
     let mut app = make_browser_app("Chat", "http://127.0.0.1:9/app");

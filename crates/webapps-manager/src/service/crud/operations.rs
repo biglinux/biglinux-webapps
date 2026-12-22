@@ -4,7 +4,10 @@ use super::{
     validation::validate_webapp,
 };
 use anyhow::{Context, Result, bail};
-use std::{fs, path::Path};
+use std::{
+    fs,
+    path::{Path, PathBuf},
+};
 use webapps_core::{
     desktop,
     models::{AppMode, WebApp},
@@ -168,27 +171,68 @@ impl std::error::Error for ProfileInUse {}
 /// Default and Browser profiles live under the launcher's name (big-webapps-exec
 /// keys them by the `.desktop` stem), so a renamed launcher takes its profile
 /// along; a different browser cannot read it and starts fresh.
+///
+/// An unowned directory already sitting at the destination is moved aside
+/// (`.orphan`) instead of blocking the move: keeping both copies would leave
+/// the renamed launcher reading the stale one and the person logged out.
 pub(in crate::service) fn keep_default_profile(
     transaction: &mut RegistryTransaction,
     previous: &WebApp,
     app: &WebApp,
 ) -> Result<()> {
-    if app.app_mode != AppMode::Browser
-        || previous.app_mode != AppMode::Browser
-        || app.browser != previous.browser
-        || app.has_custom_profile()
-        || previous.has_custom_profile()
-    {
+    if !shares_default_profile(previous, app) {
         return Ok(());
     }
     let browser_dir = webapps_core::config::profiles_dir().join(app.browser_id().as_str());
     let stem = |webapp: &WebApp| webapp.app_file.trim_end_matches(".desktop").to_string();
     let profile = browser_dir.join(stem(previous));
     let destination = browser_dir.join(stem(app));
-    if !destination.exists() && profile_open(&profile) {
+    if profile_open(&profile) || (destination.exists() && profile_open(&destination)) {
         return Err(ProfileInUse.into());
     }
+    if destination.exists() {
+        let orphan = unused_orphan_path(&destination);
+        transaction.rename_unclaimed(&destination, &orphan)?;
+        log::warn!(
+            "Moved unowned profile {} to {}",
+            destination.display(),
+            orphan.display()
+        );
+    }
     transaction.rename_unclaimed(&profile, &destination)
+}
+
+/// A sibling of `destination` free for the unowned profile, so nothing is
+/// overwritten.
+fn unused_orphan_path(destination: &Path) -> PathBuf {
+    let parent = destination.parent().unwrap_or_else(|| Path::new(""));
+    let name = destination
+        .file_name()
+        .unwrap_or_default()
+        .to_string_lossy();
+    let mut index = 0;
+    loop {
+        let suffix = if index == 0 {
+            ".orphan".to_string()
+        } else {
+            format!(".orphan-{index}")
+        };
+        let candidate = parent.join(format!("{name}{suffix}"));
+        if !candidate.exists() {
+            return candidate;
+        }
+        index += 1;
+    }
+}
+
+/// Whether both launchers key their profile under the same browser directory,
+/// so renaming one to the other also renames its profile.
+fn shares_default_profile(previous: &WebApp, app: &WebApp) -> bool {
+    app.app_mode == AppMode::Browser
+        && previous.app_mode == AppMode::Browser
+        && app.browser == previous.browser
+        && !app.has_custom_profile()
+        && !previous.has_custom_profile()
 }
 
 /// A browser moved off its open profile keeps writing to the old path and splits the
