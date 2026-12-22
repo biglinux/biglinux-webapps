@@ -127,3 +127,62 @@ fn parsed_host_and_path(url: &str) -> (String, String) {
         None => (stripped.to_string(), String::new()),
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A shipped skel launcher must carry the app_id Chromium will report in
+    /// its basename, `StartupWMClass` and `--class`; Plasma matches the running
+    /// window against the basename first and falls back to the generic Wayland
+    /// icon when nothing matches.
+    #[test]
+    fn shipped_skel_webapps_match_chromium_app_id() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../biglinux-webapps/etc/skel/.local/share/applications");
+        let mut checked = 0;
+        for entry in std::fs::read_dir(&dir).expect("skel webapps dir").flatten() {
+            let path = entry.path();
+            if path.extension().and_then(|ext| ext.to_str()) != Some("desktop") {
+                continue;
+            }
+            let text = std::fs::read_to_string(&path).expect("read skel launcher");
+            let exec = text
+                .lines()
+                .find(|line| line.starts_with("Exec=") && line.contains("--app="))
+                .expect("Exec with --app");
+            let url = exec
+                .split("--app=\"")
+                .nth(1)
+                .and_then(|rest| rest.split('"').next())
+                .expect("app url");
+            let profile = exec
+                .split("--profile-directory=")
+                .nth(1)
+                .and_then(|rest| rest.split_whitespace().next())
+                .expect("profile")
+                .trim_matches('"');
+            let browser_id = exec
+                .split("filename=")
+                .nth(1)
+                .and_then(|rest| rest.split_whitespace().nth(1))
+                .expect("browser id")
+                .trim_matches('"');
+            let expected = chromium_browser_app_id(&chromium_short_name(browser_id), url, profile);
+            assert_eq!(
+                path.file_stem().and_then(|stem| stem.to_str()),
+                Some(expected.as_str()),
+                "{}",
+                path.display()
+            );
+            assert!(
+                text.lines()
+                    .any(|line| line.strip_prefix("StartupWMClass=") == Some(expected.as_str())),
+                "{}",
+                path.display()
+            );
+            checked += 1;
+        }
+        assert!(checked > 0, "no skel launcher checked");
+    }
+}

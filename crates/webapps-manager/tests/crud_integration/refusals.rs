@@ -173,6 +173,29 @@ fn migration_skips_only_colliding_launcher() {
 
 #[test]
 #[serial]
+fn migration_matches_the_profile_suffix_chromium_reports() {
+    let _sandbox = XdgSandbox::new();
+    // Chromium synthesizes the Wayland app_id from the profile directory it
+    // runs with, so a launcher named after the `Default` sentinel can never
+    // match a window launched with `--profile-directory=Browser`.
+    let mut app = make_browser_app("Chat", "http://127.0.0.1:9/app");
+    app.app_profile = "Browser".into();
+    app.app_file = "brave-127.0.0.1__app-Default.desktop".into();
+    write_registry(&[app]);
+
+    assert_eq!(
+        webapps_manager::service::migrate_browser_desktop_filenames(),
+        1
+    );
+    let mut webapps = webapps_manager::service::load_webapps().webapps;
+    assert_eq!(
+        webapps.remove(0).app_file,
+        "brave-127.0.0.1__app-Browser.desktop"
+    );
+}
+
+#[test]
+#[serial]
 fn migration_moves_default_profile_once_closed() {
     let _sandbox = XdgSandbox::new();
     let mut app = make_browser_app("Chat", "http://127.0.0.1:9/app");
