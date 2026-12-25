@@ -109,7 +109,10 @@ fn prepare_webapp(webapp: &WebApp, is_new: bool) -> Result<WebApp> {
         if unchanged_launch {
             return Ok(app);
         }
-        app.app_url = resolve_browser_url(&app.app_url);
+        match resolve_browser_url(&app.app_url) {
+            Ok(resolved) => app.app_url = resolved,
+            Err(error) => log::warn!("Keep {} as typed: {error:#}", app.app_url),
+        }
         app.app_file = desktop::canonical_browser_desktop_filename(&app);
     } else if is_new || app.app_file.is_empty() {
         app.app_file = desktop::viewer_desktop_filename(&app.app_url);

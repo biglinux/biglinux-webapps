@@ -4,9 +4,10 @@
 mod parse;
 mod shell;
 
-use std::fs;
+use std::collections::{BTreeSet, HashMap};
+use std::{fs, io, thread};
 
-use anyhow::Context as _;
+use anyhow::{Context as _, Result, anyhow};
 
 use webapps_core::config;
 use webapps_core::desktop;
@@ -14,7 +15,7 @@ use webapps_core::models::{AppMode, WebApp, WebAppCollection};
 
 use super::browser_url::resolve_browser_url;
 use super::transaction::RegistryTransaction;
-use super::{save_webapps, webapps_json_path};
+use super::{save_webapps, try_load_webapps, webapps_json_path};
 
 /// Marker indicating the viewer-mode `StartupWMClass` realignment migration ran.
 ///
@@ -59,8 +60,15 @@ const ICON_PERSIST_MIGRATION_MARKER: &str = ".desktop-icon-persisted-v1";
 /// to the host browser's taskbar group. v2 additionally pre-follows redirects
 /// (Spotify → `/intl-pt/` on pt-BR locale) so the prediction matches the
 /// post-redirect app_id Brave actually emits. This marker records that the
-/// one-shot rename to the canonical scheme has run.
+/// rename to the canonical scheme has run and every redirect lookup was answered.
 const BROWSER_FILENAME_MIGRATION_MARKER: &str = ".desktop-filename-chromium-v3";
+
+/// The addresses, one per line, whose redirect lookup got no answer. While it exists
+/// the filename migration looks up only these.
+const BROWSER_FILENAME_MIGRATION_PENDING: &str = ".desktop-filename-chromium-v3.pending";
+
+/// Bounds the threads and connections of a first run over a large registry.
+const PARALLEL_LOOKUPS: usize = 16;
 
 pub fn migrate_legacy_desktops() -> usize {
     let json_path = webapps_json_path();
@@ -90,34 +98,166 @@ pub fn regenerate_browser_mode_desktops() -> usize {
     regenerate_desktops_once(AppMode::Browser, BROWSER_WMCLASS_MIGRATION_MARKER)
 }
 
-/// One-shot rename of every Browser-mode `.desktop` so its basename matches
+/// Rename every Browser-mode `.desktop` so its basename matches
 /// the Wayland `app_id` Chromium synthesizes at launch; without this, GNOME
 /// Shell can't map the running window to the entry and falls back to the
-/// generic host-browser icon. Returns the number of entries actually renamed.
+/// generic host-browser icon. Returns the number of entries changed.
+///
+/// Waits on the network, so it runs apart from the work a start waits for. An
+/// address that gets no answer names its entry as saved and is looked up again on
+/// the next call.
 pub fn migrate_browser_desktop_filenames() -> usize {
-    migrate_once(
-        BROWSER_FILENAME_MIGRATION_MARKER,
-        Some(AppMode::Browser),
-        true,
-        false,
-    )
+    count_or_log(BROWSER_FILENAME_MIGRATION_MARKER, rename_browser_desktops())
 }
 
 pub fn persist_existing_icons() -> usize {
-    migrate_once(ICON_PERSIST_MIGRATION_MARKER, None, false, true)
+    migrate_once(ICON_PERSIST_MIGRATION_MARKER, None, true)
 }
 
 fn regenerate_desktops_once(mode: AppMode, marker: &str) -> usize {
-    migrate_once(marker, Some(mode), false, false)
+    migrate_once(marker, Some(mode), false)
 }
 
-fn migrate_once(
-    marker_name: &str,
-    mode: Option<AppMode>,
-    rename_browser: bool,
-    icons: bool,
-) -> usize {
-    let result = (|| -> anyhow::Result<usize> {
+fn rename_browser_desktops() -> Result<usize> {
+    let marker = config::data_dir().join(BROWSER_FILENAME_MIGRATION_MARKER);
+    if marker.exists() {
+        return Ok(0);
+    }
+    let pending_path = config::data_dir().join(BROWSER_FILENAME_MIGRATION_PENDING);
+    let pending: Option<BTreeSet<String>> = match fs::read_to_string(&pending_path) {
+        Ok(addresses) => Some(addresses.lines().map(str::to_owned).collect()),
+        Err(error) if error.kind() == io::ErrorKind::NotFound => None,
+        Err(error) => return Err(error).context("Read the pending addresses"),
+    };
+    let addresses: BTreeSet<String> = try_load_webapps()?
+        .webapps
+        .into_iter()
+        .filter(|app| app.app_mode == AppMode::Browser)
+        .map(|app| app.app_url)
+        .filter(|url| pending.as_ref().is_none_or(|pending| pending.contains(url)))
+        .collect();
+    let lookups = look_up(&addresses);
+    if pending.as_ref() == Some(&addresses) && lookups.values().all(Result::is_err) {
+        return Ok(0);
+    }
+
+    let mut transaction = RegistryTransaction::begin()?;
+    if marker.exists() {
+        return Ok(0);
+    }
+    let (count, unanswered) = apply_lookups(&mut transaction, &lookups)?;
+    if unanswered.is_empty() {
+        transaction.write(&marker, b"")?;
+        transaction.remove(&pending_path)?;
+    } else {
+        let lines: Vec<String> = unanswered.into_iter().collect();
+        transaction.write(&pending_path, lines.join("\n").as_bytes())?;
+    }
+    transaction.commit()?;
+    if count > 0 {
+        desktop::refresh_desktop_database();
+    }
+    Ok(count)
+}
+
+fn look_up(addresses: &BTreeSet<String>) -> HashMap<&str, Result<String>> {
+    let addresses: Vec<&str> = addresses.iter().map(String::as_str).collect();
+    let mut lookups = HashMap::with_capacity(addresses.len());
+    for batch in addresses.chunks(PARALLEL_LOOKUPS) {
+        thread::scope(|scope| {
+            let running: Vec<_> = batch
+                .iter()
+                .map(|&url| (url, scope.spawn(move || resolve_browser_url(url))))
+                .collect();
+            for (url, lookup) in running {
+                let resolved = lookup
+                    .join()
+                    .unwrap_or_else(|_| Err(anyhow!("the lookup panicked")));
+                if let Err(error) = &resolved {
+                    log::warn!("Look up {url} again at the next start: {error:#}");
+                }
+                lookups.insert(url, resolved);
+            }
+        });
+    }
+    lookups
+}
+
+/// Returns the number of entries changed and the addresses that got no answer.
+fn apply_lookups(
+    transaction: &mut RegistryTransaction,
+    lookups: &HashMap<&str, Result<String>>,
+) -> Result<(usize, BTreeSet<String>)> {
+    let mut unanswered = BTreeSet::new();
+    let mut count = 0;
+    for app in transaction.collection.webapps.clone() {
+        if app.app_mode != AppMode::Browser {
+            continue;
+        }
+        // An address saved during the lookups was resolved by whoever saved it.
+        let Some(lookup) = lookups.get(app.app_url.as_str()) else {
+            continue;
+        };
+        let mut updated = app.clone();
+        match lookup {
+            Ok(resolved) => updated.app_url.clone_from(resolved),
+            Err(_) => {
+                unanswered.insert(app.app_url.clone());
+            }
+        }
+        updated.app_file = desktop::canonical_browser_desktop_filename(&updated);
+        if (updated.app_file == app.app_file && updated.app_url == app.app_url)
+            || launcher_taken(transaction, &app, &updated)
+        {
+            continue;
+        }
+        replace_entry(transaction, &app, updated)?;
+        count += 1;
+    }
+    Ok((count, unanswered))
+}
+
+fn launcher_taken(transaction: &RegistryTransaction, app: &WebApp, updated: &WebApp) -> bool {
+    let taken = updated.app_file != app.app_file
+        && (transaction
+            .collection
+            .webapps
+            .iter()
+            .any(|other| other.app_file == updated.app_file)
+            || config::applications_dir().join(&updated.app_file).exists());
+    if taken {
+        log::warn!(
+            "Keeping {} as is: {} is already taken",
+            app.app_file,
+            updated.app_file
+        );
+    }
+    taken
+}
+
+/// Publishes `updated` in place of `app`: its launcher, its Default profile and its
+/// registry entry.
+fn replace_entry(
+    transaction: &mut RegistryTransaction,
+    app: &WebApp,
+    updated: WebApp,
+) -> Result<()> {
+    transaction.write(
+        &config::applications_dir().join(&updated.app_file),
+        desktop::generate_desktop_entry(&updated).as_bytes(),
+    )?;
+    if app.app_file != updated.app_file && !app.app_file.is_empty() {
+        transaction.remove(&config::applications_dir().join(&app.app_file))?;
+        super::crud::keep_default_profile(transaction, app, &updated)
+            .with_context(|| format!("Keep the profile of {}", app.app_file))?;
+    }
+    transaction.collection.remove_by_file(&app.app_file);
+    transaction.collection.add(updated);
+    Ok(())
+}
+
+fn migrate_once(marker_name: &str, mode: Option<AppMode>, icons: bool) -> usize {
+    let result = (|| -> Result<usize> {
         let mut transaction = RegistryTransaction::begin()?;
         let marker = config::data_dir().join(marker_name);
         if marker.exists() {
@@ -130,25 +270,10 @@ fn migrate_once(
                 continue;
             }
             let mut updated = app.clone();
-            if rename_browser {
-                updated.app_url = resolve_browser_url(&app.app_url);
-                updated.app_file = desktop::canonical_browser_desktop_filename(&updated);
-            } else if updated.desktop_file_name().is_none() {
+            if updated.desktop_file_name().is_none() {
                 updated.app_file = desktop::viewer_desktop_filename(&updated.app_url);
             }
-            if updated.app_file != app.app_file
-                && (transaction
-                    .collection
-                    .webapps
-                    .iter()
-                    .any(|other| other.app_file == updated.app_file)
-                    || config::applications_dir().join(&updated.app_file).exists())
-            {
-                log::warn!(
-                    "Keeping {} as is: {} is already taken",
-                    app.app_file,
-                    updated.app_file
-                );
+            if launcher_taken(&transaction, app, &updated) {
                 continue;
             }
             if icons && let Some(destination) = desktop::icon_destination(&updated) {
@@ -157,20 +282,10 @@ fn migrate_once(
                 updated.app_icon = destination.to_string_lossy().into_owned();
                 updated.app_icon_url = updated.app_icon.clone();
             }
-            transaction.write(
-                &config::applications_dir().join(&updated.app_file),
-                desktop::generate_desktop_entry(&updated).as_bytes(),
-            )?;
-            if app.app_file != updated.app_file && !app.app_file.is_empty() {
-                transaction.remove(&config::applications_dir().join(&app.app_file))?;
-                super::crud::keep_default_profile(&mut transaction, app, &updated)
-                    .with_context(|| format!("Keep the profile of {}", app.app_file))?;
-            }
             if mode == Some(AppMode::App) {
                 migrate_viewer_storage(&updated, &snapshot, &mut transaction)?;
             }
-            transaction.collection.remove_by_file(&app.app_file);
-            transaction.collection.add(updated);
+            replace_entry(&mut transaction, app, updated)?;
             count += 1;
         }
         transaction.write(&marker, b"")?;
@@ -178,6 +293,10 @@ fn migrate_once(
         desktop::refresh_desktop_database();
         Ok(count)
     })();
+    count_or_log(marker_name, result)
+}
+
+fn count_or_log(marker_name: &str, result: Result<usize>) -> usize {
     match result {
         Ok(count) => count,
         Err(error) => {

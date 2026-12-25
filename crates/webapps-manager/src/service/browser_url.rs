@@ -15,54 +15,51 @@ use std::collections::HashMap;
 use std::sync::{Mutex, OnceLock};
 use std::time::Duration;
 
+use anyhow::Result;
+
 use crate::http_client::{RequestHeaders, http_get_stream_with_extra_headers};
 
 static RESOLVED_URLS: OnceLock<Mutex<HashMap<String, String>>> = OnceLock::new();
 
 /// Resolve `url` to its post-redirect destination using the system locale's
-/// `Accept-Language`. Returns the original `url` on any error (network down,
-/// timeout, server refusing the request); callers must tolerate that.
-pub fn resolve_browser_url(url: &str) -> String {
+/// `Accept-Language`; an address that is not redirected resolves to itself.
+///
+/// # Errors
+/// Fails when the site gives no answer within 5 seconds.
+pub fn resolve_browser_url(url: &str) -> Result<String> {
     if !is_redirectable_url(url) {
-        return url.to_string();
+        return Ok(url.to_string());
     }
 
     let accept_language = derive_accept_language(&std::env::var("LANG").unwrap_or_default());
     let cache_key = format!("{accept_language}\0{url}");
     if let Some(cached) = cached_resolved_url(&cache_key) {
-        return cached;
+        return Ok(cached);
     }
 
-    let resolved = resolve_browser_url_uncached(url, &accept_language);
+    let resolved = resolve_browser_url_uncached(url, &accept_language)?;
     store_resolved_url(cache_key, resolved.clone());
-    resolved
+    Ok(resolved)
 }
 
-fn resolve_browser_url_uncached(url: &str, accept_language: &str) -> String {
+fn resolve_browser_url_uncached(url: &str, accept_language: &str) -> Result<String> {
     let extra_headers = if accept_language.is_empty() {
         Vec::new()
     } else {
         vec![("Accept-Language", accept_language)]
     };
 
-    match http_get_stream_with_extra_headers(
+    let response = http_get_stream_with_extra_headers(
         url,
         &RequestHeaders::browser(),
         &extra_headers,
         Duration::from_secs(5),
-    ) {
-        Ok(response) => {
-            let resolved = same_site_redirect(url, &response.final_url);
-            if resolved != url {
-                log::info!("Resolved {url} → {resolved}");
-            }
-            resolved
-        }
-        Err(err) => {
-            log::warn!("Resolve {url}: request failed: {err}");
-            url.to_string()
-        }
+    )?;
+    let resolved = same_site_redirect(url, &response.final_url);
+    if resolved != url {
+        log::info!("Resolved {url} → {resolved}");
     }
+    Ok(resolved)
 }
 
 /// `final_url` when it is `url` over https, with or without `www.`, or with a locale
@@ -312,7 +309,7 @@ mod tests {
             format!("HTTP/1.1 302 Found\r\nLocation: {login}signin\r\nContent-Length: 0\r\n\r\n")
                 .into_bytes(),
         );
-        assert_eq!(resolve_browser_url_uncached(&app, ""), app);
+        assert_eq!(resolve_browser_url_uncached(&app, "").unwrap(), app);
     }
 
     #[test]
