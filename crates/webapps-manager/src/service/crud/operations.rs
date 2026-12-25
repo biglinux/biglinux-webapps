@@ -189,14 +189,19 @@ pub(in crate::service) fn default_profile_move(
     {
         return Ok(None);
     }
-    let browser_dir = webapps_core::config::profiles_dir().join(app.browser_id().as_str());
-    let stem = |webapp: &WebApp| webapp.app_file.trim_end_matches(".desktop").to_string();
-    let profile = browser_dir.join(stem(previous));
-    let destination = browser_dir.join(stem(app));
+    let profile = default_profile_dir(previous);
+    let destination = default_profile_dir(app);
     if !destination.exists() && profile_open(&profile) {
         return Err(ProfileInUse.into());
     }
     Ok(Some((profile, destination)))
+}
+
+/// Where the Default or Browser profile of `app` lives.
+pub(in crate::service) fn default_profile_dir(app: &WebApp) -> PathBuf {
+    webapps_core::config::profiles_dir()
+        .join(app.browser_id().as_str())
+        .join(app.app_file.trim_end_matches(".desktop"))
 }
 
 /// A browser moved off its open profile keeps writing to the old path and splits the

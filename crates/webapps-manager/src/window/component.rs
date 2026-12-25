@@ -19,7 +19,7 @@ use gtk4 as gtk;
 use libadwaita as adw;
 use relm4::{Component, ComponentController, ComponentParts, ComponentSender};
 
-use webapps_core::models::{BrowserCollection, WebAppCollection};
+use webapps_core::models::BrowserCollection;
 
 use crate::relm4_window::list::{WebAppListController, WebAppListOutput};
 use crate::{service, ui_async};
@@ -139,7 +139,7 @@ impl Component for ManagerWindow {
             // Snapshot the reload generation: a user create before this slow
             // startup load finishes may be missing from it.
             let load_generation = context.reload_generation.get();
-            ui_async::run_with_result(
+            ui_async::run_with_result_or_default(
                 || {
                     let migrated = service::migrate_legacy_desktops();
                     let regenerated_app = service::regenerate_app_mode_desktops();
@@ -156,14 +156,21 @@ impl Component for ManagerWindow {
                         webapps,
                     )
                 },
-                move |(
-                    migrated,
-                    regenerated_app,
-                    regenerated_browser,
-                    renamed_browser,
-                    persisted_icons,
-                    webapps,
-                ): (usize, usize, usize, usize, usize, WebAppCollection)| {
+                move |outcome| {
+                    context_for_load.starting.set(false);
+                    let Some((
+                        migrated,
+                        regenerated_app,
+                        regenerated_browser,
+                        renamed_browser,
+                        persisted_icons,
+                        webapps,
+                    )) = outcome
+                    else {
+                        log::error!("The startup work ended early; loading the list as saved");
+                        list::refresh_and_render(&context_for_load);
+                        return;
+                    };
                     if migrated > 0 {
                         log::info!("Migrated {migrated} legacy webapps from .desktop files");
                     }
@@ -188,7 +195,6 @@ impl Component for ManagerWindow {
                         );
                     }
                     ui_async::run_with_result(service::look_up_browser_addresses, |()| {});
-                    context_for_load.starting.set(false);
                     if context_for_load.reload_generation.get() != load_generation {
                         list::refresh_and_render(&context_for_load);
                         return;
