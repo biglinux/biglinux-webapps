@@ -4,7 +4,10 @@ use super::{
     validation::validate_webapp,
 };
 use anyhow::{Context, Result, bail};
-use std::{fs, path::Path};
+use std::{
+    fs,
+    path::{Path, PathBuf},
+};
 use webapps_core::{
     desktop,
     models::{AppMode, WebApp},
@@ -30,17 +33,20 @@ pub fn create_webapp(webapp: &WebApp) -> Result<()> {
 pub fn update_webapp(webapp: &WebApp) -> Result<()> {
     let mut app = prepare_webapp(webapp, false)?;
     let mut transaction = RegistryTransaction::begin()?;
-    let previous = transaction.saved_app(&webapp.app_file)?;
-    // An app-mode save keeps its launcher, which a migration may have renamed since the
-    // caller loaded it; a browser-mode launcher is named by its address.
-    if app.app_mode == AppMode::App && app.app_file == webapp.app_file {
-        app.app_file.clone_from(&previous.app_file);
-    }
+    let previous = transaction
+        .collection
+        .webapps
+        .iter()
+        .find(|candidate| candidate.app_file == webapp.app_file)
+        .cloned()
+        .context("Webapp no longer exists; reload the list")?;
     ensure_available(&transaction, &app.app_file, Some(&previous.app_file))?;
     install(&mut transaction, &mut app)?;
     if app.app_file != previous.app_file {
         transaction.remove(&desktop::desktop_file_path(&previous))?;
-        keep_default_profile(&mut transaction, &previous, &app)?;
+        if let Some((profile, destination)) = default_profile_move(&previous, &app)? {
+            transaction.rename_unclaimed(&profile, &destination)?;
+        }
     }
     transaction.collection.remove_by_file(&previous.app_file);
     transaction.collection.add(app);
@@ -55,7 +61,13 @@ pub fn update_webapp(webapp: &WebApp) -> Result<()> {
 /// transaction then rolls back.
 pub fn delete_webapp(webapp: &WebApp, delete_profile: bool) -> Result<()> {
     let mut transaction = RegistryTransaction::begin()?;
-    let app = transaction.saved_app(&webapp.app_file)?;
+    let app = transaction
+        .collection
+        .webapps
+        .iter()
+        .find(|candidate| candidate.app_file == webapp.app_file)
+        .cloned()
+        .context("Webapp no longer exists; reload the list")?;
     validate_webapp(&app)?;
     transaction.remove(&desktop::desktop_file_path(&app))?;
     transaction.collection.remove_by_file(&app.app_file);
@@ -163,19 +175,19 @@ impl std::error::Error for ProfileInUse {}
 
 /// Default and Browser profiles live under the launcher's name (big-webapps-exec
 /// keys them by the `.desktop` stem), so a renamed launcher takes its profile
-/// along; a different browser cannot read it and starts fresh.
-pub(in crate::service) fn keep_default_profile(
-    transaction: &mut RegistryTransaction,
+/// along; a different browser cannot read it and starts fresh. Returns the folder to
+/// move and its destination, and refuses with [`ProfileInUse`] while a browser has it open.
+pub(in crate::service) fn default_profile_move(
     previous: &WebApp,
     app: &WebApp,
-) -> Result<()> {
+) -> Result<Option<(PathBuf, PathBuf)>> {
     if app.app_mode != AppMode::Browser
         || previous.app_mode != AppMode::Browser
         || app.browser != previous.browser
         || app.has_custom_profile()
         || previous.has_custom_profile()
     {
-        return Ok(());
+        return Ok(None);
     }
     let browser_dir = webapps_core::config::profiles_dir().join(app.browser_id().as_str());
     let stem = |webapp: &WebApp| webapp.app_file.trim_end_matches(".desktop").to_string();
@@ -184,7 +196,7 @@ pub(in crate::service) fn keep_default_profile(
     if !destination.exists() && profile_open(&profile) {
         return Err(ProfileInUse.into());
     }
-    transaction.rename_unclaimed(&profile, &destination)
+    Ok(Some((profile, destination)))
 }
 
 /// A browser moved off its open profile keeps writing to the old path and splits the

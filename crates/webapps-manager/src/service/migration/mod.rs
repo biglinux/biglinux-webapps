@@ -4,7 +4,7 @@
 mod parse;
 mod shell;
 
-use std::collections::{BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet};
 use std::{fs, io, thread};
 
 use anyhow::{Context as _, Result, anyhow};
@@ -12,9 +12,10 @@ use anyhow::{Context as _, Result, anyhow};
 use webapps_core::config;
 use webapps_core::desktop;
 use webapps_core::models::{AppMode, WebApp, WebAppCollection};
+use webapps_core::storage::replace_state;
 
 use super::browser_url::resolve_browser_url;
-use super::crud::{ProfileInUse, keep_default_profile};
+use super::crud::{ProfileInUse, default_profile_move};
 use super::transaction::RegistryTransaction;
 use super::{save_webapps, try_load_webapps, webapps_json_path};
 
@@ -61,12 +62,12 @@ const ICON_PERSIST_MIGRATION_MARKER: &str = ".desktop-icon-persisted-v1";
 /// to the host browser's taskbar group. v2 additionally pre-follows redirects
 /// (Spotify → `/intl-pt/` on pt-BR locale) so the prediction matches the
 /// post-redirect app_id Brave actually emits. This marker records that the
-/// rename to the canonical scheme has run and no address is left pending.
+/// rename to the canonical scheme has reached every entry.
 const BROWSER_FILENAME_MIGRATION_MARKER: &str = ".desktop-filename-chromium-v3";
 
-/// The addresses, one per line, whose redirect lookup got no answer or whose entry could
-/// not be renamed yet. While it exists the filename migration looks up only these.
-const BROWSER_FILENAME_MIGRATION_PENDING: &str = ".desktop-filename-chromium-v3.pending";
+/// The answers the next start applies: a JSON object from each address asked to the one
+/// it redirects to.
+const BROWSER_ADDRESS_ANSWERS: &str = ".desktop-filename-chromium-v3.pending";
 
 /// Bounds the threads and connections of a first run over a large registry.
 const PARALLEL_LOOKUPS: usize = 16;
@@ -104,19 +105,19 @@ pub fn regenerate_browser_mode_desktops() -> usize {
 /// Shell can't map the running window to the entry and falls back to the
 /// generic host-browser icon. Returns the number of entries changed.
 ///
-/// Waits on the network, so it runs apart from the work a start waits for. An
-/// address that gets no answer names its entry as saved and is looked up again on
-/// the next call, as is one whose entry has its browser profile open.
+/// Applies the answers [`look_up_browser_addresses`] saved, without the network. It runs
+/// before the list loads, since rows and dialogs find their entry by its launcher.
 pub fn migrate_browser_desktop_filenames() -> usize {
-    count_or_log(BROWSER_FILENAME_MIGRATION_MARKER, rename_browser_desktops())
+    count_or_log(BROWSER_FILENAME_MIGRATION_MARKER, apply_answers())
 }
 
-/// Whether [`migrate_browser_desktop_filenames`] still has work: a start after it
-/// needs no thread for it.
-pub fn browser_desktop_filenames_pending() -> bool {
-    !config::data_dir()
-        .join(BROWSER_FILENAME_MIGRATION_MARKER)
-        .exists()
+/// Ask where the Browser-mode addresses redirect and save the answers for
+/// [`migrate_browser_desktop_filenames`]. An address that gets no answer is asked again
+/// at the next start.
+pub fn look_up_browser_addresses() {
+    if let Err(error) = save_answers() {
+        log::warn!("Look up the webapp addresses: {error:#}");
+    }
 }
 
 pub fn persist_existing_icons() -> usize {
@@ -127,127 +128,130 @@ fn regenerate_desktops_once(mode: AppMode, marker: &str) -> usize {
     migrate_once(marker, Some(mode), false)
 }
 
-fn rename_browser_desktops() -> Result<usize> {
+fn apply_answers() -> Result<usize> {
     let marker = config::data_dir().join(BROWSER_FILENAME_MIGRATION_MARKER);
     if marker.exists() {
         return Ok(0);
     }
-    let pending_path = config::data_dir().join(BROWSER_FILENAME_MIGRATION_PENDING);
-    let pending: Option<BTreeSet<String>> = match fs::read_to_string(&pending_path) {
-        Ok(addresses) => Some(addresses.lines().map(str::to_owned).collect()),
-        Err(error) if error.kind() == io::ErrorKind::NotFound => None,
-        Err(error) => return Err(error).context("Read the pending addresses"),
-    };
-    let addresses: BTreeSet<String> = try_load_webapps()?
-        .webapps
-        .into_iter()
-        .filter(|app| app.app_mode == AppMode::Browser)
-        .map(|app| app.app_url)
-        .filter(|url| pending.as_ref().is_none_or(|pending| pending.contains(url)))
-        .collect();
-    let lookups = look_up(&addresses);
-
     let mut transaction = RegistryTransaction::begin()?;
-    if marker.exists() {
-        return Ok(0);
-    }
-    let (count, still_pending) = apply_lookups(&mut transaction, &lookups)?;
-    if count == 0 && pending.as_ref() == Some(&still_pending) {
-        return Ok(0);
-    }
-    if still_pending.is_empty() {
-        transaction.write(&marker, b"")?;
-        transaction.remove(&pending_path)?;
-    } else {
-        let lines: Vec<String> = still_pending.into_iter().collect();
-        transaction.write(&pending_path, lines.join("\n").as_bytes())?;
-    }
-    transaction.commit()?;
-    if count > 0 {
-        desktop::refresh_desktop_database();
-    }
-    Ok(count)
-}
-
-fn look_up(addresses: &BTreeSet<String>) -> HashMap<&str, Result<String>> {
-    let addresses: Vec<&str> = addresses.iter().map(String::as_str).collect();
-    let mut lookups = HashMap::with_capacity(addresses.len());
-    for batch in addresses.chunks(PARALLEL_LOOKUPS) {
-        thread::scope(|scope| {
-            let running: Vec<_> = batch
-                .iter()
-                .map(|&url| (url, scope.spawn(move || resolve_browser_url(url))))
-                .collect();
-            for (url, lookup) in running {
-                let resolved = lookup
-                    .join()
-                    .unwrap_or_else(|_| Err(anyhow!("the lookup panicked")));
-                if let Err(error) = &resolved {
-                    log::warn!("No answer from {url}, asked again at the next start: {error:#}");
-                }
-                lookups.insert(url, resolved);
-            }
-        });
-    }
-    lookups
-}
-
-/// Returns the number of entries changed and the addresses to look up at the next start.
-fn apply_lookups(
-    transaction: &mut RegistryTransaction,
-    lookups: &HashMap<&str, Result<String>>,
-) -> Result<(usize, BTreeSet<String>)> {
-    let mut still_pending = BTreeSet::new();
+    let answers = read_answers()?;
     let mut count = 0;
+    let mut finished = true;
     for app in transaction.collection.webapps.clone() {
         if app.app_mode != AppMode::Browser {
             continue;
         }
-        // An address saved during the lookups was resolved by whoever saved it.
-        let Some(lookup) = lookups.get(app.app_url.as_str()) else {
+        let Some(answer) = answers.get(&app.app_url) else {
+            finished = false;
             continue;
         };
         let mut updated = app.clone();
-        match lookup {
-            Ok(resolved) => updated.app_url.clone_from(resolved),
-            Err(_) => {
-                still_pending.insert(app.app_url.clone());
-            }
-        }
+        updated.app_url.clone_from(answer);
         updated.app_file = desktop::canonical_browser_desktop_filename(&updated);
-        // A list still open may hold this name for the entry that just left it.
-        if transaction
-            .renamed_launchers
-            .contains_key(&updated.app_file)
-        {
-            still_pending.insert(app.app_url);
-            continue;
-        }
         if (updated.app_file == app.app_file && updated.app_url == app.app_url)
-            || launcher_taken(transaction, &app, &updated)
+            || launcher_taken(&transaction, &app, &updated)
         {
             continue;
         }
-        match replace_entry(transaction, &app, updated) {
+        match replace_entry(&mut transaction, &app, updated) {
             Ok(()) => count += 1,
             Err(error) if error.is::<ProfileInUse>() => {
                 log::warn!("Renamed at a later start: {error:#}");
-                still_pending.insert(app.app_url);
+                finished = false;
             }
             Err(error) => return Err(error),
         }
     }
-    Ok((count, still_pending))
+    if count > 0 || finished {
+        transaction.commit()?;
+        desktop::refresh_desktop_database();
+    }
+    // Only after the registry: a start interrupted before this applies the answers again.
+    if finished {
+        replace_state(&marker, b"")?;
+        transaction.remove(&config::data_dir().join(BROWSER_ADDRESS_ANSWERS))?;
+    }
+    Ok(count)
 }
 
+fn save_answers() -> Result<()> {
+    if config::data_dir()
+        .join(BROWSER_FILENAME_MIGRATION_MARKER)
+        .exists()
+    {
+        return Ok(());
+    }
+    let mut answers = read_answers()?;
+    let unanswered: BTreeSet<String> = try_load_webapps()?
+        .webapps
+        .into_iter()
+        .filter(|app| app.app_mode == AppMode::Browser && !answers.contains_key(&app.app_url))
+        .map(|app| app.app_url)
+        .collect();
+    let unanswered: Vec<String> = unanswered.into_iter().collect();
+    for batch in unanswered.chunks(PARALLEL_LOOKUPS) {
+        let answered = look_up(batch);
+        if !answered.is_empty() {
+            answers.extend(answered);
+            replace_state(
+                &config::data_dir().join(BROWSER_ADDRESS_ANSWERS),
+                &serde_json::to_vec(&answers)?,
+            )?;
+        }
+    }
+    Ok(())
+}
+
+/// A file cut short by a power loss counts as no answers, so the next lookup replaces it.
+fn read_answers() -> Result<BTreeMap<String, String>> {
+    let bytes = match fs::read(config::data_dir().join(BROWSER_ADDRESS_ANSWERS)) {
+        Ok(bytes) => bytes,
+        Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(BTreeMap::new()),
+        Err(error) => return Err(error).context("Read the saved address answers"),
+    };
+    Ok(serde_json::from_slice(&bytes).unwrap_or_else(|error| {
+        log::warn!("Ask every address again, the saved answers do not parse: {error}");
+        BTreeMap::new()
+    }))
+}
+
+/// Each address that got an answer, with the address it redirects to.
+fn look_up(addresses: &[String]) -> Vec<(String, String)> {
+    thread::scope(|scope| {
+        let running: Vec<_> = addresses
+            .iter()
+            .map(|url| (url, scope.spawn(move || resolve_browser_url(url))))
+            .collect();
+        let mut answered = Vec::with_capacity(running.len());
+        for (url, lookup) in running {
+            match lookup
+                .join()
+                .unwrap_or_else(|_| Err(anyhow!("the lookup panicked")))
+            {
+                Ok(resolved) => answered.push((url.clone(), resolved)),
+                Err(error) => {
+                    log::warn!("No answer from {url}, asked again at the next start: {error:#}");
+                }
+            }
+        }
+        answered
+    })
+}
+
+/// Whether another entry or a foreign file has the launcher name of `updated`. The very
+/// launcher `updated` gets is what a start interrupted before the registry was saved left.
 fn launcher_taken(transaction: &RegistryTransaction, app: &WebApp, updated: &WebApp) -> bool {
+    let launcher = config::applications_dir().join(&updated.app_file);
     let taken = updated.app_file != app.app_file
         && (transaction
             .collection
             .webapps
             .iter()
             .any(|other| other.app_file == updated.app_file)
-            || config::applications_dir().join(&updated.app_file).exists());
+            || (launcher.exists()
+                && !fs::read(&launcher).is_ok_and(|bytes| {
+                    bytes == desktop::generate_desktop_entry(updated).as_bytes()
+                })));
     if taken {
         log::warn!(
             "Keeping {} as is: {} is already taken",
@@ -266,19 +270,21 @@ fn replace_entry(
     updated: WebApp,
 ) -> Result<()> {
     let renamed = app.app_file != updated.app_file && !app.app_file.is_empty();
-    if renamed {
-        keep_default_profile(transaction, app, &updated)
-            .with_context(|| format!("Keep the profile of {}", app.app_file))?;
-    }
+    let profile_move = if renamed {
+        default_profile_move(app, &updated)
+            .with_context(|| format!("Keep the profile of {}", app.app_file))?
+    } else {
+        None
+    };
     transaction.write(
         &config::applications_dir().join(&updated.app_file),
         desktop::generate_desktop_entry(&updated).as_bytes(),
     )?;
     if renamed {
         transaction.remove(&config::applications_dir().join(&app.app_file))?;
-        transaction
-            .renamed_launchers
-            .insert(app.app_file.clone(), updated.app_file.clone());
+    }
+    if let Some((profile, destination)) = profile_move {
+        transaction.rename_unclaimed(&profile, &destination)?;
     }
     transaction.collection.remove_by_file(&app.app_file);
     transaction.collection.add(updated);

@@ -92,6 +92,9 @@ fn same_site_redirect(url: &str, final_url: &str) -> String {
 
 /// Whether `reached` is `requested` up to a trailing slash and one appended locale.
 fn same_page(requested: &str, reached: &str) -> bool {
+    if requested == reached {
+        return true;
+    }
     let Some(added) = reached.strip_prefix(requested.trim_end_matches('/')) else {
         return false;
     };
@@ -285,6 +288,7 @@ mod tests {
             ("https://example.com/app", "https://example.com/app/pt/"),
             ("http://example.com/app", "https://www.example.com/app"),
             ("http://example.com/?a=1", "https://example.com/pt/?a=1"),
+            ("http://example.com/app//", "https://example.com/app//"),
         ] {
             assert_eq!(same_site_redirect(requested, reached), reached);
         }
