@@ -273,6 +273,28 @@ fn killed_start_keeps_profile_owner() {
     assert_eq!(cookies, b"session");
 }
 
+/// Guards: persisted data: an applied answer does not move an address set back later,
+/// while another address still waits for its answer.
+#[test]
+#[serial]
+fn address_set_back_stays() {
+    let _sandbox = XdgSandbox::new();
+    let mut chat = make_browser_app("Chat", &format!("http://{}/chat", answering_site()));
+    chat.app_file = "chat.desktop".into();
+    // A closed local port never answers.
+    let mut silent = make_browser_app("Silent", "http://127.0.0.1:9/silent");
+    silent.app_file = "silent.desktop".into();
+    save(vec![chat.clone(), silent.clone()]);
+    service::look_up_browser_addresses();
+    assert_eq!(service::migrate_browser_desktop_filenames(), 1);
+    assert!(!finished());
+
+    save(vec![chat.clone(), silent]);
+
+    assert_eq!(service::migrate_browser_desktop_filenames(), 0);
+    assert_eq!(saved("Chat"), chat);
+}
+
 /// Guards: recovery: a power loss can leave the answers empty or cut short.
 #[test]
 #[serial]
