@@ -1,0 +1,130 @@
+//! The filename migration against a local site that stays silent or fails at first.
+
+use super::*;
+use std::io::{Read, Write};
+use std::net::{TcpListener, TcpStream};
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
+use webapps_manager::service;
+
+fn save(apps: Vec<WebApp>) {
+    service::save_webapps(&WebAppCollection { webapps: apps }).expect("save collection");
+}
+
+fn requested_path(stream: &mut TcpStream) -> String {
+    let mut request = [0; 2048];
+    let length = stream.read(&mut request).expect("read request");
+    let request = String::from_utf8_lossy(&request[..length]);
+    request
+        .split_whitespace()
+        .nth(1)
+        .expect("request path")
+        .to_owned()
+}
+
+fn answer(stream: &mut TcpStream, head: &str) {
+    write!(
+        stream,
+        "HTTP/1.1 {head}\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
+    )
+    .expect("answer request");
+}
+
+/// Guards: concurrency: the registry stays free for other writers during a lookup, and
+/// the lookup's result does not undo what they saved.
+#[test]
+#[serial]
+fn registry_free_during_silent_lookup() {
+    let _sandbox = XdgSandbox::new();
+    let site = TcpListener::bind("127.0.0.1:0").expect("bind a local port");
+    let host = site.local_addr().expect("local address");
+    let mut edited = make_browser_app("Edited", &format!("http://{host}/before"));
+    edited.app_file = "edited.desktop".into();
+    save(vec![edited]);
+
+    let migration = std::thread::spawn(service::migrate_browser_desktop_filenames);
+    let (mut silent, _) = site.accept().expect("lookup connects");
+    service::create_webapp(&make_app("New", "https://example.com/new")).expect("create");
+    assert!(
+        !migration.is_finished(),
+        "create waited for the silent lookup"
+    );
+
+    let mut apps = service::load_webapps().webapps;
+    let entry = apps
+        .iter_mut()
+        .find(|app| app.app_name == "Edited")
+        .expect("edited entry");
+    entry.app_url = format!("http://{host}/after");
+    save(apps.clone());
+    requested_path(&mut silent);
+    answer(&mut silent, "200 OK");
+
+    assert_eq!(migration.join().expect("migration"), 0);
+    let saved: Vec<_> = service::load_webapps()
+        .webapps
+        .into_iter()
+        .map(|app| (app.app_url, app.app_file))
+        .collect();
+    let expected: Vec<_> = apps
+        .into_iter()
+        .map(|app| (app.app_url, app.app_file))
+        .collect();
+    assert_eq!(saved, expected);
+}
+
+/// Guards: recovery: only the address that got no answer is asked again, until it is
+/// answered.
+#[test]
+#[serial]
+fn failed_lookup_retried_next_start() {
+    let _sandbox = XdgSandbox::new();
+    let site = TcpListener::bind("127.0.0.1:0").expect("bind a local port");
+    let host = site.local_addr().expect("local address");
+    let requests = Arc::new(Mutex::new(Vec::<String>::new()));
+    let served = Arc::clone(&requests);
+    let site_answers = Arc::new(AtomicBool::new(false));
+    let answers = Arc::clone(&site_answers);
+    std::thread::spawn(move || {
+        for mut stream in site.incoming().flatten() {
+            let path = requested_path(&mut stream);
+            served.lock().expect("request log").push(path.clone());
+            match path.as_str() {
+                "/late" if !answers.load(Ordering::Relaxed) => {}
+                "/late" => answer(&mut stream, "302 Found\r\nLocation: /late/pt/"),
+                _ => answer(&mut stream, "200 OK"),
+            }
+        }
+    });
+    let mut ready = make_browser_app("Ready", &format!("http://{host}/ready"));
+    ready.app_file = "ready.desktop".into();
+    let mut late = make_browser_app("Late", &format!("http://{host}/late"));
+    late.app_file = "late.desktop".into();
+    save(vec![ready, late]);
+    // One start of the manager: the entries it changed and the addresses it asked for.
+    let start = || {
+        requests.lock().expect("request log").clear();
+        let changed = service::migrate_browser_desktop_filenames();
+        let mut asked = requests.lock().expect("request log").clone();
+        asked.sort();
+        (changed, asked)
+    };
+    let paths = |paths: &[&str]| paths.iter().map(|path| (*path).to_owned()).collect();
+    let late_url = || {
+        service::load_webapps()
+            .webapps
+            .into_iter()
+            .find(|app| app.app_name == "Late")
+            .expect("late entry")
+            .app_url
+    };
+
+    assert_eq!(start(), (2, paths(&["/late", "/ready"])));
+    assert_eq!(start(), (0, paths(&["/late"])));
+    assert_eq!(late_url(), format!("http://{host}/late"));
+
+    site_answers.store(true, Ordering::Relaxed);
+    assert_eq!(start(), (1, paths(&["/late", "/late/pt/"])));
+    assert_eq!(late_url(), format!("http://{host}/late/pt/"));
+    assert_eq!(start(), (0, paths(&[])));
+}

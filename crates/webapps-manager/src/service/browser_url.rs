@@ -15,62 +15,56 @@ use std::collections::HashMap;
 use std::sync::{Mutex, OnceLock};
 use std::time::Duration;
 
+use anyhow::Result;
+
 use crate::http_client::{RequestHeaders, http_get_stream_with_extra_headers};
 
 static RESOLVED_URLS: OnceLock<Mutex<HashMap<String, String>>> = OnceLock::new();
 
 /// Resolve `url` to its post-redirect destination using the system locale's
-/// `Accept-Language`. Returns the original `url` on any error (network down,
-/// timeout, server refusing the request); callers must tolerate that.
-pub fn resolve_browser_url(url: &str) -> String {
+/// `Accept-Language`; an address that is not redirected resolves to itself.
+///
+/// # Errors
+/// Fails when the site gives no answer within 5 seconds.
+pub fn resolve_browser_url(url: &str) -> Result<String> {
     if !is_redirectable_url(url) {
-        return url.to_string();
+        return Ok(url.to_string());
     }
 
     let accept_language = derive_accept_language(&std::env::var("LANG").unwrap_or_default());
     let cache_key = format!("{accept_language}\0{url}");
     if let Some(cached) = cached_resolved_url(&cache_key) {
-        return cached;
+        return Ok(cached);
     }
 
-    let resolved = resolve_browser_url_uncached(url, &accept_language);
+    let resolved = resolve_browser_url_uncached(url, &accept_language)?;
     store_resolved_url(cache_key, resolved.clone());
-    resolved
+    Ok(resolved)
 }
 
-fn resolve_browser_url_uncached(url: &str, accept_language: &str) -> String {
+fn resolve_browser_url_uncached(url: &str, accept_language: &str) -> Result<String> {
     let extra_headers = if accept_language.is_empty() {
         Vec::new()
     } else {
         vec![("Accept-Language", accept_language)]
     };
 
-    match http_get_stream_with_extra_headers(
+    let response = http_get_stream_with_extra_headers(
         url,
         &RequestHeaders::browser(),
         &extra_headers,
         Duration::from_secs(5),
-    ) {
-        Ok(response) => {
-            let resolved = same_site_redirect(url, &response.final_url);
-            if resolved != url {
-                log::info!("Resolved {url} → {resolved}");
-            }
-            resolved
-        }
-        Err(err) => {
-            log::warn!("Resolve {url}: request failed: {err}");
-            url.to_string()
-        }
+    )?;
+    let resolved = same_site_redirect(url, &response.final_url);
+    if resolved != url {
+        log::info!("Resolved {url} → {resolved}");
     }
+    Ok(resolved)
 }
 
-/// The redirect target when it stays on `url`'s site: the same host up to a
-/// leading `www.`, reached over the same scheme or upgraded from http to https
-/// (a locale path such as Spotify's `/intl-pt/`, or `youtube.com` to
-/// `www.youtube.com`); else `url`. A session-less request is sent to a login
-/// page on another host (every Google app lands on `accounts.google.com`), and
-/// the browser leaves it once signed in, so that target names no launcher.
+/// `final_url` when it is `url` over https, with or without `www.`, or with a locale
+/// such as `/intl-pt/` appended. Any other target, such as a sign-in page, depends on
+/// the session, so `url` stays whole.
 fn same_site_redirect(url: &str, final_url: &str) -> String {
     let (Ok(requested), Ok(reached)) = (url::Url::parse(url), url::Url::parse(final_url)) else {
         return url.to_string();
@@ -82,13 +76,46 @@ fn same_site_redirect(url: &str, final_url: &str) -> String {
     };
     let scheme_kept = requested.scheme() == reached.scheme()
         || (requested.scheme() == "http" && reached.scheme() == "https");
-    let port_kept = requested.port() == reached.port();
-    if scheme_kept && port_kept && site(&requested).is_some() && site(&requested) == site(&reached)
+    if scheme_kept
+        && requested.port() == reached.port()
+        && site(&requested).is_some()
+        && site(&requested) == site(&reached)
+        && requested.query() == reached.query()
+        && same_page(requested.path(), reached.path())
     {
         final_url.to_string()
     } else {
         url.to_string()
     }
+}
+
+/// Whether `reached` is `requested` up to a trailing slash and one appended locale.
+fn same_page(requested: &str, reached: &str) -> bool {
+    let Some(added) = reached.strip_prefix(requested.trim_end_matches('/')) else {
+        return false;
+    };
+    let Some(segment) = added.strip_prefix('/') else {
+        return added.is_empty();
+    };
+    let segment = segment.strip_suffix('/').unwrap_or(segment);
+    segment.is_empty() || is_locale_segment(segment)
+}
+
+/// `pt`, `pt-br`, `es-419` or `intl-pt`. Three-letter languages are left out: `app`,
+/// `sso` and `web` have the same shape.
+fn is_locale_segment(segment: &str) -> bool {
+    let locale = segment.strip_prefix("intl-").unwrap_or(segment);
+    let (language, region) = match locale.split_once(['-', '_']) {
+        Some((language, region)) => (language, Some(region)),
+        None => (locale, None),
+    };
+    let two_letters =
+        |part: &str| part.len() == 2 && part.bytes().all(|byte| byte.is_ascii_alphabetic());
+    two_letters(language)
+        && region.is_none_or(|region| {
+            two_letters(region)
+                || (region.len() == 3 && region.bytes().all(|byte| byte.is_ascii_digit()))
+        })
 }
 
 fn is_redirectable_url(url: &str) -> bool {
@@ -249,13 +276,40 @@ mod tests {
     }
 
     #[test]
+    fn redirect_followed_only_to_same_page() {
+        for (requested, reached) in [
+            ("https://example.com/", "https://example.com/pt-br/"),
+            ("https://example.com/", "https://example.com/pt"),
+            ("https://example.com/", "https://example.com/es-419/"),
+            ("https://example.com/app", "https://example.com/app/"),
+            ("https://example.com/app", "https://example.com/app/pt/"),
+            ("http://example.com/app", "https://www.example.com/app"),
+            ("http://example.com/?a=1", "https://example.com/pt/?a=1"),
+        ] {
+            assert_eq!(same_site_redirect(requested, reached), reached);
+        }
+        for (requested, reached) in [
+            ("https://example.com/", "https://example.com/login"),
+            ("https://example.com/deep", "https://example.com/login"),
+            ("https://example.com/deep", "https://example.com/deeper"),
+            ("https://example.com/deep", "https://example.com/"),
+            ("https://example.com/", "https://example.com/sso/"),
+            ("https://example.com/", "https://example.com/pt/login"),
+            ("http://example.com/deep", "https://www.example.com/login"),
+            ("https://example.com/?a=1", "https://example.com/pt/"),
+        ] {
+            assert_eq!(same_site_redirect(requested, reached), requested);
+        }
+    }
+
+    #[test]
     fn cross_origin_login_redirect_ignored() {
         let login = serve(ok_response("text/html", b""));
         let app = serve(
             format!("HTTP/1.1 302 Found\r\nLocation: {login}signin\r\nContent-Length: 0\r\n\r\n")
                 .into_bytes(),
         );
-        assert_eq!(resolve_browser_url_uncached(&app, ""), app);
+        assert_eq!(resolve_browser_url_uncached(&app, "").unwrap(), app);
     }
 
     #[test]
