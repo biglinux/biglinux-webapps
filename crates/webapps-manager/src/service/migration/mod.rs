@@ -66,7 +66,8 @@ const ICON_PERSIST_MIGRATION_MARKER: &str = ".desktop-icon-persisted-v1";
 const BROWSER_FILENAME_MIGRATION_MARKER: &str = ".desktop-filename-chromium-v3";
 
 /// The answers the next start applies: a JSON object from each address asked to the one
-/// it redirects to.
+/// it redirects to. An entry already handled keeps its saved address answered by itself,
+/// so an old answer never moves an address set back later.
 const BROWSER_ADDRESS_ANSWERS: &str = ".desktop-filename-chromium-v3.pending";
 
 /// Bounds the threads and connections of a first run over a large registry.
@@ -115,7 +116,7 @@ pub fn migrate_browser_desktop_filenames() -> usize {
 /// [`migrate_browser_desktop_filenames`]. An address that gets no answer is asked again
 /// at the next start.
 pub fn look_up_browser_addresses() {
-    if let Err(error) = save_answers() {
+    if let Err(error) = ask_addresses() {
         log::warn!("Look up the webapp addresses: {error:#}");
     }
 }
@@ -135,6 +136,7 @@ fn apply_answers() -> Result<usize> {
     }
     let mut transaction = RegistryTransaction::begin()?;
     let answers = read_answers()?;
+    let mut kept_answers = BTreeMap::new();
     let mut count = 0;
     let mut finished = true;
     for app in transaction.collection.webapps.clone() {
@@ -151,30 +153,46 @@ fn apply_answers() -> Result<usize> {
         if (updated.app_file == app.app_file && updated.app_url == app.app_url)
             || launcher_taken(&transaction, &app, &updated)
         {
+            kept_answers
+                .entry(app.app_url.clone())
+                .or_insert(app.app_url);
             continue;
         }
+        let saved_url = updated.app_url.clone();
         match replace_entry(&mut transaction, &app, updated) {
-            Ok(()) => count += 1,
+            Ok(()) => {
+                // The next entry can take the launcher and profile name this one left.
+                transaction.commit()?;
+                count += 1;
+                kept_answers.entry(saved_url.clone()).or_insert(saved_url);
+            }
             Err(error) if error.is::<ProfileInUse>() => {
                 log::warn!("Renamed at a later start: {error:#}");
                 finished = false;
+                kept_answers.insert(app.app_url, answer.clone());
             }
             Err(error) => return Err(error),
         }
     }
-    if count > 0 || finished {
-        transaction.commit()?;
+    if count > 0 {
         desktop::refresh_desktop_database();
     }
     // Only after the registry: a start interrupted before this applies the answers again.
     if finished {
         replace_state(&marker, b"")?;
-        transaction.remove(&config::data_dir().join(BROWSER_ADDRESS_ANSWERS))?;
+        match fs::remove_file(config::data_dir().join(BROWSER_ADDRESS_ANSWERS)) {
+            Err(error) if error.kind() != io::ErrorKind::NotFound => {
+                return Err(error).context("Remove the applied address answers");
+            }
+            _ => {}
+        }
+    } else if kept_answers != answers {
+        save_answers(&kept_answers)?;
     }
     Ok(count)
 }
 
-fn save_answers() -> Result<()> {
+fn ask_addresses() -> Result<()> {
     if config::data_dir()
         .join(BROWSER_FILENAME_MIGRATION_MARKER)
         .exists()
@@ -193,13 +211,17 @@ fn save_answers() -> Result<()> {
         let answered = look_up(batch);
         if !answered.is_empty() {
             answers.extend(answered);
-            replace_state(
-                &config::data_dir().join(BROWSER_ADDRESS_ANSWERS),
-                &serde_json::to_vec(&answers)?,
-            )?;
+            save_answers(&answers)?;
         }
     }
     Ok(())
+}
+
+fn save_answers(answers: &BTreeMap<String, String>) -> Result<()> {
+    replace_state(
+        &config::data_dir().join(BROWSER_ADDRESS_ANSWERS),
+        &serde_json::to_vec(answers)?,
+    )
 }
 
 /// A file cut short by a power loss counts as no answers, so the next lookup replaces it.
