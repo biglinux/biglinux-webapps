@@ -30,9 +30,8 @@ fn answer(stream: &mut TcpStream, head: &str) {
     .expect("answer request");
 }
 
-/// Renames the launcher of one entry to that of its redirect, and returns the entry as
-/// a list or dialog loaded before the rename still holds it.
-fn entry_loaded_before_rename() -> WebApp {
+/// The host of a site that redirects `/chat` to its Portuguese page.
+fn answering_site() -> String {
     let site = TcpListener::bind("127.0.0.1:0").expect("bind a local port");
     let host = site.local_addr().expect("local address");
     std::thread::spawn(move || {
@@ -43,6 +42,13 @@ fn entry_loaded_before_rename() -> WebApp {
             }
         }
     });
+    host.to_string()
+}
+
+/// Renames the launcher of one entry to that of its redirect, and returns the entry as
+/// a list or dialog loaded before the rename still holds it.
+fn entry_loaded_before_rename() -> WebApp {
+    let host = answering_site();
     let mut app = make_browser_app("Chat", &format!("http://{host}/chat"));
     app.app_file = "chat.desktop".into();
     save(vec![app]);
@@ -204,5 +210,47 @@ fn failed_lookup_retried_next_start() {
     assert_eq!(start(), (1, paths(&["/late", "/late/pt/"])));
     assert_eq!(late_url(), format!("http://{host}/late/pt/"));
     assert_eq!(start(), (0, paths(&[])));
+    assert!(!service::browser_desktop_filenames_pending());
+}
+
+/// Guards: persisted data: an entry whose browser has its profile open stays whole until
+/// a later start, and the others are renamed.
+#[test]
+#[serial]
+fn open_profile_delays_only_its_entry() {
+    let _sandbox = XdgSandbox::new();
+    let host = answering_site();
+    let mut open = make_browser_app("Open", &format!("http://{host}/open"));
+    open.app_file = "open.desktop".into();
+    let mut closed = make_browser_app("Closed", &format!("http://{host}/closed"));
+    closed.app_file = "closed.desktop".into();
+    save(vec![open, closed]);
+    fs::create_dir_all(config::applications_dir()).expect("applications folder");
+    let launcher = config::applications_dir().join("open.desktop");
+    fs::write(&launcher, b"launcher").expect("launcher");
+    let profiles = config::profiles_dir().join("brave");
+    fs::create_dir_all(profiles.join("open")).expect("profile");
+    std::os::unix::fs::symlink("host-2", profiles.join("open/SingletonLock")).expect("lock");
+    let cookies = fs::File::create(profiles.join("open/Cookies")).expect("cookies");
+    let saved_file = |name: &str| {
+        let apps = service::load_webapps().webapps;
+        let app = apps.into_iter().find(|app| app.app_name == name);
+        app.expect("saved entry").app_file
+    };
+
+    assert_eq!(service::migrate_browser_desktop_filenames(), 1);
+    assert_ne!(saved_file("Closed"), "closed.desktop");
+    assert_eq!(saved_file("Open"), "open.desktop");
+    assert_eq!(fs::read(&launcher).expect("launcher kept"), b"launcher");
+    assert_eq!(launchers().len(), 2);
+    assert!(service::browser_desktop_filenames_pending());
+
+    drop(cookies);
+    assert_eq!(service::migrate_browser_desktop_filenames(), 1);
+    let renamed = saved_file("Open");
+    assert_ne!(renamed, "open.desktop");
+    assert!(!launcher.exists());
+    let profile = profiles.join(renamed.trim_end_matches(".desktop"));
+    assert!(profile.join("Cookies").exists());
     assert!(!service::browser_desktop_filenames_pending());
 }
