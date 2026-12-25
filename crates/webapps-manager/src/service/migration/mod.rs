@@ -110,6 +110,14 @@ pub fn migrate_browser_desktop_filenames() -> usize {
     count_or_log(BROWSER_FILENAME_MIGRATION_MARKER, rename_browser_desktops())
 }
 
+/// Whether [`migrate_browser_desktop_filenames`] still has work: a start after it
+/// needs no thread for it.
+pub fn browser_desktop_filenames_pending() -> bool {
+    !config::data_dir()
+        .join(BROWSER_FILENAME_MIGRATION_MARKER)
+        .exists()
+}
+
 pub fn persist_existing_icons() -> usize {
     migrate_once(ICON_PERSIST_MIGRATION_MARKER, None, true)
 }
@@ -137,7 +145,10 @@ fn rename_browser_desktops() -> Result<usize> {
         .filter(|url| pending.as_ref().is_none_or(|pending| pending.contains(url)))
         .collect();
     let lookups = look_up(&addresses);
-    if pending.as_ref() == Some(&addresses) && lookups.values().all(Result::is_err) {
+    if !addresses.is_empty()
+        && pending.as_ref() == Some(&addresses)
+        && lookups.values().all(Result::is_err)
+    {
         return Ok(0);
     }
 

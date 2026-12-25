@@ -145,12 +145,14 @@ impl Component for ManagerWindow {
                     let regenerated_browser = service::regenerate_browser_mode_desktops();
                     let persisted_icons = service::persist_existing_icons();
                     let webapps = service::load_webapps();
+                    let rename_pending = service::browser_desktop_filenames_pending();
                     (
                         migrated,
                         regenerated_app,
                         regenerated_browser,
                         persisted_icons,
                         webapps,
+                        rename_pending,
                     )
                 },
                 move |(
@@ -159,7 +161,8 @@ impl Component for ManagerWindow {
                     regenerated_browser,
                     persisted_icons,
                     webapps,
-                ): (usize, usize, usize, usize, WebAppCollection)| {
+                    rename_pending,
+                ): (usize, usize, usize, usize, WebAppCollection, bool)| {
                     if migrated > 0 {
                         log::info!("Migrated {migrated} legacy webapps from .desktop files");
                     }
@@ -181,6 +184,9 @@ impl Component for ManagerWindow {
                     if context_for_load.reload_generation.get() == load_generation {
                         state::apply_webapps(&context_for_load.state, webapps);
                         list::populate_list(&context_for_load);
+                    }
+                    if !rename_pending {
+                        return;
                     }
                     // Waits on the network, so it starts after the list is loaded.
                     ui_async::run_with_result(

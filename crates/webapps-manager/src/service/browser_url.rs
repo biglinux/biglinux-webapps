@@ -97,8 +97,7 @@ fn same_page(requested: &str, reached: &str) -> bool {
     let Some(segment) = added.strip_prefix('/') else {
         return added.is_empty();
     };
-    let segment = segment.strip_suffix('/').unwrap_or(segment);
-    segment.is_empty() || is_locale_segment(segment)
+    segment.is_empty() || is_locale_segment(segment.strip_suffix('/').unwrap_or(segment))
 }
 
 /// `pt`, `pt-br`, `es-419` or `intl-pt`. Three-letter languages are left out: `app`,
@@ -294,6 +293,7 @@ mod tests {
             ("https://example.com/deep", "https://example.com/deeper"),
             ("https://example.com/deep", "https://example.com/"),
             ("https://example.com/", "https://example.com/sso/"),
+            ("https://example.com/app", "https://example.com/app//"),
             ("https://example.com/", "https://example.com/pt/login"),
             ("http://example.com/deep", "https://www.example.com/login"),
             ("https://example.com/?a=1", "https://example.com/pt/"),
