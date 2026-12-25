@@ -232,6 +232,47 @@ fn interrupted_start_completed() {
     }
 }
 
+/// Guards: recovery: a launcher name one entry leaves can go to the next in the same
+/// start, whose profile a later start must not take for the first one's.
+#[test]
+#[serial]
+fn killed_start_keeps_profile_owner() {
+    let _sandbox = XdgSandbox::new();
+    let host = answering_site();
+    let freed = "brave-127.0.0.1__chat-Default";
+    let mut first = make_browser_app("First", &format!("http://{host}/chat"));
+    first.app_file = format!("{freed}.desktop");
+    let mut second = make_browser_app("Second", &format!("http://{host}/chat?room=1"));
+    second.app_file = "second.desktop".into();
+    save(vec![first, second]);
+    service::look_up_browser_addresses();
+    let answers = fs::read(config::data_dir().join(ANSWERS)).expect("answers");
+    let profiles = config::profiles_dir().join("brave");
+    fs::create_dir_all(profiles.join("second")).expect("profile");
+    fs::write(profiles.join("second/Cookies"), b"session").expect("cookies");
+    // The start stops where it reads the second launcher, a pipe, until it is written.
+    fs::create_dir_all(config::applications_dir()).expect("applications folder");
+    let pipe = config::applications_dir().join("second.desktop");
+    let made = std::process::Command::new("mkfifo").arg(&pipe).status();
+    assert!(made.expect("run mkfifo").success());
+    let start = std::thread::spawn(service::migrate_browser_desktop_filenames);
+    let writer = fs::OpenOptions::new().write(true).open(&pipe);
+    let registry = config::data_dir().join("webapps.json");
+    let registry_at_kill = fs::read(&registry).expect("registry");
+    drop(writer.expect("start reads the second launcher"));
+    assert_eq!(start.join().expect("start"), 2);
+    // What a kill leaves between the move of the second profile and its save.
+    fs::write(&registry, registry_at_kill).expect("registry at the kill");
+    fs::write(config::data_dir().join(ANSWERS), answers).expect("answers at the kill");
+    fs::remove_file(config::data_dir().join(MARKER)).expect("no marker at the kill");
+
+    service::migrate_browser_desktop_filenames();
+
+    assert_eq!(saved("Second").app_file, format!("{freed}.desktop"));
+    let cookies = fs::read(profiles.join(freed).join("Cookies")).expect("cookies kept");
+    assert_eq!(cookies, b"session");
+}
+
 /// Guards: recovery: a power loss can leave the answers empty or cut short.
 #[test]
 #[serial]

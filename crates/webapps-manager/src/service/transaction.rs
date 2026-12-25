@@ -10,7 +10,6 @@ use webapps_core::{models::WebAppCollection, storage::write_atomic};
 pub(super) struct RegistryTransaction {
     pub collection: WebAppCollection,
     originals: BTreeMap<PathBuf, Option<Vec<u8>>>,
-    committed: bool,
     renames: Vec<(PathBuf, PathBuf)>,
     _lock: WebappsLock,
 }
@@ -21,7 +20,6 @@ impl RegistryTransaction {
         Ok(Self {
             collection: try_load_webapps()?,
             originals: BTreeMap::new(),
-            committed: false,
             renames: Vec::new(),
             _lock: lock,
         })
@@ -67,18 +65,18 @@ impl RegistryTransaction {
         Ok(())
     }
 
+    /// Saves the registry. What was done so far stays; a later failure undoes only what
+    /// follows.
     pub fn commit(&mut self) -> Result<()> {
         write_collection(&self.collection)?;
-        self.committed = true;
+        self.originals.clear();
+        self.renames.clear();
         Ok(())
     }
 }
 
 impl Drop for RegistryTransaction {
     fn drop(&mut self) {
-        if self.committed {
-            return;
-        }
         for (original, destination) in self.renames.iter().rev() {
             if let Err(error) = fs::rename(destination, original) {
                 log::error!("Restore {}: {error}", original.display());

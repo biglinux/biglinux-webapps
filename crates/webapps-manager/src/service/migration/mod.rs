@@ -154,7 +154,11 @@ fn apply_answers() -> Result<usize> {
             continue;
         }
         match replace_entry(&mut transaction, &app, updated) {
-            Ok(()) => count += 1,
+            Ok(()) => {
+                // The next entry can take the launcher and profile name this one left.
+                transaction.commit()?;
+                count += 1;
+            }
             Err(error) if error.is::<ProfileInUse>() => {
                 log::warn!("Renamed at a later start: {error:#}");
                 finished = false;
@@ -162,14 +166,18 @@ fn apply_answers() -> Result<usize> {
             Err(error) => return Err(error),
         }
     }
-    if count > 0 || finished {
-        transaction.commit()?;
+    if count > 0 {
         desktop::refresh_desktop_database();
     }
     // Only after the registry: a start interrupted before this applies the answers again.
     if finished {
         replace_state(&marker, b"")?;
-        transaction.remove(&config::data_dir().join(BROWSER_ADDRESS_ANSWERS))?;
+        match fs::remove_file(config::data_dir().join(BROWSER_ADDRESS_ANSWERS)) {
+            Err(error) if error.kind() != io::ErrorKind::NotFound => {
+                return Err(error).context("Remove the applied address answers");
+            }
+            _ => {}
+        }
     }
     Ok(count)
 }
