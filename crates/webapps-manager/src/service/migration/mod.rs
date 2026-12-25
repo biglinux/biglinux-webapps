@@ -217,6 +217,14 @@ fn apply_lookups(
             }
         }
         updated.app_file = desktop::canonical_browser_desktop_filename(&updated);
+        // A list still open may hold this name for the entry that just left it.
+        if transaction
+            .renamed_launchers
+            .contains_key(&updated.app_file)
+        {
+            unanswered.insert(app.app_url);
+            continue;
+        }
         if (updated.app_file == app.app_file && updated.app_url == app.app_url)
             || launcher_taken(transaction, &app, &updated)
         {
@@ -261,6 +269,9 @@ fn replace_entry(
         transaction.remove(&config::applications_dir().join(&app.app_file))?;
         super::crud::keep_default_profile(transaction, app, &updated)
             .with_context(|| format!("Keep the profile of {}", app.app_file))?;
+        transaction
+            .renamed_launchers
+            .insert(app.app_file.clone(), updated.app_file.clone());
     }
     transaction.collection.remove_by_file(&app.app_file);
     transaction.collection.add(updated);

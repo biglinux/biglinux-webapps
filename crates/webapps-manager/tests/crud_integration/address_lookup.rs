@@ -30,6 +30,82 @@ fn answer(stream: &mut TcpStream, head: &str) {
     .expect("answer request");
 }
 
+/// Renames the launcher of one entry to that of its redirect, and returns the entry as
+/// a list or dialog loaded before the rename still holds it.
+fn entry_loaded_before_rename() -> WebApp {
+    let site = TcpListener::bind("127.0.0.1:0").expect("bind a local port");
+    let host = site.local_addr().expect("local address");
+    std::thread::spawn(move || {
+        for mut stream in site.incoming().flatten() {
+            match requested_path(&mut stream).as_str() {
+                "/chat" => answer(&mut stream, "302 Found\r\nLocation: /chat/pt/"),
+                _ => answer(&mut stream, "200 OK"),
+            }
+        }
+    });
+    let mut app = make_browser_app("Chat", &format!("http://{host}/chat"));
+    app.app_file = "chat.desktop".into();
+    save(vec![app]);
+    let loaded = service::load_webapps().webapps.remove(0);
+    assert_eq!(service::migrate_browser_desktop_filenames(), 1);
+    loaded
+}
+
+fn launchers() -> Vec<String> {
+    fs::read_dir(config::applications_dir())
+        .expect("applications folder")
+        .map(|entry| {
+            let name = entry.expect("launcher").file_name();
+            name.into_string().expect("UTF-8 launcher name")
+        })
+        .filter(|name| name.ends_with(".desktop"))
+        .collect()
+}
+
+/// Guards: concurrency: an edit or browser change begun before the background rename is
+/// saved, under the launcher the rename gave.
+#[test]
+#[serial]
+fn edit_begun_before_rename_saved() {
+    let edits: [fn(&mut WebApp); 2] = [
+        |app| app.app_name = "Edited".into(),
+        |app| {
+            app.app_name = "Edited".into();
+            app.browser = BrowserId::VIEWER.into();
+            app.app_mode = AppMode::App;
+        },
+    ];
+    for edit in edits {
+        let _sandbox = XdgSandbox::new();
+        let mut loaded = entry_loaded_before_rename();
+        let renamed = service::load_webapps().webapps.remove(0);
+        assert_ne!(renamed.app_file, loaded.app_file);
+
+        edit(&mut loaded);
+        service::update_webapp(&loaded).expect("save the edit");
+
+        let saved = service::load_webapps().webapps;
+        assert_eq!(saved.len(), 1);
+        assert_eq!(saved[0].app_name, "Edited");
+        assert_eq!(saved[0].app_mode, loaded.app_mode);
+        assert_eq!(saved[0].app_file, renamed.app_file);
+        assert_eq!(launchers(), [renamed.app_file]);
+    }
+}
+
+/// Guards: concurrency: a list loaded before the background rename still removes.
+#[test]
+#[serial]
+fn entry_loaded_before_rename_removed() {
+    let _sandbox = XdgSandbox::new();
+    let loaded = entry_loaded_before_rename();
+
+    service::delete_webapp(&loaded, false).expect("remove");
+
+    assert!(service::load_webapps().webapps.is_empty());
+    assert_eq!(launchers(), Vec::<String>::new());
+}
+
 /// Guards: concurrency: the registry stays free for other writers during a lookup, and
 /// the lookup's result does not undo what they saved.
 #[test]
