@@ -371,3 +371,6 @@ mod regressions;
 
 #[path = "crud_integration/refusals.rs"]
 mod refusals;
+
+#[path = "crud_integration/address_lookup.rs"]
+mod address_lookup;

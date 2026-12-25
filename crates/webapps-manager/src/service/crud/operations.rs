@@ -4,7 +4,10 @@ use super::{
     validation::validate_webapp,
 };
 use anyhow::{Context, Result, bail};
-use std::{fs, path::Path};
+use std::{
+    fs,
+    path::{Path, PathBuf},
+};
 use webapps_core::{
     desktop,
     models::{AppMode, WebApp},
@@ -41,7 +44,9 @@ pub fn update_webapp(webapp: &WebApp) -> Result<()> {
     install(&mut transaction, &mut app)?;
     if app.app_file != previous.app_file {
         transaction.remove(&desktop::desktop_file_path(&previous))?;
-        keep_default_profile(&mut transaction, &previous, &app)?;
+        if let Some((profile, destination)) = default_profile_move(&previous, &app)? {
+            transaction.rename_unclaimed(&profile, &destination)?;
+        }
     }
     transaction.collection.remove_by_file(&previous.app_file);
     transaction.collection.add(app);
@@ -109,7 +114,10 @@ fn prepare_webapp(webapp: &WebApp, is_new: bool) -> Result<WebApp> {
         if unchanged_launch {
             return Ok(app);
         }
-        app.app_url = resolve_browser_url(&app.app_url);
+        match resolve_browser_url(&app.app_url) {
+            Ok(resolved) => app.app_url = resolved,
+            Err(error) => log::warn!("Keep {} as typed: {error:#}", app.app_url),
+        }
         app.app_file = desktop::canonical_browser_desktop_filename(&app);
     } else if is_new || app.app_file.is_empty() {
         app.app_file = desktop::viewer_desktop_filename(&app.app_url);
@@ -167,28 +175,33 @@ impl std::error::Error for ProfileInUse {}
 
 /// Default and Browser profiles live under the launcher's name (big-webapps-exec
 /// keys them by the `.desktop` stem), so a renamed launcher takes its profile
-/// along; a different browser cannot read it and starts fresh.
-pub(in crate::service) fn keep_default_profile(
-    transaction: &mut RegistryTransaction,
+/// along; a different browser cannot read it and starts fresh. Returns the folder to
+/// move and its destination, and refuses with [`ProfileInUse`] while a browser has it open.
+pub(in crate::service) fn default_profile_move(
     previous: &WebApp,
     app: &WebApp,
-) -> Result<()> {
+) -> Result<Option<(PathBuf, PathBuf)>> {
     if app.app_mode != AppMode::Browser
         || previous.app_mode != AppMode::Browser
         || app.browser != previous.browser
         || app.has_custom_profile()
         || previous.has_custom_profile()
     {
-        return Ok(());
+        return Ok(None);
     }
-    let browser_dir = webapps_core::config::profiles_dir().join(app.browser_id().as_str());
-    let stem = |webapp: &WebApp| webapp.app_file.trim_end_matches(".desktop").to_string();
-    let profile = browser_dir.join(stem(previous));
-    let destination = browser_dir.join(stem(app));
+    let profile = default_profile_dir(previous);
+    let destination = default_profile_dir(app);
     if !destination.exists() && profile_open(&profile) {
         return Err(ProfileInUse.into());
     }
-    transaction.rename_unclaimed(&profile, &destination)
+    Ok(Some((profile, destination)))
+}
+
+/// Where the Default or Browser profile of `app` lives.
+pub(in crate::service) fn default_profile_dir(app: &WebApp) -> PathBuf {
+    webapps_core::config::profiles_dir()
+        .join(app.browser_id().as_str())
+        .join(app.app_file.trim_end_matches(".desktop"))
 }
 
 /// A browser moved off its open profile keeps writing to the old path and splits the
