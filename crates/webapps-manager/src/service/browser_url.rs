@@ -95,7 +95,8 @@ fn same_page(requested: &str, reached: &str) -> bool {
     if requested == reached {
         return true;
     }
-    let Some(added) = reached.strip_prefix(requested.trim_end_matches('/')) else {
+    let base = requested.strip_suffix('/').unwrap_or(requested);
+    let Some(added) = reached.strip_prefix(base).filter(|_| !base.ends_with('/')) else {
         return false;
     };
     let Some(segment) = added.strip_prefix('/') else {
@@ -299,6 +300,8 @@ mod tests {
             ("https://example.com/deep", "https://example.com/"),
             ("https://example.com/", "https://example.com/sso/"),
             ("https://example.com/app", "https://example.com/app//"),
+            ("https://example.com/app//", "https://example.com/app/"),
+            ("https://example.com/app//", "https://example.com/app"),
             ("https://example.com/", "https://example.com/pt/login"),
             ("http://example.com/deep", "https://www.example.com/login"),
             ("https://example.com/?a=1", "https://example.com/pt/"),
