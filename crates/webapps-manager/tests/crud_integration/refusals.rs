@@ -142,15 +142,16 @@ fn registry_paths_outside_directories_survive_delete() {
 #[serial]
 fn migration_skips_only_colliding_launcher() {
     let _sandbox = XdgSandbox::new();
-    // A closed local port: the redirect lookup fails fast and keeps the URL.
-    let url = "http://127.0.0.1:9/app";
+    let host = super::address_lookup::answering_site();
+    let url = &format!("http://{host}/app");
     let mut first = make_browser_app("First", url);
     first.app_file = "a-BigWebApp1.desktop".into();
     let mut second = make_browser_app("Second", url);
     second.app_file = "a-BigWebApp2.desktop".into();
-    let mut other = make_browser_app("Other", "http://127.0.0.1:9/other");
+    let mut other = make_browser_app("Other", &format!("http://{host}/other"));
     other.app_file = "b-BigWebApp1.desktop".into();
     write_registry(&[first, second, other]);
+    webapps_manager::service::look_up_browser_addresses();
 
     assert_eq!(
         webapps_manager::service::migrate_browser_desktop_filenames(),
@@ -175,9 +176,13 @@ fn migration_skips_only_colliding_launcher() {
 #[serial]
 fn migration_moves_default_profile_once_closed() {
     let _sandbox = XdgSandbox::new();
-    let mut app = make_browser_app("Chat", "http://127.0.0.1:9/app");
+    let mut app = make_browser_app(
+        "Chat",
+        &format!("http://{}/app", super::address_lookup::answering_site()),
+    );
     app.app_file = "a-BigWebApp1.desktop".into();
     write_registry(&[app]);
+    webapps_manager::service::look_up_browser_addresses();
     let old_profile = config::profiles_dir().join("brave/a-BigWebApp1");
     fs::create_dir_all(&old_profile).unwrap();
     fs::write(old_profile.join("Cookies"), b"session").unwrap();

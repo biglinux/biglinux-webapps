@@ -20,7 +20,7 @@ pub use crud::{
 pub use icons::resolve_icon_path;
 pub use io::{export_webapps, import_webapps};
 pub use migration::{
-    browser_desktop_filenames_pending, migrate_browser_desktop_filenames, migrate_legacy_desktops,
+    look_up_browser_addresses, migrate_browser_desktop_filenames, migrate_legacy_desktops,
     persist_existing_icons, regenerate_app_mode_desktops, regenerate_browser_mode_desktops,
 };
 pub use repository::{load_webapps, save_webapps, try_load_webapps};

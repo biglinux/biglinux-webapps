@@ -143,26 +143,26 @@ impl Component for ManagerWindow {
                     let migrated = service::migrate_legacy_desktops();
                     let regenerated_app = service::regenerate_app_mode_desktops();
                     let regenerated_browser = service::regenerate_browser_mode_desktops();
+                    let renamed_browser = service::migrate_browser_desktop_filenames();
                     let persisted_icons = service::persist_existing_icons();
                     let webapps = service::load_webapps();
-                    let rename_pending = service::browser_desktop_filenames_pending();
                     (
                         migrated,
                         regenerated_app,
                         regenerated_browser,
+                        renamed_browser,
                         persisted_icons,
                         webapps,
-                        rename_pending,
                     )
                 },
                 move |(
                     migrated,
                     regenerated_app,
                     regenerated_browser,
+                    renamed_browser,
                     persisted_icons,
                     webapps,
-                    rename_pending,
-                ): (usize, usize, usize, usize, WebAppCollection, bool)| {
+                ): (usize, usize, usize, usize, usize, WebAppCollection)| {
                     if migrated > 0 {
                         log::info!("Migrated {migrated} legacy webapps from .desktop files");
                     }
@@ -176,29 +176,22 @@ impl Component for ManagerWindow {
                             "Regenerated {regenerated_browser} browser-mode .desktop entries (StartupWMClass + --class alignment)"
                         );
                     }
+                    if renamed_browser > 0 {
+                        log::info!(
+                            "Renamed {renamed_browser} browser-mode .desktop entries to the Chromium app_id scheme"
+                        );
+                    }
                     if persisted_icons > 0 {
                         log::info!(
                             "Persisted {persisted_icons} webapp icons into the data directory (Icon= now uses a stable absolute path)"
                         );
                     }
-                    if context_for_load.reload_generation.get() == load_generation {
-                        state::apply_webapps(&context_for_load.state, webapps);
-                        list::populate_list(&context_for_load);
-                    }
-                    if !rename_pending {
+                    ui_async::run_with_result(service::look_up_browser_addresses, |()| {});
+                    if context_for_load.reload_generation.get() != load_generation {
                         return;
                     }
-                    ui_async::run_with_result(
-                        service::migrate_browser_desktop_filenames,
-                        move |renamed| {
-                            if renamed > 0 {
-                                log::info!(
-                                    "Renamed {renamed} browser-mode .desktop entries to the Chromium app_id scheme"
-                                );
-                                list::refresh_and_render(&context_for_load);
-                            }
-                        },
-                    );
+                    state::apply_webapps(&context_for_load.state, webapps);
+                    list::populate_list(&context_for_load);
                 },
             );
         }
