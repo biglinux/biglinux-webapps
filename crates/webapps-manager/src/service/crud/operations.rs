@@ -30,13 +30,11 @@ pub fn create_webapp(webapp: &WebApp) -> Result<()> {
 pub fn update_webapp(webapp: &WebApp) -> Result<()> {
     let mut app = prepare_webapp(webapp, false)?;
     let mut transaction = RegistryTransaction::begin()?;
-    let previous = transaction
-        .collection
-        .webapps
-        .iter()
-        .find(|candidate| candidate.app_file == webapp.app_file)
-        .cloned()
-        .context("Webapp no longer exists; reload the list")?;
+    let previous = transaction.saved_app(&webapp.app_file)?;
+    // A save that keeps its launcher keeps the name a migration gave it since.
+    if app.app_file == webapp.app_file {
+        app.app_file.clone_from(&previous.app_file);
+    }
     ensure_available(&transaction, &app.app_file, Some(&previous.app_file))?;
     install(&mut transaction, &mut app)?;
     if app.app_file != previous.app_file {
@@ -56,13 +54,7 @@ pub fn update_webapp(webapp: &WebApp) -> Result<()> {
 /// transaction then rolls back.
 pub fn delete_webapp(webapp: &WebApp, delete_profile: bool) -> Result<()> {
     let mut transaction = RegistryTransaction::begin()?;
-    let app = transaction
-        .collection
-        .webapps
-        .iter()
-        .find(|candidate| candidate.app_file == webapp.app_file)
-        .cloned()
-        .context("Webapp no longer exists; reload the list")?;
+    let app = transaction.saved_app(&webapp.app_file)?;
     validate_webapp(&app)?;
     transaction.remove(&desktop::desktop_file_path(&app))?;
     transaction.collection.remove_by_file(&app.app_file);

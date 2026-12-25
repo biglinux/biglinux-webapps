@@ -30,6 +30,109 @@ fn answer(stream: &mut TcpStream, head: &str) {
     .expect("answer request");
 }
 
+/// The host of a site that redirects `/chat` to its Portuguese page.
+fn answering_site() -> String {
+    let site = TcpListener::bind("127.0.0.1:0").expect("bind a local port");
+    let host = site.local_addr().expect("local address");
+    std::thread::spawn(move || {
+        for mut stream in site.incoming().flatten() {
+            match requested_path(&mut stream).as_str() {
+                "/chat" => answer(&mut stream, "302 Found\r\nLocation: /chat/pt/"),
+                _ => answer(&mut stream, "200 OK"),
+            }
+        }
+    });
+    host.to_string()
+}
+
+/// Renames the launcher of one entry to that of its redirect, and returns the entry as
+/// a list or dialog loaded before the rename still holds it.
+fn entry_loaded_before_rename() -> WebApp {
+    let host = answering_site();
+    let mut app = make_browser_app("Chat", &format!("http://{host}/chat"));
+    app.app_file = "chat.desktop".into();
+    save(vec![app]);
+    let loaded = service::load_webapps().webapps.remove(0);
+    assert_eq!(service::migrate_browser_desktop_filenames(), 1);
+    loaded
+}
+
+fn launchers() -> Vec<String> {
+    fs::read_dir(config::applications_dir())
+        .expect("applications folder")
+        .map(|entry| {
+            let name = entry.expect("launcher").file_name();
+            name.into_string().expect("UTF-8 launcher name")
+        })
+        .filter(|name| name.ends_with(".desktop"))
+        .collect()
+}
+
+/// Guards: concurrency: an edit or browser change begun before the background rename is
+/// saved, under the launcher the rename gave.
+#[test]
+#[serial]
+fn edit_begun_before_rename_saved() {
+    let edits: [fn(&mut WebApp); 2] = [
+        |app| app.app_name = "Edited".into(),
+        |app| {
+            app.app_name = "Edited".into();
+            app.browser = BrowserId::VIEWER.into();
+            app.app_mode = AppMode::App;
+        },
+    ];
+    for edit in edits {
+        let _sandbox = XdgSandbox::new();
+        let mut loaded = entry_loaded_before_rename();
+        let renamed = service::load_webapps().webapps.remove(0);
+        assert_ne!(renamed.app_file, loaded.app_file);
+
+        edit(&mut loaded);
+        service::update_webapp(&loaded).expect("save the edit");
+
+        let saved = service::load_webapps().webapps;
+        assert_eq!(saved.len(), 1);
+        assert_eq!(saved[0].app_name, "Edited");
+        assert_eq!(saved[0].app_mode, loaded.app_mode);
+        assert_eq!(saved[0].app_file, renamed.app_file);
+        assert_eq!(launchers(), [renamed.app_file]);
+    }
+}
+
+/// Guards: concurrency: a list loaded before the background rename still removes.
+#[test]
+#[serial]
+fn entry_loaded_before_rename_removed() {
+    let _sandbox = XdgSandbox::new();
+    let loaded = entry_loaded_before_rename();
+
+    service::delete_webapp(&loaded, false).expect("remove");
+
+    assert!(service::load_webapps().webapps.is_empty());
+    assert_eq!(launchers(), Vec::<String>::new());
+}
+
+/// Guards: persisted data: a launcher name freed by the rename goes to no other entry,
+/// which a list loaded before would remove in place of its own.
+#[test]
+#[serial]
+fn freed_launcher_name_stays_free() {
+    let _sandbox = XdgSandbox::new();
+    let mut moved = make_browser_app("Moved", &format!("http://{}/chat", answering_site()));
+    moved.app_file = "brave-127.0.0.1__chat-Default.desktop".into();
+    // A closed local port: the entry is named by its address, which is the freed name.
+    let mut other = make_browser_app("Other", "http://127.0.0.1:9/chat");
+    other.app_file = "other.desktop".into();
+    save(vec![moved.clone(), other]);
+    assert_eq!(service::migrate_browser_desktop_filenames(), 1);
+
+    service::delete_webapp(&moved, false).expect("remove");
+
+    let left = service::load_webapps().webapps;
+    assert_eq!(left.len(), 1);
+    assert_eq!(left[0].app_name, "Other");
+}
+
 /// Guards: concurrency: the registry stays free for other writers during a lookup, and
 /// the lookup's result does not undo what they saved.
 #[test]
@@ -131,17 +234,44 @@ fn failed_lookup_retried_next_start() {
     assert!(!service::browser_desktop_filenames_pending());
 }
 
-/// Guards: recovery: a power cut can leave the pending file empty.
+/// Guards: persisted data: an entry whose browser has its profile open stays whole until
+/// a later start, and the others are renamed.
 #[test]
 #[serial]
-fn empty_pending_file_ends_migration() {
+fn open_profile_delays_only_its_entry() {
     let _sandbox = XdgSandbox::new();
-    save(Vec::new());
-    let pending = webapps_core::config::data_dir().join(".desktop-filename-chromium-v3.pending");
-    std::fs::write(&pending, b"").expect("write the pending file");
+    let host = answering_site();
+    let mut open = make_browser_app("Open", &format!("http://{host}/open"));
+    open.app_file = "open.desktop".into();
+    let mut closed = make_browser_app("Closed", &format!("http://{host}/closed"));
+    closed.app_file = "closed.desktop".into();
+    save(vec![open, closed]);
+    fs::create_dir_all(config::applications_dir()).expect("applications folder");
+    let launcher = config::applications_dir().join("open.desktop");
+    fs::write(&launcher, b"launcher").expect("launcher");
+    let profiles = config::profiles_dir().join("brave");
+    fs::create_dir_all(profiles.join("open")).expect("profile");
+    std::os::unix::fs::symlink("host-2", profiles.join("open/SingletonLock")).expect("lock");
+    let cookies = fs::File::create(profiles.join("open/Cookies")).expect("cookies");
+    let saved_file = |name: &str| {
+        let apps = service::load_webapps().webapps;
+        let app = apps.into_iter().find(|app| app.app_name == name);
+        app.expect("saved entry").app_file
+    };
 
-    assert_eq!(service::migrate_browser_desktop_filenames(), 0);
+    assert_eq!(service::migrate_browser_desktop_filenames(), 1);
+    assert_ne!(saved_file("Closed"), "closed.desktop");
+    assert_eq!(saved_file("Open"), "open.desktop");
+    assert_eq!(fs::read(&launcher).expect("launcher kept"), b"launcher");
+    assert_eq!(launchers().len(), 2);
+    assert!(service::browser_desktop_filenames_pending());
 
+    drop(cookies);
+    assert_eq!(service::migrate_browser_desktop_filenames(), 1);
+    let renamed = saved_file("Open");
+    assert_ne!(renamed, "open.desktop");
+    assert!(!launcher.exists());
+    let profile = profiles.join(renamed.trim_end_matches(".desktop"));
+    assert!(profile.join("Cookies").exists());
     assert!(!service::browser_desktop_filenames_pending());
-    assert!(!pending.exists());
 }

@@ -188,7 +188,6 @@ impl Component for ManagerWindow {
                     if !rename_pending {
                         return;
                     }
-                    // Waits on the network, so it starts after the list is loaded.
                     ui_async::run_with_result(
                         service::migrate_browser_desktop_filenames,
                         move |renamed| {

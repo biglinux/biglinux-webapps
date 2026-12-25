@@ -14,6 +14,7 @@ use webapps_core::desktop;
 use webapps_core::models::{AppMode, WebApp, WebAppCollection};
 
 use super::browser_url::resolve_browser_url;
+use super::crud::{ProfileInUse, keep_default_profile};
 use super::transaction::RegistryTransaction;
 use super::{save_webapps, try_load_webapps, webapps_json_path};
 
@@ -60,11 +61,11 @@ const ICON_PERSIST_MIGRATION_MARKER: &str = ".desktop-icon-persisted-v1";
 /// to the host browser's taskbar group. v2 additionally pre-follows redirects
 /// (Spotify → `/intl-pt/` on pt-BR locale) so the prediction matches the
 /// post-redirect app_id Brave actually emits. This marker records that the
-/// rename to the canonical scheme has run and every redirect lookup was answered.
+/// rename to the canonical scheme has run and no address is left pending.
 const BROWSER_FILENAME_MIGRATION_MARKER: &str = ".desktop-filename-chromium-v3";
 
-/// The addresses, one per line, whose redirect lookup got no answer. While it exists
-/// the filename migration looks up only these.
+/// The addresses, one per line, whose redirect lookup got no answer or whose entry could
+/// not be renamed yet. While it exists the filename migration looks up only these.
 const BROWSER_FILENAME_MIGRATION_PENDING: &str = ".desktop-filename-chromium-v3.pending";
 
 /// Bounds the threads and connections of a first run over a large registry.
@@ -105,7 +106,7 @@ pub fn regenerate_browser_mode_desktops() -> usize {
 ///
 /// Waits on the network, so it runs apart from the work a start waits for. An
 /// address that gets no answer names its entry as saved and is looked up again on
-/// the next call.
+/// the next call, as is one whose entry has its browser profile open.
 pub fn migrate_browser_desktop_filenames() -> usize {
     count_or_log(BROWSER_FILENAME_MIGRATION_MARKER, rename_browser_desktops())
 }
@@ -145,23 +146,20 @@ fn rename_browser_desktops() -> Result<usize> {
         .filter(|url| pending.as_ref().is_none_or(|pending| pending.contains(url)))
         .collect();
     let lookups = look_up(&addresses);
-    if !addresses.is_empty()
-        && pending.as_ref() == Some(&addresses)
-        && lookups.values().all(Result::is_err)
-    {
-        return Ok(0);
-    }
 
     let mut transaction = RegistryTransaction::begin()?;
     if marker.exists() {
         return Ok(0);
     }
-    let (count, unanswered) = apply_lookups(&mut transaction, &lookups)?;
-    if unanswered.is_empty() {
+    let (count, still_pending) = apply_lookups(&mut transaction, &lookups)?;
+    if count == 0 && pending.as_ref() == Some(&still_pending) {
+        return Ok(0);
+    }
+    if still_pending.is_empty() {
         transaction.write(&marker, b"")?;
         transaction.remove(&pending_path)?;
     } else {
-        let lines: Vec<String> = unanswered.into_iter().collect();
+        let lines: Vec<String> = still_pending.into_iter().collect();
         transaction.write(&pending_path, lines.join("\n").as_bytes())?;
     }
     transaction.commit()?;
@@ -185,7 +183,7 @@ fn look_up(addresses: &BTreeSet<String>) -> HashMap<&str, Result<String>> {
                     .join()
                     .unwrap_or_else(|_| Err(anyhow!("the lookup panicked")));
                 if let Err(error) = &resolved {
-                    log::warn!("Look up {url} again at the next start: {error:#}");
+                    log::warn!("No answer from {url}, asked again at the next start: {error:#}");
                 }
                 lookups.insert(url, resolved);
             }
@@ -194,12 +192,12 @@ fn look_up(addresses: &BTreeSet<String>) -> HashMap<&str, Result<String>> {
     lookups
 }
 
-/// Returns the number of entries changed and the addresses that got no answer.
+/// Returns the number of entries changed and the addresses to look up at the next start.
 fn apply_lookups(
     transaction: &mut RegistryTransaction,
     lookups: &HashMap<&str, Result<String>>,
 ) -> Result<(usize, BTreeSet<String>)> {
-    let mut unanswered = BTreeSet::new();
+    let mut still_pending = BTreeSet::new();
     let mut count = 0;
     for app in transaction.collection.webapps.clone() {
         if app.app_mode != AppMode::Browser {
@@ -213,19 +211,33 @@ fn apply_lookups(
         match lookup {
             Ok(resolved) => updated.app_url.clone_from(resolved),
             Err(_) => {
-                unanswered.insert(app.app_url.clone());
+                still_pending.insert(app.app_url.clone());
             }
         }
         updated.app_file = desktop::canonical_browser_desktop_filename(&updated);
+        // A list still open may hold this name for the entry that just left it.
+        if transaction
+            .renamed_launchers
+            .contains_key(&updated.app_file)
+        {
+            still_pending.insert(app.app_url);
+            continue;
+        }
         if (updated.app_file == app.app_file && updated.app_url == app.app_url)
             || launcher_taken(transaction, &app, &updated)
         {
             continue;
         }
-        replace_entry(transaction, &app, updated)?;
-        count += 1;
+        match replace_entry(transaction, &app, updated) {
+            Ok(()) => count += 1,
+            Err(error) if error.is::<ProfileInUse>() => {
+                log::warn!("Renamed at a later start: {error:#}");
+                still_pending.insert(app.app_url);
+            }
+            Err(error) => return Err(error),
+        }
     }
-    Ok((count, unanswered))
+    Ok((count, still_pending))
 }
 
 fn launcher_taken(transaction: &RegistryTransaction, app: &WebApp, updated: &WebApp) -> bool {
@@ -247,20 +259,26 @@ fn launcher_taken(transaction: &RegistryTransaction, app: &WebApp, updated: &Web
 }
 
 /// Publishes `updated` in place of `app`: its launcher, its Default profile and its
-/// registry entry.
+/// registry entry. Refuses with [`ProfileInUse`] before it changes anything.
 fn replace_entry(
     transaction: &mut RegistryTransaction,
     app: &WebApp,
     updated: WebApp,
 ) -> Result<()> {
+    let renamed = app.app_file != updated.app_file && !app.app_file.is_empty();
+    if renamed {
+        keep_default_profile(transaction, app, &updated)
+            .with_context(|| format!("Keep the profile of {}", app.app_file))?;
+    }
     transaction.write(
         &config::applications_dir().join(&updated.app_file),
         desktop::generate_desktop_entry(&updated).as_bytes(),
     )?;
-    if app.app_file != updated.app_file && !app.app_file.is_empty() {
+    if renamed {
         transaction.remove(&config::applications_dir().join(&app.app_file))?;
-        super::crud::keep_default_profile(transaction, app, &updated)
-            .with_context(|| format!("Keep the profile of {}", app.app_file))?;
+        transaction
+            .renamed_launchers
+            .insert(app.app_file.clone(), updated.app_file.clone());
     }
     transaction.collection.remove_by_file(&app.app_file);
     transaction.collection.add(updated);
