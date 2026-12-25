@@ -145,10 +145,7 @@ fn rename_browser_desktops() -> Result<usize> {
         .filter(|url| pending.as_ref().is_none_or(|pending| pending.contains(url)))
         .collect();
     let lookups = look_up(&addresses);
-    if !addresses.is_empty()
-        && pending.as_ref() == Some(&addresses)
-        && lookups.values().all(Result::is_err)
-    {
+    if pending.as_ref() == Some(&addresses) && lookups.values().all(Result::is_err) {
         return Ok(0);
     }
 

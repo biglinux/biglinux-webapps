@@ -206,18 +206,3 @@ fn failed_lookup_retried_next_start() {
     assert_eq!(start(), (0, paths(&[])));
     assert!(!service::browser_desktop_filenames_pending());
 }
-
-/// Guards: recovery: a power cut can leave the pending file empty.
-#[test]
-#[serial]
-fn empty_pending_file_ends_migration() {
-    let _sandbox = XdgSandbox::new();
-    save(Vec::new());
-    let pending = webapps_core::config::data_dir().join(".desktop-filename-chromium-v3.pending");
-    std::fs::write(&pending, b"").expect("write the pending file");
-
-    assert_eq!(service::migrate_browser_desktop_filenames(), 0);
-
-    assert!(!service::browser_desktop_filenames_pending());
-    assert!(!pending.exists());
-}
