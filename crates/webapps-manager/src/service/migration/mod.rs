@@ -183,7 +183,7 @@ fn look_up(addresses: &BTreeSet<String>) -> HashMap<&str, Result<String>> {
                     .join()
                     .unwrap_or_else(|_| Err(anyhow!("the lookup panicked")));
                 if let Err(error) = &resolved {
-                    log::warn!("Look up {url} again at the next start: {error:#}");
+                    log::warn!("No answer from {url}, asked again at the next start: {error:#}");
                 }
                 lookups.insert(url, resolved);
             }
