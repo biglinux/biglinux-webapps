@@ -67,10 +67,12 @@ pub fn http_get_bytes_capped(
     })
 }
 
-/// Follows redirects and leaves the body unread.
+/// Follows up to 10 redirects, returns the answer reached even when it redirects again,
+/// and leaves the body unread.
 ///
 /// # Errors
-/// Fails when the request cannot be sent.
+/// Fails when no HTTP answer arrives within `timeout`, or a redirect names an address
+/// that cannot be requested.
 pub fn http_get_stream_with_extra_headers(
     url: &str,
     headers: &RequestHeaders,
@@ -79,6 +81,9 @@ pub fn http_get_stream_with_extra_headers(
 ) -> Result<StreamResponse> {
     let requested = parse(url)?;
     let response = request(&requested, headers, extra_headers, timeout)
+        .config()
+        .max_redirects_will_error(false)
+        .build()
         .call()
         .with_context(|| format!("GET {url}"))?;
     Ok(StreamResponse {

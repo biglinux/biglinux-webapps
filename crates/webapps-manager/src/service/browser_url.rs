@@ -25,7 +25,8 @@ static RESOLVED_URLS: OnceLock<Mutex<HashMap<String, String>>> = OnceLock::new()
 /// `Accept-Language`; an address that is not redirected resolves to itself.
 ///
 /// # Errors
-/// Fails when the site gives no answer within 5 seconds.
+/// Fails when no HTTP answer arrives within 5 seconds, or a redirect names an address
+/// that cannot be requested. Any status is an answer, a redirect loop included.
 pub fn resolve_browser_url(url: &str) -> Result<String> {
     if !is_redirectable_url(url) {
         return Ok(url.to_string());
@@ -308,6 +309,17 @@ mod tests {
         let app = serve(
             format!("HTTP/1.1 302 Found\r\nLocation: {login}signin\r\nContent-Length: 0\r\n\r\n")
                 .into_bytes(),
+        );
+        assert_eq!(resolve_browser_url_uncached(&app, "").unwrap(), app);
+    }
+
+    /// Guards: regression: a site that sets a cookie and redirects to itself was asked
+    /// again at every start.
+    #[test]
+    fn redirect_loop_is_an_answer() {
+        let app = serve(
+            b"HTTP/1.1 302 Found\r\nLocation: /\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
+                .to_vec(),
         );
         assert_eq!(resolve_browser_url_uncached(&app, "").unwrap(), app);
     }
