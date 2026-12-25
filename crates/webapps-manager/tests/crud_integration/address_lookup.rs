@@ -100,6 +100,25 @@ fn edit_begun_before_rename_saved() {
     }
 }
 
+/// Guards: concurrency: an address typed before the background rename names the launcher,
+/// also when that is the name the rename replaced.
+#[test]
+#[serial]
+fn address_edit_after_rename_names_launcher() {
+    let _sandbox = XdgSandbox::new();
+    let mut app = make_browser_app("Chat", &format!("http://{}/chat", answering_site()));
+    let canonical = "brave-127.0.0.1__chat-Default.desktop";
+    app.app_file = canonical.into();
+    save(vec![app.clone()]);
+    assert_eq!(service::migrate_browser_desktop_filenames(), 1);
+
+    app.app_url.push_str("?room=1");
+    service::update_webapp(&app).expect("save the edit");
+
+    assert_eq!(service::load_webapps().webapps[0].app_file, canonical);
+    assert_eq!(launchers(), [canonical]);
+}
+
 /// Guards: concurrency: a list loaded before the background rename still removes.
 #[test]
 #[serial]
