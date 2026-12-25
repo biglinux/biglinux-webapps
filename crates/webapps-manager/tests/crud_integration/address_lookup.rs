@@ -273,6 +273,25 @@ fn killed_start_keeps_profile_owner() {
     assert_eq!(cookies, b"session");
 }
 
+/// Guards: persisted data: the profile a start left behind under a freed launcher name is
+/// not given to another webapp.
+#[test]
+#[serial]
+fn left_profile_is_not_adopted() {
+    let _sandbox = XdgSandbox::new();
+    let mut chat = make_browser_app("Chat", &format!("http://{}/chat", answering_site()));
+    chat.app_file = "chat.desktop".into();
+    save(vec![chat.clone()]);
+    service::look_up_browser_addresses();
+    let left = config::profiles_dir()
+        .join("brave")
+        .join("brave-127.0.0.1__chat_pt_-Default");
+    fs::create_dir_all(&left).expect("profile left behind");
+
+    assert_eq!(service::migrate_browser_desktop_filenames(), 0);
+    assert_eq!(saved("Chat"), chat);
+}
+
 /// Guards: persisted data: an applied answer does not move an address set back later,
 /// while another address still waits for its answer.
 #[test]

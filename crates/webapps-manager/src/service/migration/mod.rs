@@ -15,7 +15,7 @@ use webapps_core::models::{AppMode, WebApp, WebAppCollection};
 use webapps_core::storage::replace_state;
 
 use super::browser_url::resolve_browser_url;
-use super::crud::{ProfileInUse, default_profile_move};
+use super::crud::{ProfileInUse, default_profile_dir, default_profile_move};
 use super::transaction::RegistryTransaction;
 use super::{save_webapps, try_load_webapps, webapps_json_path};
 
@@ -153,9 +153,7 @@ fn apply_answers() -> Result<usize> {
         if (updated.app_file == app.app_file && updated.app_url == app.app_url)
             || launcher_taken(&transaction, &app, &updated)
         {
-            kept_answers
-                .entry(app.app_url.clone())
-                .or_insert(app.app_url);
+            kept_answers.insert(app.app_url, answer.clone());
             continue;
         }
         let saved_url = updated.app_url.clone();
@@ -260,20 +258,23 @@ fn look_up(addresses: &[String]) -> Vec<(String, String)> {
     })
 }
 
-/// Whether another entry or a foreign file has the launcher name of `updated`. The very
-/// launcher `updated` gets is what a start interrupted before the registry was saved left.
+/// Whether another entry, a foreign file or a profile left behind has the launcher name of
+/// `updated`. The very launcher `updated` gets is what a start interrupted before the
+/// registry was saved left.
 fn launcher_taken(transaction: &RegistryTransaction, app: &WebApp, updated: &WebApp) -> bool {
     let launcher = config::applications_dir().join(&updated.app_file);
+    let published = fs::read(&launcher)
+        .is_ok_and(|bytes| bytes == desktop::generate_desktop_entry(updated).as_bytes());
+    let named_profile = updated.app_mode == AppMode::Browser && !updated.has_custom_profile();
     let taken = updated.app_file != app.app_file
         && (transaction
             .collection
             .webapps
             .iter()
             .any(|other| other.app_file == updated.app_file)
-            || (launcher.exists()
-                && !fs::read(&launcher).is_ok_and(|bytes| {
-                    bytes == desktop::generate_desktop_entry(updated).as_bytes()
-                })));
+            || (!published
+                && (launcher.exists()
+                    || (named_profile && default_profile_dir(updated).exists()))));
     if taken {
         log::warn!(
             "Keeping {} as is: {} is already taken",
