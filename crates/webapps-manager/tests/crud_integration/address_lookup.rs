@@ -51,6 +51,7 @@ fn entry_loaded_before_rename() -> WebApp {
     let host = answering_site();
     let mut app = make_browser_app("Chat", &format!("http://{host}/chat"));
     app.app_file = "chat.desktop".into();
+    app.app_profile = "Work".into();
     save(vec![app]);
     let loaded = service::load_webapps().webapps.remove(0);
     assert_eq!(service::migrate_browser_desktop_filenames(), 1);
@@ -99,12 +100,35 @@ fn edit_begun_before_rename_saved() {
     }
 }
 
+/// Guards: concurrency: an address typed before the background rename names the launcher,
+/// also when that is the name the rename replaced.
+#[test]
+#[serial]
+fn address_edit_after_rename_names_launcher() {
+    let _sandbox = XdgSandbox::new();
+    let mut app = make_browser_app("Chat", &format!("http://{}/chat", answering_site()));
+    let canonical = "brave-127.0.0.1__chat-Default.desktop";
+    app.app_file = canonical.into();
+    save(vec![app.clone()]);
+    assert_eq!(service::migrate_browser_desktop_filenames(), 1);
+
+    app.app_url.push_str("?room=1");
+    service::update_webapp(&app).expect("save the edit");
+
+    assert_eq!(service::load_webapps().webapps[0].app_file, canonical);
+    assert_eq!(launchers(), [canonical]);
+}
+
 /// Guards: concurrency: a list loaded before the background rename still removes.
 #[test]
 #[serial]
 fn entry_loaded_before_rename_removed() {
     let _sandbox = XdgSandbox::new();
     let loaded = entry_loaded_before_rename();
+    assert!(
+        !service::profile_shared(&loaded),
+        "its own renamed entry counted as another user of the profile"
+    );
 
     service::delete_webapp(&loaded, false).expect("remove");
 

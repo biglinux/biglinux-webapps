@@ -31,8 +31,9 @@ pub fn update_webapp(webapp: &WebApp) -> Result<()> {
     let mut app = prepare_webapp(webapp, false)?;
     let mut transaction = RegistryTransaction::begin()?;
     let previous = transaction.saved_app(&webapp.app_file)?;
-    // A save that keeps its launcher keeps the name a migration gave it since.
-    if app.app_file == webapp.app_file {
+    // An app-mode save keeps its launcher, which a migration may have renamed since the
+    // caller loaded it; a browser-mode launcher is named by its address.
+    if app.app_mode == AppMode::App && app.app_file == webapp.app_file {
         app.app_file.clone_from(&previous.app_file);
     }
     ensure_available(&transaction, &app.app_file, Some(&previous.app_file))?;
