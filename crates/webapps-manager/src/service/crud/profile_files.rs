@@ -4,12 +4,13 @@ use std::path::PathBuf;
 use webapps_core::config;
 use webapps_core::models::{ProfileKind, WebApp};
 
-use super::super::repository::load_webapps;
+use super::super::{repository::load_webapps, transaction::find_saved};
 
 pub fn profile_shared(webapp: &WebApp) -> bool {
     let collection = load_webapps();
+    let own_file = find_saved(&collection, &webapp.app_file).map(|app| &app.app_file);
     collection.webapps.iter().any(|app| {
-        app.app_file != webapp.app_file
+        Some(&app.app_file) != own_file
             && app.browser_id() == webapp.browser_id()
             && app.profile_kind() == webapp.profile_kind()
     })

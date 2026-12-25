@@ -51,6 +51,7 @@ fn entry_loaded_before_rename() -> WebApp {
     let host = answering_site();
     let mut app = make_browser_app("Chat", &format!("http://{host}/chat"));
     app.app_file = "chat.desktop".into();
+    app.app_profile = "Work".into();
     save(vec![app]);
     let loaded = service::load_webapps().webapps.remove(0);
     assert_eq!(service::migrate_browser_desktop_filenames(), 1);
@@ -105,6 +106,10 @@ fn edit_begun_before_rename_saved() {
 fn entry_loaded_before_rename_removed() {
     let _sandbox = XdgSandbox::new();
     let loaded = entry_loaded_before_rename();
+    assert!(
+        !service::profile_shared(&loaded),
+        "its own renamed entry counted as another user of the profile"
+    );
 
     service::delete_webapp(&loaded, false).expect("remove");
 

@@ -15,9 +15,23 @@ use webapps_core::{
 /// and open dialogs loaded before a rename still hold the old one.
 static RENAMED_LAUNCHERS: Mutex<BTreeMap<String, String>> = Mutex::new(BTreeMap::new());
 
+/// The entry a caller loaded as `app_file`, under the name it has in `collection`.
+pub(super) fn find_saved<'a>(
+    collection: &'a WebAppCollection,
+    app_file: &str,
+) -> Option<&'a WebApp> {
+    let find = |name: &str| collection.webapps.iter().find(|app| app.app_file == name);
+    find(app_file).or_else(|| {
+        let renamed = RENAMED_LAUNCHERS
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner);
+        find(renamed.get(app_file)?)
+    })
+}
+
 pub(super) struct RegistryTransaction {
     pub collection: WebAppCollection,
-    /// Old to new `app_file`, which [`Self::saved_app`] follows once committed.
+    /// Old to new `app_file`, which [`find_saved`] follows once committed.
     pub renamed_launchers: BTreeMap<String, String>,
     originals: BTreeMap<PathBuf, Option<Vec<u8>>>,
     committed: bool,
@@ -38,19 +52,9 @@ impl RegistryTransaction {
         })
     }
 
-    /// The entry a caller loaded as `app_file`, under the name it has in the registry.
     pub fn saved_app(&self, app_file: &str) -> Result<WebApp> {
-        let find = |name: &str| {
-            let mut apps = self.collection.webapps.iter();
-            apps.find(|app| app.app_file == name).cloned()
-        };
-        find(app_file)
-            .or_else(|| {
-                let renamed = RENAMED_LAUNCHERS
-                    .lock()
-                    .unwrap_or_else(PoisonError::into_inner);
-                find(renamed.get(app_file)?)
-            })
+        find_saved(&self.collection, app_file)
+            .cloned()
             .context("Webapp no longer exists; reload the list")
     }
 
