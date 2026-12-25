@@ -126,6 +126,7 @@ impl Component for ManagerWindow {
             toast: Rc::new(root),
             list: Rc::new(list_controller),
             reload_generation: Rc::new(Cell::new(0)),
+            starting: Rc::new(Cell::new(true)),
         };
         *context_slot.borrow_mut() = Some(context.clone());
 
@@ -135,8 +136,8 @@ impl Component for ManagerWindow {
         // Kick off migration + initial load on a worker thread.
         {
             let context_for_load = context.clone();
-            // Snapshot the reload generation: a user create/edit before this slow
-            // startup load finishes leaves a newer list; don't clobber it.
+            // Snapshot the reload generation: a user create before this slow
+            // startup load finishes may be missing from it.
             let load_generation = context.reload_generation.get();
             ui_async::run_with_result(
                 || {
@@ -187,7 +188,9 @@ impl Component for ManagerWindow {
                         );
                     }
                     ui_async::run_with_result(service::look_up_browser_addresses, |()| {});
+                    context_for_load.starting.set(false);
                     if context_for_load.reload_generation.get() != load_generation {
+                        list::refresh_and_render(&context_for_load);
                         return;
                     }
                     state::apply_webapps(&context_for_load.state, webapps);

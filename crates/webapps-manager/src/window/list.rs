@@ -32,6 +32,9 @@ use super::state;
 pub(super) fn refresh_and_render(context: &WindowContext) {
     let generation = context.reload_generation.get().wrapping_add(1);
     context.reload_generation.set(generation);
+    if context.starting.get() {
+        return;
+    }
 
     let context = context.clone();
     ui_async::run_with_result(service::load_webapps, move |webapps: WebAppCollection| {
