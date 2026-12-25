@@ -112,6 +112,27 @@ fn entry_loaded_before_rename_removed() {
     assert_eq!(launchers(), Vec::<String>::new());
 }
 
+/// Guards: persisted data: a launcher name freed by the rename goes to no other entry,
+/// which a list loaded before would remove in place of its own.
+#[test]
+#[serial]
+fn freed_launcher_name_stays_free() {
+    let _sandbox = XdgSandbox::new();
+    let mut moved = make_browser_app("Moved", &format!("http://{}/chat", answering_site()));
+    moved.app_file = "brave-127.0.0.1__chat-Default.desktop".into();
+    // A closed local port: the entry is named by its address, which is the freed name.
+    let mut other = make_browser_app("Other", "http://127.0.0.1:9/chat");
+    other.app_file = "other.desktop".into();
+    save(vec![moved.clone(), other]);
+    assert_eq!(service::migrate_browser_desktop_filenames(), 1);
+
+    service::delete_webapp(&moved, false).expect("remove");
+
+    let left = service::load_webapps().webapps;
+    assert_eq!(left.len(), 1);
+    assert_eq!(left[0].app_name, "Other");
+}
+
 /// Guards: concurrency: the registry stays free for other writers during a lookup, and
 /// the lookup's result does not undo what they saved.
 #[test]
